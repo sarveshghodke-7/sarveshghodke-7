@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="374" viewBox="0 0 880 374" role="img" aria-labelledby="t d">
-<title id="t">Orbital contribution radar — 240 contributions in 12 months</title>
-<desc id="d">Polar 365-day radar and monthly velocity breakdown of 240 contributions.</desc>
+<title id="t">Orbital contribution radar — 241 contributions in 12 months</title>
+<desc id="d">Polar 365-day radar and monthly velocity breakdown of 241 contributions.</desc>
 <defs>
   <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0%" stop-color="#080c12"/>
@@ -106,7 +106,7 @@
   <circle cx="200" cy="218" r="31" fill="none" stroke="#22d3ee" stroke-width="1" stroke-dasharray="6 4 2 4" stroke-opacity="0.65">
     <animateTransform attributeName="transform" type="rotate" from="360 200 218" to="0 200 218" dur="16s" repeatCount="indefinite"/>
   </circle>
-  <text x="200" y="222" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" fill="#f1f5f9">240</text>
+  <text x="200" y="222" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" fill="#f1f5f9">241</text>
   <text x="200" y="234" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="1.2" fill="#22d3ee">COMMITS</text>
 </g>
 
@@ -114,7 +114,7 @@
 <g>
   <rect x="394" y="60" width="108" height="64" rx="6" fill="#0b1018" stroke="#1c2636"/>
   <rect x="394" y="60" width="108" height="2" rx="1" fill="#22d3ee" fill-opacity="0.8"/>
-  <text x="406" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#22d3ee">240</text>
+  <text x="406" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#22d3ee">241</text>
   <text x="406" y="110" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.2" letter-spacing="0.8" fill="#64748b">12M COMMITS</text>
 </g>
 <g>
@@ -141,7 +141,7 @@
   <rect x="394" y="136" width="462" height="156" rx="8" fill="#0b1018" stroke="#1c2636"/>
   <text x="414" y="156" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.8" letter-spacing="1.4" fill="#f59e0b">MONTHLY VELOCITY</text>
   <text x="836" y="156" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.2" fill="#64748b">AVG 18 / MO</text>
-  <line x1="414" y1="245.3" x2="836" y2="245.3" stroke="#2a384f" stroke-width="0.9" stroke-dasharray="3 3"/>
+  <line x1="414" y1="245.2" x2="836" y2="245.2" stroke="#2a384f" stroke-width="0.9" stroke-dasharray="3 3"/>
   <g>
   <rect x="421.6" y="170" width="20" height="92" rx="2.5" fill="#0f1622" fill-opacity="0.5"/>
   <rect x="421.6" y="262" width="20" height="0" rx="2.5" fill="#1e5f74">
@@ -244,10 +244,10 @@
 <g>
   <rect x="808.4" y="170" width="20" height="92" rx="2.5" fill="#0f1622" fill-opacity="0.5"/>
   <rect x="808.4" y="262" width="20" height="0" rx="2.5" fill="#22d3ee">
-    <animate attributeName="y" from="262" to="245.1" dur="0.9s" begin="0.77s" fill="freeze"/>
-    <animate attributeName="height" from="0" to="16.9" dur="0.9s" begin="0.77s" fill="freeze"/>
+    <animate attributeName="y" from="262" to="244.2" dur="0.9s" begin="0.77s" fill="freeze"/>
+    <animate attributeName="height" from="0" to="17.8" dur="0.9s" begin="0.77s" fill="freeze"/>
   </rect>
-  <text x="818.4" y="240.1" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.8" fill="#94a3b8">18</text>
+  <text x="818.4" y="239.2" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.8" fill="#94a3b8">19</text>
   <text x="818.4" y="276" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.2" fill="#64748b">DEC</text>
 </g>
 </g>
