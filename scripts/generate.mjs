@@ -19,6 +19,7 @@ import { renderHero } from './render-hero.mjs';
 import { renderRepoCard } from './render-projects.mjs';
 import { renderSocialBadge } from './render-socials.mjs';
 import { renderStack } from './render-stack.mjs';
+import { renderTechStack } from './render-tech-stack.mjs';
 import { esc } from './svg-utils.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -35,18 +36,12 @@ function buildSocialsMarkup(stamp) {
 }
 
 function buildProjectsMarkup(featuredRepos, stamp) {
-  const rows = [];
-  for (let i = 0; i < featuredRepos.length; i += 2) {
-    const pair = featuredRepos.slice(i, i + 2);
-    const links = pair
-      .map((repo, offset) => {
-        const idx = i + offset + 1;
-        return `  <a href="${esc(repo.htmlUrl)}"><img src="assets/repo-${idx}.svg?v=${stamp}" alt="${esc(repo.name)}" width="432" /></a>`;
-      })
-      .join('&nbsp;&nbsp;\n');
-    rows.push(`<p align="center">\n${links}\n</p>`);
-  }
-  return rows.join('\n\n');
+  return featuredRepos
+    .map((repo, idx) => {
+      const trailing = idx < featuredRepos.length - 1 ? '<br/>' : '';
+      return `      <a href="${esc(repo.htmlUrl)}"><img src="assets/repo-${idx + 1}.svg?v=${stamp}" alt="${esc(repo.name)}" width="412" /></a>${trailing}`;
+    })
+    .join('\n');
 }
 
 function replaceBlock(content, startMarker, endMarker, replacement) {
@@ -111,6 +106,11 @@ async function main() {
   await writeFile(
     path.join(ASSETS, 'stack.svg'),
     renderStack({ languages, repos: raw.repos }),
+    'utf8'
+  );
+  await writeFile(
+    path.join(ASSETS, 'tech-stack.svg'),
+    renderTechStack(),
     'utf8'
   );
 

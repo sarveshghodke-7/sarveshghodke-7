@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="374" viewBox="0 0 880 374" role="img" aria-labelledby="t d">
-<title id="t">Contribution skyline — 238 contributions in 12 months</title>
-<desc id="d">Isometric 3D skyline of 238 contributions across 48 active days.</desc>
+<title id="t">Contribution skyline — 239 contributions in 12 months</title>
+<desc id="d">Isometric 3D skyline of 239 contributions across 48 active days.</desc>
 <defs>
   <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0%" stop-color="#080c12"/>
@@ -60,7 +60,7 @@
 <text x="848" y="38" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" letter-spacing="0.8" fill="#64748b">DEC 03, 2025 → DEC 02, 2026</text>
 <line x1="32" y1="48" x2="848" y2="48" stroke="#1c2636"/>
 
-<text x="32" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="700" fill="#f1f5f9">238</text>
+<text x="32" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="700" fill="#f1f5f9">239</text>
 <text x="82" y="82" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.8" letter-spacing="0.8" fill="#64748b">12M COMMITS</text>
 <text x="184" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="700" fill="#f1f5f9">48</text>
 <text x="220" y="82" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.8" letter-spacing="0.8" fill="#64748b">ACTIVE DAYS</text>
@@ -72,9 +72,9 @@
 <!-- Weekly Cadence Oscilloscope -->
 <g>
   <text x="626" y="56" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" letter-spacing="1" fill="#64748b">WEEKLY VELOCITY</text>
-  <path d="M626 81.7 L630.3 80.7 L634.5 75 L638.8 82 L643.1 81.3 L647.3 82 L651.6 82 L655.9 82 L660.2 82 L664.4 82 L668.7 82 L673 82 L677.2 79.3 L681.5 81.3 L685.8 82 L690 82 L694.3 82 L698.6 82 L702.8 81.7 L707.1 69 L711.4 77 L715.7 79.3 L719.9 81.7 L724.2 80.3 L728.5 82 L732.7 82 L737 82 L741.3 82 L745.5 82 L749.8 82 L754.1 82 L758.3 82 L762.6 82 L766.9 82 L771.2 82 L775.4 82 L779.7 82 L784 82 L788.2 81 L792.5 80.7 L796.8 82 L801 80.3 L805.3 82 L809.6 81.7 L813.8 82 L818.1 81.3 L822.4 82 L826.7 81.3 L830.9 80.3 L835.2 82 L839.5 77.7 L843.7 60 L848 72 L848 84 L626 84 Z" fill="url(#waveFill)"/>
-  <path class="waveLine" d="M626 81.7 L630.3 80.7 L634.5 75 L638.8 82 L643.1 81.3 L647.3 82 L651.6 82 L655.9 82 L660.2 82 L664.4 82 L668.7 82 L673 82 L677.2 79.3 L681.5 81.3 L685.8 82 L690 82 L694.3 82 L698.6 82 L702.8 81.7 L707.1 69 L711.4 77 L715.7 79.3 L719.9 81.7 L724.2 80.3 L728.5 82 L732.7 82 L737 82 L741.3 82 L745.5 82 L749.8 82 L754.1 82 L758.3 82 L762.6 82 L766.9 82 L771.2 82 L775.4 82 L779.7 82 L784 82 L788.2 81 L792.5 80.7 L796.8 82 L801 80.3 L805.3 82 L809.6 81.7 L813.8 82 L818.1 81.3 L822.4 82 L826.7 81.3 L830.9 80.3 L835.2 82 L839.5 77.7 L843.7 60 L848 72" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-linecap="round"/>
-  <circle cx="848" cy="72" r="2.6" fill="#22d3ee" filter="url(#softGlow)">
+  <path d="M626 81.7 L630.3 80.7 L634.5 75 L638.8 82 L643.1 81.3 L647.3 82 L651.6 82 L655.9 82 L660.2 82 L664.4 82 L668.7 82 L673 82 L677.2 79.3 L681.5 81.3 L685.8 82 L690 82 L694.3 82 L698.6 82 L702.8 81.7 L707.1 69 L711.4 77 L715.7 79.3 L719.9 81.7 L724.2 80.3 L728.5 82 L732.7 82 L737 82 L741.3 82 L745.5 82 L749.8 82 L754.1 82 L758.3 82 L762.6 82 L766.9 82 L771.2 82 L775.4 82 L779.7 82 L784 82 L788.2 81 L792.5 80.7 L796.8 82 L801 80.3 L805.3 82 L809.6 81.7 L813.8 82 L818.1 81.3 L822.4 82 L826.7 81.3 L830.9 80.3 L835.2 82 L839.5 77.7 L843.7 60 L848 71.7 L848 84 L626 84 Z" fill="url(#waveFill)"/>
+  <path class="waveLine" d="M626 81.7 L630.3 80.7 L634.5 75 L638.8 82 L643.1 81.3 L647.3 82 L651.6 82 L655.9 82 L660.2 82 L664.4 82 L668.7 82 L673 82 L677.2 79.3 L681.5 81.3 L685.8 82 L690 82 L694.3 82 L698.6 82 L702.8 81.7 L707.1 69 L711.4 77 L715.7 79.3 L719.9 81.7 L724.2 80.3 L728.5 82 L732.7 82 L737 82 L741.3 82 L745.5 82 L749.8 82 L754.1 82 L758.3 82 L762.6 82 L766.9 82 L771.2 82 L775.4 82 L779.7 82 L784 82 L788.2 81 L792.5 80.7 L796.8 82 L801 80.3 L805.3 82 L809.6 81.7 L813.8 82 L818.1 81.3 L822.4 82 L826.7 81.3 L830.9 80.3 L835.2 82 L839.5 77.7 L843.7 60 L848 71.7" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="848" cy="71.7" r="2.6" fill="#22d3ee" filter="url(#softGlow)">
     <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/>
   </circle>
 </g>
@@ -1024,9 +1024,9 @@
 <polygon points="778.8,291.3 788.2,288.8 788.2,314.9 778.8,317.4" fill="#0891b2"/>
 <polygon points="778.8,286.3 788.2,288.8 778.8,291.3 769.4,288.8" fill="#22d3ee" stroke="#67e8f9" stroke-width="0.45"/><polygon points="757.3,292 766.7,294.5 766.7,320.6 757.3,318.1" fill="#06b6d4"/>
 <polygon points="766.7,294.5 776.1,292 776.1,318.1 766.7,320.6" fill="#0891b2"/>
-<polygon points="766.7,289.5 776.1,292 766.7,294.5 757.3,292" fill="#22d3ee" stroke="#67e8f9" stroke-width="0.45"/><polygon points="745.2,292.5 754.6,295 754.6,323.8 745.2,321.3" fill="#f59e0b"/>
-<polygon points="754.6,295 764,292.5 764,321.3 754.6,323.8" fill="#b45309"/>
-<polygon points="754.6,290 764,292.5 754.6,295 745.2,292.5" fill="#fbbf24" stroke="#fde68a" stroke-width="0.45"/>
+<polygon points="766.7,289.5 776.1,292 766.7,294.5 757.3,292" fill="#22d3ee" stroke="#67e8f9" stroke-width="0.45"/><polygon points="745.2,291.3 754.6,293.8 754.6,323.8 745.2,321.3" fill="#f59e0b"/>
+<polygon points="754.6,293.8 764,291.3 764,321.3 754.6,323.8" fill="#b45309"/>
+<polygon points="754.6,288.8 764,291.3 754.6,293.8 745.2,291.3" fill="#fbbf24" stroke="#fde68a" stroke-width="0.45"/>
 </g>
 
   <polygon class="beam" points="0,102 95,102 45,340 -50,340" fill="url(#beamGrad)"/>

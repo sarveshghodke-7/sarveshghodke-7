@@ -70,6 +70,84 @@ export const CONFIG = {
       accent: 'cyan',
     },
   ],
+
+  // Personal tech stack matrix rendered in assets/tech-stack.svg
+  techStack: [
+    {
+      code: '01',
+      title: 'Programming Languages',
+      subtitle: 'CORE SYNTAX · SYSTEMS LOGIC · SMART CONTRACTS',
+      accent: 'amber',
+      items: [
+        { tag: 'PY', name: 'Python' },
+        { tag: 'JV', name: 'Java' },
+        { tag: 'SOL', name: 'Solidity' },
+        { tag: 'C++', name: 'C++' },
+        { tag: 'C', name: 'C' },
+        { tag: 'DA', name: 'Dart' },
+        { tag: 'TS', name: 'TypeScript' },
+        { tag: 'SH', name: 'Bash' },
+      ],
+    },
+    {
+      code: '02',
+      title: 'Web & Mobile Frameworks',
+      subtitle: 'SCALABLE CLIENTS · MOBILE APPS · BACKEND APIS',
+      accent: 'cyan',
+      items: [
+        { tag: 'NX', name: 'Next.js 14' },
+        { tag: 'RC', name: 'React 18' },
+        { tag: 'FL', name: 'Flutter' },
+        { tag: 'FA', name: 'FastAPI' },
+        { tag: 'ND', name: 'Node.js' },
+        { tag: 'FK', name: 'Flask' },
+        { tag: 'TW', name: 'Tailwind CSS' },
+      ],
+    },
+    {
+      code: '03',
+      title: 'AI, Computer Vision & Data',
+      subtitle: 'INFERENCE · NEURAL NETS · OCR · ANALYTICS',
+      accent: 'violet',
+      items: [
+        { tag: 'Y8', name: 'YOLOv8' },
+        { tag: 'CV', name: 'OpenCV' },
+        { tag: 'GM', name: 'Gemini AI' },
+        { tag: 'LG', name: 'LangGraph' },
+        { tag: 'OC', name: 'PyMuPDF' },
+        { tag: 'SP', name: 'spaCy' },
+        { tag: 'PD', name: 'NumPy/Pandas' },
+      ],
+    },
+    {
+      code: '04',
+      title: 'Databases, Web3 & Cloud',
+      subtitle: 'LEDGERS · RELATIONAL SCHEMAS · VECTOR STORES',
+      accent: 'emerald',
+      items: [
+        { tag: 'MST', name: 'MST Chain' },
+        { tag: 'PG', name: 'PostgreSQL' },
+        { tag: 'MY', name: 'MySQL' },
+        { tag: 'SL', name: 'SQLite' },
+        { tag: 'FB', name: 'Firebase' },
+        { tag: 'CR', name: 'ChromaDB' },
+      ],
+    },
+    {
+      code: '05',
+      title: 'Tools, Security & Workflow',
+      subtitle: 'APPSEC TOOLING · DEVOPS · VERSION CONTROL',
+      accent: 'amber',
+      items: [
+        { tag: 'GT', name: 'Git & GitHub' },
+        { tag: 'LX', name: 'Linux Debian' },
+        { tag: 'BP', name: 'Burp Suite' },
+        { tag: 'NM', name: 'Nmap' },
+        { tag: 'MP', name: 'OWASP ZAP' },
+        { tag: 'IDE', name: 'VS Code' },
+      ],
+    },
+  ],
 };
 
 export const THEME = {
