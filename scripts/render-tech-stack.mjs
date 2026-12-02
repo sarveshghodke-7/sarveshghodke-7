@@ -1,131 +1,143 @@
 import { CONFIG, THEME } from './config.mjs';
-import { accentHex, esc, svgFrameOpen, truncate } from './svg-utils.mjs';
+import { accentHex, esc, svgFrameOpen } from './svg-utils.mjs';
 
-const SHORT_DOMAINS = {
-  '01': 'LANGUAGE',
-  '02': 'FRAMEWORK',
-  '03': 'AI / DATA',
-  '04': 'DATA / WEB3',
-  '05': 'SEC / OPS',
+const YAML_KEYS = {
+  '01': { key: 'languages', short: 'LANGUAGES' },
+  '02': { key: 'frameworks', short: 'FRAMEWORKS' },
+  '03': { key: 'ai_cv_data', short: 'AI & VISION' },
+  '04': { key: 'data_web3', short: 'DATA & WEB3' },
+  '05': { key: 'sec_tools', short: 'SEC & OPS' },
 };
-
-function flattenItems(categories) {
-  return categories.flatMap((cat) =>
-    cat.items.map((item) => ({
-      ...item,
-      accent: accentHex(cat.accent),
-      domain: SHORT_DOMAINS[cat.code] || cat.title.toUpperCase(),
-    }))
-  );
-}
-
-function renderMarqueeRow(items, { y, direction, durSec }) {
-  const pillW = 148;
-  const pillH = 44;
-  const gap = 12;
-  const slotW = pillW + gap;
-  const loopW = items.length * slotW;
-
-  const drawCopy = (offsetX) =>
-    items
-      .map((item, idx) => {
-        const px = offsetX + idx * slotW;
-        const badgeW = item.tag.length >= 3 ? 30 : 26;
-        return `<g>
-  <rect x="${px}" y="${y}" width="${pillW}" height="${pillH}" rx="7" fill="${THEME.panelAlt}" stroke="${THEME.border}"/>
-  <rect x="${px}" y="${y + 8}" width="2.5" height="${pillH - 16}" rx="1.2" fill="${item.accent}"/>
-  <rect x="${px + 10}" y="${y + 10}" width="${badgeW}" height="24" rx="4" fill="${THEME.bg}" stroke="${THEME.borderHi}" stroke-width="0.8"/>
-  <text x="${px + 10 + badgeW / 2}" y="${y + 25.5}" text-anchor="middle" font-family="${THEME.mono}" font-size="8" font-weight="700" fill="${item.accent}">${esc(item.tag)}</text>
-  <text x="${px + 17 + badgeW}" y="${y + 21}" font-family="${THEME.sans}" font-size="10.5" font-weight="700" fill="${THEME.ink}">${esc(truncate(item.name, 14))}</text>
-  <text x="${px + 17 + badgeW}" y="${y + 33}" font-family="${THEME.mono}" font-size="6.6" letter-spacing="0.8" fill="${THEME.mute}">${esc(item.domain)}</text>
-</g>`;
-      })
-      .join('\n');
-
-  const fromX = direction === 'left' ? 0 : -loopW;
-  const toX = direction === 'left' ? -loopW : 0;
-
-  return `<g>
-  ${drawCopy(0)}
-  ${drawCopy(loopW)}
-  <animateTransform attributeName="transform" type="translate" from="${fromX} 0" to="${toX} 0" dur="${durSec}s" repeatCount="indefinite"/>
-</g>`;
-}
 
 export function renderTechStack() {
   const width = 880;
-  const height = 278;
+  const height = 328;
   const categories = CONFIG.techStack;
   const totalItems = categories.reduce((sum, c) => sum + c.items.length, 0);
 
-  const row1Items = flattenItems(categories.slice(0, 2)); // 15 items: Languages + Web/Mobile
-  const row2Items = flattenItems(categories.slice(2)); // 19 items: AI/CV + Data/Web3 + Security
+  // Build syntax-highlighted lines for the left IDE console
+  const lines = [{ type: 'comment', text: '# SG-07 Personal Engineering Arsenal (34 modules)' }];
+  categories.forEach((cat) => {
+    const meta = YAML_KEYS[cat.code] || { key: cat.title.toLowerCase().replace(/\W+/g, '_'), short: cat.title };
+    const accent = accentHex(cat.accent);
+    lines.push({ type: 'key', text: `${meta.key}:`, accent });
+    const vals = cat.items.map((i) => `"${i.name}"`).join(', ');
+    lines.push({ type: 'array', text: `  [${vals}]`, accent });
+  });
 
-  const stageX = 24;
-  const stageY = 60;
-  const stageW = 832;
-  const stageH = 132;
+  const codeRows = lines
+    .map((line, idx) => {
+      const y = 104 + idx * 17.2;
+      const lineNum = String(idx + 1).padStart(2, '0');
+      const delay = (idx * 0.08).toFixed(2);
+      const fill =
+        line.type === 'comment'
+          ? THEME.mute
+          : line.type === 'key'
+          ? line.accent
+          : THEME.ink;
+      const weight = line.type === 'key' ? '700' : '400';
 
-  const domainPills = categories
+      return `<g opacity="0">
+  <animate attributeName="opacity" from="0" to="1" dur="0.45s" begin="${delay}s" fill="freeze"/>
+  <text x="48" y="${y}" text-anchor="end" font-family="${THEME.mono}" font-size="8.2" fill="${THEME.faint}">${lineNum}</text>
+  <text x="66" y="${y}" font-family="${THEME.mono}" font-size="9" font-weight="${weight}" fill="${fill}">${esc(line.text)}</text>
+</g>`;
+    })
+    .join('\n');
+
+  const cursorY = 104 + lines.length * 17.2;
+
+  // Right Panel: 5 Domain Telemetry Rows
+  const maxCount = Math.max(1, ...categories.map((c) => c.items.length));
+  const domainRows = categories
     .map((cat, idx) => {
-      const pw = 158;
-      const gap = 10.5;
-      const px = Math.round(24 + idx * (pw + gap));
-      const py = 208;
+      const y = 96 + idx * 41;
       const accent = accentHex(cat.accent);
-      const shortTitle = SHORT_DOMAINS[cat.code] || cat.code;
+      const meta = YAML_KEYS[cat.code] || { short: cat.title.toUpperCase() };
+      const barMax = 186;
+      const barW = Math.round((cat.items.length / maxCount) * barMax);
       return `<g>
-  <rect x="${px}" y="${py}" width="${pw}" height="46" rx="7" fill="${THEME.panel}" stroke="${THEME.border}"/>
-  <rect x="${px}" y="${py}" width="${pw}" height="1.8" rx="1" fill="${accent}" fill-opacity="0.75"/>
-  <circle cx="${px + 14}" cy="${py + 18}" r="2.8" fill="${accent}">
-    <animate attributeName="opacity" values="1;0.3;1" dur="${(2.0 + idx * 0.35).toFixed(2)}s" repeatCount="indefinite"/>
-  </circle>
-  <text x="${px + 24}" y="${py + 21}" font-family="${THEME.mono}" font-size="8" font-weight="700" letter-spacing="0.9" fill="${THEME.ink}">${esc(cat.code)} // ${esc(shortTitle)}</text>
-  <text x="${px + 14}" y="${py + 36}" font-family="${THEME.mono}" font-size="7.2" fill="${THEME.mute}">${cat.items.length} TECHNOLOGIES</text>
+  <rect x="634" y="${y}" width="208" height="33" rx="5" fill="${THEME.panelAlt}" stroke="${THEME.border}"/>
+  <rect x="634" y="${y}" width="2.5" height="33" rx="1.2" fill="${accent}"/>
+  <text x="646" y="${y + 15}" font-family="${THEME.mono}" font-size="8" font-weight="700" letter-spacing="0.8" fill="${THEME.ink}">${esc(cat.code)} // ${esc(meta.short)}</text>
+  <text x="832" y="${y + 15}" text-anchor="end" font-family="${THEME.mono}" font-size="8" font-weight="700" fill="${accent}">${cat.items.length}</text>
+  <rect x="646" y="${y + 22}" width="${barMax}" height="3.5" rx="1.75" fill="${THEME.bg}"/>
+  <rect x="646" y="${y + 22}" width="0" height="3.5" rx="1.75" fill="${accent}">
+    <animate attributeName="width" from="0" to="${barW}" dur="1.0s" begin="${(idx * 0.12).toFixed(2)}s" fill="freeze"/>
+  </rect>
 </g>`;
     })
     .join('\n');
 
   const extraDefs = `
-  <clipPath id="marqueeClip">
-    <rect x="${stageX}" y="${stageY}" width="${stageW}" height="${stageH}" rx="8"/>
+  <clipPath id="ideClip">
+    <rect x="24" y="84" width="580" height="226" rx="6"/>
   </clipPath>
-  <linearGradient id="fadeLeft" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="${THEME.panel}" stop-opacity="1"/>
-    <stop offset="100%" stop-color="${THEME.panel}" stop-opacity="0"/>
-  </linearGradient>
-  <linearGradient id="fadeRight" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="${THEME.panel}" stop-opacity="0"/>
-    <stop offset="100%" stop-color="${THEME.panel}" stop-opacity="1"/>
+  <linearGradient id="ideScan" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="${THEME.cyan}" stop-opacity="0"/>
+    <stop offset="50%" stop-color="${THEME.cyan}" stop-opacity="0.06"/>
+    <stop offset="100%" stop-color="${THEME.cyan}" stop-opacity="0"/>
   </linearGradient>`;
+
+  const extraCss = `
+  @keyframes ideBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  @keyframes ideSweep { 0% { transform: translateY(70px); } 100% { transform: translateY(315px); } }
+  .ideCursor { animation: ideBlink 1.05s infinite; }
+  .ideScan { animation: ideSweep 5.8s linear infinite; }`;
 
   return `${svgFrameOpen(
     width,
     height,
-    'Personal Tech Stack — Kinetic Dual-Track Arsenal',
-    `${totalItems} technologies across ${categories.length} engineering domains in a dual-track marquee.`,
+    'Personal Tech Stack — stack.yaml Code Console',
+    `${totalItems} technologies across ${categories.length} domains in YAML console format.`,
     extraDefs,
-    '',
+    extraCss,
     THEME.amber
   )}
 
 <text x="32" y="38" font-family="${THEME.mono}" font-size="9" letter-spacing="2" fill="${THEME.amber}">05 // PERSONAL TECH ARSENAL</text>
-<text x="848" y="38" text-anchor="end" font-family="${THEME.mono}" font-size="8" letter-spacing="0.8" fill="${THEME.mute}">${totalItems} TOOLS · LIVE MARQUEE</text>
+<text x="848" y="38" text-anchor="end" font-family="${THEME.mono}" font-size="8" letter-spacing="0.8" fill="${THEME.mute}">~/ARSENAL/STACK.YAML · ${totalItems} MODULES</text>
 <line x1="32" y1="48" x2="848" y2="48" stroke="${THEME.border}"/>
 
-<!-- Marquee Stage -->
-<rect x="${stageX}" y="${stageY}" width="${stageW}" height="${stageH}" rx="8" fill="${THEME.panel}" stroke="${THEME.border}"/>
-<g clip-path="url(#marqueeClip)">
-  ${renderMarqueeRow(row1Items, { y: 74, direction: 'left', durSec: 36 })}
-  ${renderMarqueeRow(row2Items, { y: 132, direction: 'right', durSec: 44 })}
+<!-- Left IDE Console -->
+<g>
+  <rect x="24" y="58" width="580" height="252" rx="8" fill="${THEME.panel}" stroke="${THEME.border}"/>
+  <path d="M24 66 a8 8 0 0 1 8 -8 h564 a8 8 0 0 1 8 8 v18 h-580 z" fill="${THEME.panelAlt}"/>
+  <line x1="24" y1="84" x2="604" y2="84" stroke="${THEME.border}"/>
+  <circle cx="40" cy="71" r="3.8" fill="#ef4444" fill-opacity="0.85"/>
+  <circle cx="53" cy="71" r="3.8" fill="#f59e0b" fill-opacity="0.85"/>
+  <circle cx="66" cy="71" r="3.8" fill="#10b981" fill-opacity="0.85"/>
 
-  <!-- Smooth edge fade masks -->
-  <rect x="${stageX}" y="${stageY}" width="84" height="${stageH}" fill="url(#fadeLeft)"/>
-  <rect x="${stageX + stageW - 84}" y="${stageY}" width="84" height="${stageH}" fill="url(#fadeRight)"/>
+  <rect x="84" y="62" width="110" height="22" rx="4" fill="${THEME.panel}" stroke="${THEME.border}"/>
+  <rect x="84" y="62" width="110" height="1.8" rx="1" fill="${THEME.amber}"/>
+  <text x="139" y="76" text-anchor="middle" font-family="${THEME.mono}" font-size="8" fill="${THEME.ink}">stack.yaml</text>
+  <text x="588" y="75" text-anchor="end" font-family="${THEME.mono}" font-size="7.4" fill="${THEME.mute}">UTF-8 · YAML</text>
+
+  <line x1="56" y1="84" x2="56" y2="310" stroke="${THEME.border}" stroke-opacity="0.65"/>
+  <g clip-path="url(#ideClip)">
+    <rect class="ideScan" x="24" y="0" width="580" height="32" fill="url(#ideScan)"/>
+  </g>
+
+  ${codeRows}
+
+  <text x="48" y="${cursorY}" text-anchor="end" font-family="${THEME.mono}" font-size="8.2" fill="${THEME.faint}">${String(lines.length + 1).padStart(2, '0')}</text>
+  <rect class="ideCursor" x="66" y="${cursorY - 9}" width="6.5" height="11" rx="1" fill="${THEME.cyan}"/>
+  <text x="588" y="${cursorY}" text-anchor="end" font-family="${THEME.mono}" font-size="7.2" fill="${THEME.emerald}">✓ ${totalItems} modules indexed</text>
 </g>
 
-<!-- Domain Summary Strip -->
-${domainPills}
+<!-- Right Domain Index -->
+<g>
+  <rect x="620" y="58" width="236" height="252" rx="8" fill="${THEME.panel}" stroke="${THEME.border}"/>
+  <text x="636" y="77" font-family="${THEME.mono}" font-size="8" letter-spacing="1.3" fill="${THEME.cyan}">DOMAIN INDEX</text>
+  <circle cx="804" cy="74" r="2.6" fill="${THEME.emerald}">
+    <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <text x="842" y="77" text-anchor="end" font-family="${THEME.mono}" font-size="7.2" fill="${THEME.emerald}">READY</text>
+  <line x1="634" y1="86" x2="842" y2="86" stroke="${THEME.border}"/>
+
+  ${domainRows}
+</g>
 
 </svg>`;
 }

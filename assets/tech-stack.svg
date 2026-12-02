@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="278" viewBox="0 0 880 278" role="img" aria-labelledby="t d">
-<title id="t">Personal Tech Stack — Kinetic Dual-Track Arsenal</title>
-<desc id="d">34 technologies across 5 engineering domains in a dual-track marquee.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="328" viewBox="0 0 880 328" role="img" aria-labelledby="t d">
+<title id="t">Personal Tech Stack — stack.yaml Code Console</title>
+<desc id="d">34 technologies across 5 domains in YAML console format.</desc>
 <defs>
   <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0%" stop-color="#080c12"/>
@@ -21,16 +21,13 @@
     <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
   </filter>
   
-  <clipPath id="marqueeClip">
-    <rect x="24" y="60" width="832" height="132" rx="8"/>
+  <clipPath id="ideClip">
+    <rect x="24" y="84" width="580" height="226" rx="6"/>
   </clipPath>
-  <linearGradient id="fadeLeft" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#0b1018" stop-opacity="1"/>
-    <stop offset="100%" stop-color="#0b1018" stop-opacity="0"/>
-  </linearGradient>
-  <linearGradient id="fadeRight" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#0b1018" stop-opacity="0"/>
-    <stop offset="100%" stop-color="#0b1018" stop-opacity="1"/>
+  <linearGradient id="ideScan" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.06"/>
+    <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
   </linearGradient>
 </defs>
 <style>
@@ -38,627 +35,167 @@
   @keyframes pingRing { 0% { r: 3; opacity: 0.85; } 100% { r: 10; opacity: 0; } }
   @keyframes sheenSlide { 0% { transform: translateX(-220px); } 100% { transform: translateX(960px); } }
   
+  @keyframes ideBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+  @keyframes ideSweep { 0% { transform: translateY(70px); } 100% { transform: translateY(315px); } }
+  .ideCursor { animation: ideBlink 1.05s infinite; }
+  .ideScan { animation: ideSweep 5.8s linear infinite; }
 </style>
-<rect width="880" height="278" rx="10" fill="url(#bgGrad)"/>
-<rect width="880" height="278" rx="10" fill="url(#microGrid)"/>
-<rect x="0.5" y="0.5" width="879" height="277" rx="9.5" fill="none" stroke="#1c2636"/>
+<rect width="880" height="328" rx="10" fill="url(#bgGrad)"/>
+<rect width="880" height="328" rx="10" fill="url(#microGrid)"/>
+<rect x="0.5" y="0.5" width="879" height="327" rx="9.5" fill="none" stroke="#1c2636"/>
 <rect x="24" y="0" width="832" height="1.5" fill="url(#topAccent)"/>
 <g fill="none" stroke="#f59e0b" stroke-width="1.2" stroke-opacity="0.55">
   <path d="M10 20 V10 H20"/>
   <path d="M860 10 H870 V20"/>
-  <path d="M10 258 V268 H20"/>
-  <path d="M860 268 H870 V258"/>
+  <path d="M10 308 V318 H20"/>
+  <path d="M860 318 H870 V308"/>
 </g>
 
 
 <text x="32" y="38" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" letter-spacing="2" fill="#f59e0b">05 // PERSONAL TECH ARSENAL</text>
-<text x="848" y="38" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" letter-spacing="0.8" fill="#64748b">34 TOOLS · LIVE MARQUEE</text>
+<text x="848" y="38" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" letter-spacing="0.8" fill="#64748b">~/ARSENAL/STACK.YAML · 34 MODULES</text>
 <line x1="32" y1="48" x2="848" y2="48" stroke="#1c2636"/>
 
-<!-- Marquee Stage -->
-<rect x="24" y="60" width="832" height="132" rx="8" fill="#0b1018" stroke="#1c2636"/>
-<g clip-path="url(#marqueeClip)">
-  <g>
-  <g>
-  <rect x="0" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="0" y="82" width="2.5" height="28" rx="1.2" fill="#f59e0b"/>
-  <rect x="10" y="84" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="23" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">PY</text>
-  <text x="43" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Python</text>
-  <text x="43" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">LANGUAGE</text>
-</g>
-<g>
-  <rect x="160" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="160" y="82" width="2.5" height="28" rx="1.2" fill="#f59e0b"/>
-  <rect x="170" y="84" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="183" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">JV</text>
-  <text x="203" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Java</text>
-  <text x="203" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">LANGUAGE</text>
-</g>
-<g>
-  <rect x="320" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="320" y="82" width="2.5" height="28" rx="1.2" fill="#f59e0b"/>
-  <rect x="330" y="84" width="30" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="345" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">SOL</text>
-  <text x="367" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Solidity</text>
-  <text x="367" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">LANGUAGE</text>
-</g>
-<g>
-  <rect x="480" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="480" y="82" width="2.5" height="28" rx="1.2" fill="#f59e0b"/>
-  <rect x="490" y="84" width="30" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="505" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">C++</text>
-  <text x="527" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">C++</text>
-  <text x="527" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">LANGUAGE</text>
-</g>
-<g>
-  <rect x="640" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="640" y="82" width="2.5" height="28" rx="1.2" fill="#f59e0b"/>
-  <rect x="650" y="84" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="663" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">C</text>
-  <text x="683" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">C</text>
-  <text x="683" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">LANGUAGE</text>
-</g>
-<g>
-  <rect x="800" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="800" y="82" width="2.5" height="28" rx="1.2" fill="#f59e0b"/>
-  <rect x="810" y="84" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="823" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">DA</text>
-  <text x="843" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Dart</text>
-  <text x="843" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">LANGUAGE</text>
-</g>
-<g>
-  <rect x="960" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="960" y="82" width="2.5" height="28" rx="1.2" fill="#f59e0b"/>
-  <rect x="970" y="84" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="983" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">TS</text>
-  <text x="1003" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">TypeScript</text>
-  <text x="1003" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">LANGUAGE</text>
-</g>
-<g>
-  <rect x="1120" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="1120" y="82" width="2.5" height="28" rx="1.2" fill="#f59e0b"/>
-  <rect x="1130" y="84" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="1143" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">SH</text>
-  <text x="1163" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Bash</text>
-  <text x="1163" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">LANGUAGE</text>
-</g>
-<g>
-  <rect x="1280" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="1280" y="82" width="2.5" height="28" rx="1.2" fill="#22d3ee"/>
-  <rect x="1290" y="84" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="1303" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#22d3ee">NX</text>
-  <text x="1323" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Next.js 14</text>
-  <text x="1323" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">FRAMEWORK</text>
-</g>
-<g>
-  <rect x="1440" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="1440" y="82" width="2.5" height="28" rx="1.2" fill="#22d3ee"/>
-  <rect x="1450" y="84" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="1463" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#22d3ee">RC</text>
-  <text x="1483" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">React 18</text>
-  <text x="1483" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">FRAMEWORK</text>
-</g>
-<g>
-  <rect x="1600" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="1600" y="82" width="2.5" height="28" rx="1.2" fill="#22d3ee"/>
-  <rect x="1610" y="84" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="1623" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#22d3ee">FL</text>
-  <text x="1643" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Flutter</text>
-  <text x="1643" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">FRAMEWORK</text>
-</g>
-<g>
-  <rect x="1760" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="1760" y="82" width="2.5" height="28" rx="1.2" fill="#22d3ee"/>
-  <rect x="1770" y="84" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="1783" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#22d3ee">FA</text>
-  <text x="1803" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">FastAPI</text>
-  <text x="1803" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">FRAMEWORK</text>
-</g>
-<g>
-  <rect x="1920" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="1920" y="82" width="2.5" height="28" rx="1.2" fill="#22d3ee"/>
-  <rect x="1930" y="84" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="1943" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#22d3ee">ND</text>
-  <text x="1963" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Node.js</text>
-  <text x="1963" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">FRAMEWORK</text>
-</g>
-<g>
-  <rect x="2080" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="2080" y="82" width="2.5" height="28" rx="1.2" fill="#22d3ee"/>
-  <rect x="2090" y="84" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="2103" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#22d3ee">FK</text>
-  <text x="2123" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Flask</text>
-  <text x="2123" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">FRAMEWORK</text>
-</g>
-<g>
-  <rect x="2240" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="2240" y="82" width="2.5" height="28" rx="1.2" fill="#22d3ee"/>
-  <rect x="2250" y="84" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="2263" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#22d3ee">TW</text>
-  <text x="2283" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Tailwind CSS</text>
-  <text x="2283" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">FRAMEWORK</text>
-</g>
-  <g>
-  <rect x="2400" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="2400" y="82" width="2.5" height="28" rx="1.2" fill="#f59e0b"/>
-  <rect x="2410" y="84" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="2423" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">PY</text>
-  <text x="2443" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Python</text>
-  <text x="2443" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">LANGUAGE</text>
-</g>
-<g>
-  <rect x="2560" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="2560" y="82" width="2.5" height="28" rx="1.2" fill="#f59e0b"/>
-  <rect x="2570" y="84" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="2583" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">JV</text>
-  <text x="2603" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Java</text>
-  <text x="2603" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">LANGUAGE</text>
-</g>
-<g>
-  <rect x="2720" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="2720" y="82" width="2.5" height="28" rx="1.2" fill="#f59e0b"/>
-  <rect x="2730" y="84" width="30" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="2745" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">SOL</text>
-  <text x="2767" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Solidity</text>
-  <text x="2767" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">LANGUAGE</text>
-</g>
-<g>
-  <rect x="2880" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="2880" y="82" width="2.5" height="28" rx="1.2" fill="#f59e0b"/>
-  <rect x="2890" y="84" width="30" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="2905" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">C++</text>
-  <text x="2927" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">C++</text>
-  <text x="2927" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">LANGUAGE</text>
-</g>
-<g>
-  <rect x="3040" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="3040" y="82" width="2.5" height="28" rx="1.2" fill="#f59e0b"/>
-  <rect x="3050" y="84" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="3063" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">C</text>
-  <text x="3083" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">C</text>
-  <text x="3083" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">LANGUAGE</text>
-</g>
-<g>
-  <rect x="3200" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="3200" y="82" width="2.5" height="28" rx="1.2" fill="#f59e0b"/>
-  <rect x="3210" y="84" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="3223" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">DA</text>
-  <text x="3243" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Dart</text>
-  <text x="3243" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">LANGUAGE</text>
-</g>
-<g>
-  <rect x="3360" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="3360" y="82" width="2.5" height="28" rx="1.2" fill="#f59e0b"/>
-  <rect x="3370" y="84" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="3383" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">TS</text>
-  <text x="3403" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">TypeScript</text>
-  <text x="3403" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">LANGUAGE</text>
-</g>
-<g>
-  <rect x="3520" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="3520" y="82" width="2.5" height="28" rx="1.2" fill="#f59e0b"/>
-  <rect x="3530" y="84" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="3543" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">SH</text>
-  <text x="3563" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Bash</text>
-  <text x="3563" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">LANGUAGE</text>
-</g>
-<g>
-  <rect x="3680" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="3680" y="82" width="2.5" height="28" rx="1.2" fill="#22d3ee"/>
-  <rect x="3690" y="84" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="3703" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#22d3ee">NX</text>
-  <text x="3723" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Next.js 14</text>
-  <text x="3723" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">FRAMEWORK</text>
-</g>
-<g>
-  <rect x="3840" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="3840" y="82" width="2.5" height="28" rx="1.2" fill="#22d3ee"/>
-  <rect x="3850" y="84" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="3863" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#22d3ee">RC</text>
-  <text x="3883" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">React 18</text>
-  <text x="3883" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">FRAMEWORK</text>
-</g>
-<g>
-  <rect x="4000" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="4000" y="82" width="2.5" height="28" rx="1.2" fill="#22d3ee"/>
-  <rect x="4010" y="84" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="4023" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#22d3ee">FL</text>
-  <text x="4043" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Flutter</text>
-  <text x="4043" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">FRAMEWORK</text>
-</g>
-<g>
-  <rect x="4160" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="4160" y="82" width="2.5" height="28" rx="1.2" fill="#22d3ee"/>
-  <rect x="4170" y="84" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="4183" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#22d3ee">FA</text>
-  <text x="4203" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">FastAPI</text>
-  <text x="4203" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">FRAMEWORK</text>
-</g>
-<g>
-  <rect x="4320" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="4320" y="82" width="2.5" height="28" rx="1.2" fill="#22d3ee"/>
-  <rect x="4330" y="84" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="4343" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#22d3ee">ND</text>
-  <text x="4363" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Node.js</text>
-  <text x="4363" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">FRAMEWORK</text>
-</g>
-<g>
-  <rect x="4480" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="4480" y="82" width="2.5" height="28" rx="1.2" fill="#22d3ee"/>
-  <rect x="4490" y="84" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="4503" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#22d3ee">FK</text>
-  <text x="4523" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Flask</text>
-  <text x="4523" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">FRAMEWORK</text>
-</g>
-<g>
-  <rect x="4640" y="74" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="4640" y="82" width="2.5" height="28" rx="1.2" fill="#22d3ee"/>
-  <rect x="4650" y="84" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="4663" y="99.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#22d3ee">TW</text>
-  <text x="4683" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Tailwind CSS</text>
-  <text x="4683" y="107" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">FRAMEWORK</text>
-</g>
-  <animateTransform attributeName="transform" type="translate" from="0 0" to="-2400 0" dur="36s" repeatCount="indefinite"/>
-</g>
-  <g>
-  <g>
-  <rect x="0" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="0" y="140" width="2.5" height="28" rx="1.2" fill="#a78bfa"/>
-  <rect x="10" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="23" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#a78bfa">Y8</text>
-  <text x="43" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">YOLOv8</text>
-  <text x="43" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">AI / DATA</text>
-</g>
-<g>
-  <rect x="160" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="160" y="140" width="2.5" height="28" rx="1.2" fill="#a78bfa"/>
-  <rect x="170" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="183" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#a78bfa">CV</text>
-  <text x="203" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">OpenCV</text>
-  <text x="203" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">AI / DATA</text>
-</g>
-<g>
-  <rect x="320" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="320" y="140" width="2.5" height="28" rx="1.2" fill="#a78bfa"/>
-  <rect x="330" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="343" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#a78bfa">GM</text>
-  <text x="363" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Gemini AI</text>
-  <text x="363" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">AI / DATA</text>
-</g>
-<g>
-  <rect x="480" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="480" y="140" width="2.5" height="28" rx="1.2" fill="#a78bfa"/>
-  <rect x="490" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="503" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#a78bfa">LG</text>
-  <text x="523" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">LangGraph</text>
-  <text x="523" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">AI / DATA</text>
-</g>
-<g>
-  <rect x="640" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="640" y="140" width="2.5" height="28" rx="1.2" fill="#a78bfa"/>
-  <rect x="650" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="663" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#a78bfa">OC</text>
-  <text x="683" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">PyMuPDF</text>
-  <text x="683" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">AI / DATA</text>
-</g>
-<g>
-  <rect x="800" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="800" y="140" width="2.5" height="28" rx="1.2" fill="#a78bfa"/>
-  <rect x="810" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="823" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#a78bfa">SP</text>
-  <text x="843" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">spaCy</text>
-  <text x="843" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">AI / DATA</text>
-</g>
-<g>
-  <rect x="960" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="960" y="140" width="2.5" height="28" rx="1.2" fill="#a78bfa"/>
-  <rect x="970" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="983" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#a78bfa">PD</text>
-  <text x="1003" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">NumPy/Pandas</text>
-  <text x="1003" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">AI / DATA</text>
-</g>
-<g>
-  <rect x="1120" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="1120" y="140" width="2.5" height="28" rx="1.2" fill="#34d399"/>
-  <rect x="1130" y="142" width="30" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="1145" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#34d399">MST</text>
-  <text x="1167" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">MST Chain</text>
-  <text x="1167" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">DATA / WEB3</text>
-</g>
-<g>
-  <rect x="1280" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="1280" y="140" width="2.5" height="28" rx="1.2" fill="#34d399"/>
-  <rect x="1290" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="1303" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#34d399">PG</text>
-  <text x="1323" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">PostgreSQL</text>
-  <text x="1323" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">DATA / WEB3</text>
-</g>
-<g>
-  <rect x="1440" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="1440" y="140" width="2.5" height="28" rx="1.2" fill="#34d399"/>
-  <rect x="1450" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="1463" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#34d399">MY</text>
-  <text x="1483" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">MySQL</text>
-  <text x="1483" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">DATA / WEB3</text>
-</g>
-<g>
-  <rect x="1600" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="1600" y="140" width="2.5" height="28" rx="1.2" fill="#34d399"/>
-  <rect x="1610" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="1623" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#34d399">SL</text>
-  <text x="1643" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">SQLite</text>
-  <text x="1643" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">DATA / WEB3</text>
-</g>
-<g>
-  <rect x="1760" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="1760" y="140" width="2.5" height="28" rx="1.2" fill="#34d399"/>
-  <rect x="1770" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="1783" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#34d399">FB</text>
-  <text x="1803" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Firebase</text>
-  <text x="1803" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">DATA / WEB3</text>
-</g>
-<g>
-  <rect x="1920" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="1920" y="140" width="2.5" height="28" rx="1.2" fill="#34d399"/>
-  <rect x="1930" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="1943" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#34d399">CR</text>
-  <text x="1963" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">ChromaDB</text>
-  <text x="1963" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">DATA / WEB3</text>
-</g>
-<g>
-  <rect x="2080" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="2080" y="140" width="2.5" height="28" rx="1.2" fill="#f59e0b"/>
-  <rect x="2090" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="2103" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">GT</text>
-  <text x="2123" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Git &amp; GitHub</text>
-  <text x="2123" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">SEC / OPS</text>
-</g>
-<g>
-  <rect x="2240" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="2240" y="140" width="2.5" height="28" rx="1.2" fill="#f59e0b"/>
-  <rect x="2250" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="2263" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">LX</text>
-  <text x="2283" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Linux Debian</text>
-  <text x="2283" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">SEC / OPS</text>
-</g>
-<g>
-  <rect x="2400" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="2400" y="140" width="2.5" height="28" rx="1.2" fill="#f59e0b"/>
-  <rect x="2410" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="2423" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">BP</text>
-  <text x="2443" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Burp Suite</text>
-  <text x="2443" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">SEC / OPS</text>
-</g>
-<g>
-  <rect x="2560" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="2560" y="140" width="2.5" height="28" rx="1.2" fill="#f59e0b"/>
-  <rect x="2570" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="2583" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">NM</text>
-  <text x="2603" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Nmap</text>
-  <text x="2603" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">SEC / OPS</text>
-</g>
-<g>
-  <rect x="2720" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="2720" y="140" width="2.5" height="28" rx="1.2" fill="#f59e0b"/>
-  <rect x="2730" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="2743" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">MP</text>
-  <text x="2763" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">OWASP ZAP</text>
-  <text x="2763" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">SEC / OPS</text>
-</g>
-<g>
-  <rect x="2880" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="2880" y="140" width="2.5" height="28" rx="1.2" fill="#f59e0b"/>
-  <rect x="2890" y="142" width="30" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="2905" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">IDE</text>
-  <text x="2927" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">VS Code</text>
-  <text x="2927" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">SEC / OPS</text>
-</g>
-  <g>
-  <rect x="3040" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="3040" y="140" width="2.5" height="28" rx="1.2" fill="#a78bfa"/>
-  <rect x="3050" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="3063" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#a78bfa">Y8</text>
-  <text x="3083" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">YOLOv8</text>
-  <text x="3083" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">AI / DATA</text>
-</g>
-<g>
-  <rect x="3200" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="3200" y="140" width="2.5" height="28" rx="1.2" fill="#a78bfa"/>
-  <rect x="3210" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="3223" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#a78bfa">CV</text>
-  <text x="3243" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">OpenCV</text>
-  <text x="3243" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">AI / DATA</text>
-</g>
-<g>
-  <rect x="3360" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="3360" y="140" width="2.5" height="28" rx="1.2" fill="#a78bfa"/>
-  <rect x="3370" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="3383" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#a78bfa">GM</text>
-  <text x="3403" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Gemini AI</text>
-  <text x="3403" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">AI / DATA</text>
-</g>
-<g>
-  <rect x="3520" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="3520" y="140" width="2.5" height="28" rx="1.2" fill="#a78bfa"/>
-  <rect x="3530" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="3543" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#a78bfa">LG</text>
-  <text x="3563" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">LangGraph</text>
-  <text x="3563" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">AI / DATA</text>
-</g>
-<g>
-  <rect x="3680" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="3680" y="140" width="2.5" height="28" rx="1.2" fill="#a78bfa"/>
-  <rect x="3690" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="3703" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#a78bfa">OC</text>
-  <text x="3723" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">PyMuPDF</text>
-  <text x="3723" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">AI / DATA</text>
-</g>
-<g>
-  <rect x="3840" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="3840" y="140" width="2.5" height="28" rx="1.2" fill="#a78bfa"/>
-  <rect x="3850" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="3863" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#a78bfa">SP</text>
-  <text x="3883" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">spaCy</text>
-  <text x="3883" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">AI / DATA</text>
-</g>
-<g>
-  <rect x="4000" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="4000" y="140" width="2.5" height="28" rx="1.2" fill="#a78bfa"/>
-  <rect x="4010" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="4023" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#a78bfa">PD</text>
-  <text x="4043" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">NumPy/Pandas</text>
-  <text x="4043" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">AI / DATA</text>
-</g>
-<g>
-  <rect x="4160" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="4160" y="140" width="2.5" height="28" rx="1.2" fill="#34d399"/>
-  <rect x="4170" y="142" width="30" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="4185" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#34d399">MST</text>
-  <text x="4207" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">MST Chain</text>
-  <text x="4207" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">DATA / WEB3</text>
-</g>
-<g>
-  <rect x="4320" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="4320" y="140" width="2.5" height="28" rx="1.2" fill="#34d399"/>
-  <rect x="4330" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="4343" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#34d399">PG</text>
-  <text x="4363" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">PostgreSQL</text>
-  <text x="4363" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">DATA / WEB3</text>
-</g>
-<g>
-  <rect x="4480" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="4480" y="140" width="2.5" height="28" rx="1.2" fill="#34d399"/>
-  <rect x="4490" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="4503" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#34d399">MY</text>
-  <text x="4523" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">MySQL</text>
-  <text x="4523" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">DATA / WEB3</text>
-</g>
-<g>
-  <rect x="4640" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="4640" y="140" width="2.5" height="28" rx="1.2" fill="#34d399"/>
-  <rect x="4650" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="4663" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#34d399">SL</text>
-  <text x="4683" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">SQLite</text>
-  <text x="4683" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">DATA / WEB3</text>
-</g>
-<g>
-  <rect x="4800" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="4800" y="140" width="2.5" height="28" rx="1.2" fill="#34d399"/>
-  <rect x="4810" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="4823" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#34d399">FB</text>
-  <text x="4843" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Firebase</text>
-  <text x="4843" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">DATA / WEB3</text>
-</g>
-<g>
-  <rect x="4960" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="4960" y="140" width="2.5" height="28" rx="1.2" fill="#34d399"/>
-  <rect x="4970" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="4983" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#34d399">CR</text>
-  <text x="5003" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">ChromaDB</text>
-  <text x="5003" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">DATA / WEB3</text>
-</g>
-<g>
-  <rect x="5120" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="5120" y="140" width="2.5" height="28" rx="1.2" fill="#f59e0b"/>
-  <rect x="5130" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="5143" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">GT</text>
-  <text x="5163" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Git &amp; GitHub</text>
-  <text x="5163" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">SEC / OPS</text>
-</g>
-<g>
-  <rect x="5280" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="5280" y="140" width="2.5" height="28" rx="1.2" fill="#f59e0b"/>
-  <rect x="5290" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="5303" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">LX</text>
-  <text x="5323" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Linux Debian</text>
-  <text x="5323" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">SEC / OPS</text>
-</g>
-<g>
-  <rect x="5440" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="5440" y="140" width="2.5" height="28" rx="1.2" fill="#f59e0b"/>
-  <rect x="5450" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="5463" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">BP</text>
-  <text x="5483" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Burp Suite</text>
-  <text x="5483" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">SEC / OPS</text>
-</g>
-<g>
-  <rect x="5600" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="5600" y="140" width="2.5" height="28" rx="1.2" fill="#f59e0b"/>
-  <rect x="5610" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="5623" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">NM</text>
-  <text x="5643" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Nmap</text>
-  <text x="5643" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">SEC / OPS</text>
-</g>
-<g>
-  <rect x="5760" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="5760" y="140" width="2.5" height="28" rx="1.2" fill="#f59e0b"/>
-  <rect x="5770" y="142" width="26" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="5783" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">MP</text>
-  <text x="5803" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">OWASP ZAP</text>
-  <text x="5803" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">SEC / OPS</text>
-</g>
-<g>
-  <rect x="5920" y="132" width="148" height="44" rx="7" fill="#0f1622" stroke="#1c2636"/>
-  <rect x="5920" y="140" width="2.5" height="28" rx="1.2" fill="#f59e0b"/>
-  <rect x="5930" y="142" width="30" height="24" rx="4" fill="#070a0f" stroke="#2a384f" stroke-width="0.8"/>
-  <text x="5945" y="157.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">IDE</text>
-  <text x="5967" y="153" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">VS Code</text>
-  <text x="5967" y="165" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.6" letter-spacing="0.8" fill="#64748b">SEC / OPS</text>
-</g>
-  <animateTransform attributeName="transform" type="translate" from="-3040 0" to="0 0" dur="44s" repeatCount="indefinite"/>
+<!-- Left IDE Console -->
+<g>
+  <rect x="24" y="58" width="580" height="252" rx="8" fill="#0b1018" stroke="#1c2636"/>
+  <path d="M24 66 a8 8 0 0 1 8 -8 h564 a8 8 0 0 1 8 8 v18 h-580 z" fill="#0f1622"/>
+  <line x1="24" y1="84" x2="604" y2="84" stroke="#1c2636"/>
+  <circle cx="40" cy="71" r="3.8" fill="#ef4444" fill-opacity="0.85"/>
+  <circle cx="53" cy="71" r="3.8" fill="#f59e0b" fill-opacity="0.85"/>
+  <circle cx="66" cy="71" r="3.8" fill="#10b981" fill-opacity="0.85"/>
+
+  <rect x="84" y="62" width="110" height="22" rx="4" fill="#0b1018" stroke="#1c2636"/>
+  <rect x="84" y="62" width="110" height="1.8" rx="1" fill="#f59e0b"/>
+  <text x="139" y="76" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#f1f5f9">stack.yaml</text>
+  <text x="588" y="75" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.4" fill="#64748b">UTF-8 · YAML</text>
+
+  <line x1="56" y1="84" x2="56" y2="310" stroke="#1c2636" stroke-opacity="0.65"/>
+  <g clip-path="url(#ideClip)">
+    <rect class="ideScan" x="24" y="0" width="580" height="32" fill="url(#ideScan)"/>
+  </g>
+
+  <g opacity="0">
+  <animate attributeName="opacity" from="0" to="1" dur="0.45s" begin="0.00s" fill="freeze"/>
+  <text x="48" y="104" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.2" fill="#3e4c63">01</text>
+  <text x="66" y="104" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="400" fill="#64748b"># SG-07 Personal Engineering Arsenal (34 modules)</text>
+</g>
+<g opacity="0">
+  <animate attributeName="opacity" from="0" to="1" dur="0.45s" begin="0.08s" fill="freeze"/>
+  <text x="48" y="121.2" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.2" fill="#3e4c63">02</text>
+  <text x="66" y="121.2" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#f59e0b">languages:</text>
+</g>
+<g opacity="0">
+  <animate attributeName="opacity" from="0" to="1" dur="0.45s" begin="0.16s" fill="freeze"/>
+  <text x="48" y="138.4" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.2" fill="#3e4c63">03</text>
+  <text x="66" y="138.4" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="400" fill="#f1f5f9">  [&quot;Python&quot;, &quot;Java&quot;, &quot;Solidity&quot;, &quot;C++&quot;, &quot;C&quot;, &quot;Dart&quot;, &quot;TypeScript&quot;, &quot;Bash&quot;]</text>
+</g>
+<g opacity="0">
+  <animate attributeName="opacity" from="0" to="1" dur="0.45s" begin="0.24s" fill="freeze"/>
+  <text x="48" y="155.6" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.2" fill="#3e4c63">04</text>
+  <text x="66" y="155.6" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#22d3ee">frameworks:</text>
+</g>
+<g opacity="0">
+  <animate attributeName="opacity" from="0" to="1" dur="0.45s" begin="0.32s" fill="freeze"/>
+  <text x="48" y="172.8" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.2" fill="#3e4c63">05</text>
+  <text x="66" y="172.8" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="400" fill="#f1f5f9">  [&quot;Next.js 14&quot;, &quot;React 18&quot;, &quot;Flutter&quot;, &quot;FastAPI&quot;, &quot;Node.js&quot;, &quot;Flask&quot;, &quot;Tailwind CSS&quot;]</text>
+</g>
+<g opacity="0">
+  <animate attributeName="opacity" from="0" to="1" dur="0.45s" begin="0.40s" fill="freeze"/>
+  <text x="48" y="190" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.2" fill="#3e4c63">06</text>
+  <text x="66" y="190" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#a78bfa">ai_cv_data:</text>
+</g>
+<g opacity="0">
+  <animate attributeName="opacity" from="0" to="1" dur="0.45s" begin="0.48s" fill="freeze"/>
+  <text x="48" y="207.2" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.2" fill="#3e4c63">07</text>
+  <text x="66" y="207.2" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="400" fill="#f1f5f9">  [&quot;YOLOv8&quot;, &quot;OpenCV&quot;, &quot;Gemini AI&quot;, &quot;LangGraph&quot;, &quot;PyMuPDF&quot;, &quot;spaCy&quot;, &quot;NumPy/Pandas&quot;]</text>
+</g>
+<g opacity="0">
+  <animate attributeName="opacity" from="0" to="1" dur="0.45s" begin="0.56s" fill="freeze"/>
+  <text x="48" y="224.39999999999998" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.2" fill="#3e4c63">08</text>
+  <text x="66" y="224.39999999999998" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#34d399">data_web3:</text>
+</g>
+<g opacity="0">
+  <animate attributeName="opacity" from="0" to="1" dur="0.45s" begin="0.64s" fill="freeze"/>
+  <text x="48" y="241.6" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.2" fill="#3e4c63">09</text>
+  <text x="66" y="241.6" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="400" fill="#f1f5f9">  [&quot;MST Chain&quot;, &quot;PostgreSQL&quot;, &quot;MySQL&quot;, &quot;SQLite&quot;, &quot;Firebase&quot;, &quot;ChromaDB&quot;]</text>
+</g>
+<g opacity="0">
+  <animate attributeName="opacity" from="0" to="1" dur="0.45s" begin="0.72s" fill="freeze"/>
+  <text x="48" y="258.79999999999995" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.2" fill="#3e4c63">10</text>
+  <text x="66" y="258.79999999999995" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="700" fill="#f59e0b">sec_tools:</text>
+</g>
+<g opacity="0">
+  <animate attributeName="opacity" from="0" to="1" dur="0.45s" begin="0.80s" fill="freeze"/>
+  <text x="48" y="276" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.2" fill="#3e4c63">11</text>
+  <text x="66" y="276" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" font-weight="400" fill="#f1f5f9">  [&quot;Git &amp; GitHub&quot;, &quot;Linux Debian&quot;, &quot;Burp Suite&quot;, &quot;Nmap&quot;, &quot;OWASP ZAP&quot;, &quot;VS Code&quot;]</text>
 </g>
 
-  <!-- Smooth edge fade masks -->
-  <rect x="24" y="60" width="84" height="132" fill="url(#fadeLeft)"/>
-  <rect x="772" y="60" width="84" height="132" fill="url(#fadeRight)"/>
+  <text x="48" y="293.2" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.2" fill="#3e4c63">12</text>
+  <rect class="ideCursor" x="66" y="284.2" width="6.5" height="11" rx="1" fill="#22d3ee"/>
+  <text x="588" y="293.2" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.2" fill="#34d399">✓ 34 modules indexed</text>
 </g>
 
-<!-- Domain Summary Strip -->
+<!-- Right Domain Index -->
 <g>
-  <rect x="24" y="208" width="158" height="46" rx="7" fill="#0b1018" stroke="#1c2636"/>
-  <rect x="24" y="208" width="158" height="1.8" rx="1" fill="#f59e0b" fill-opacity="0.75"/>
-  <circle cx="38" cy="226" r="2.8" fill="#f59e0b">
-    <animate attributeName="opacity" values="1;0.3;1" dur="2.00s" repeatCount="indefinite"/>
+  <rect x="620" y="58" width="236" height="252" rx="8" fill="#0b1018" stroke="#1c2636"/>
+  <text x="636" y="77" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" letter-spacing="1.3" fill="#22d3ee">DOMAIN INDEX</text>
+  <circle cx="804" cy="74" r="2.6" fill="#34d399">
+    <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
   </circle>
-  <text x="48" y="229" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" letter-spacing="0.9" fill="#f1f5f9">01 // LANGUAGE</text>
-  <text x="38" y="244" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.2" fill="#64748b">8 TECHNOLOGIES</text>
+  <text x="842" y="77" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.2" fill="#34d399">READY</text>
+  <line x1="634" y1="86" x2="842" y2="86" stroke="#1c2636"/>
+
+  <g>
+  <rect x="634" y="96" width="208" height="33" rx="5" fill="#0f1622" stroke="#1c2636"/>
+  <rect x="634" y="96" width="2.5" height="33" rx="1.2" fill="#f59e0b"/>
+  <text x="646" y="111" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" letter-spacing="0.8" fill="#f1f5f9">01 // LANGUAGES</text>
+  <text x="832" y="111" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">8</text>
+  <rect x="646" y="118" width="186" height="3.5" rx="1.75" fill="#070a0f"/>
+  <rect x="646" y="118" width="0" height="3.5" rx="1.75" fill="#f59e0b">
+    <animate attributeName="width" from="0" to="186" dur="1.0s" begin="0.00s" fill="freeze"/>
+  </rect>
 </g>
 <g>
-  <rect x="193" y="208" width="158" height="46" rx="7" fill="#0b1018" stroke="#1c2636"/>
-  <rect x="193" y="208" width="158" height="1.8" rx="1" fill="#22d3ee" fill-opacity="0.75"/>
-  <circle cx="207" cy="226" r="2.8" fill="#22d3ee">
-    <animate attributeName="opacity" values="1;0.3;1" dur="2.35s" repeatCount="indefinite"/>
-  </circle>
-  <text x="217" y="229" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" letter-spacing="0.9" fill="#f1f5f9">02 // FRAMEWORK</text>
-  <text x="207" y="244" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.2" fill="#64748b">7 TECHNOLOGIES</text>
+  <rect x="634" y="137" width="208" height="33" rx="5" fill="#0f1622" stroke="#1c2636"/>
+  <rect x="634" y="137" width="2.5" height="33" rx="1.2" fill="#22d3ee"/>
+  <text x="646" y="152" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" letter-spacing="0.8" fill="#f1f5f9">02 // FRAMEWORKS</text>
+  <text x="832" y="152" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#22d3ee">7</text>
+  <rect x="646" y="159" width="186" height="3.5" rx="1.75" fill="#070a0f"/>
+  <rect x="646" y="159" width="0" height="3.5" rx="1.75" fill="#22d3ee">
+    <animate attributeName="width" from="0" to="163" dur="1.0s" begin="0.12s" fill="freeze"/>
+  </rect>
 </g>
 <g>
-  <rect x="361" y="208" width="158" height="46" rx="7" fill="#0b1018" stroke="#1c2636"/>
-  <rect x="361" y="208" width="158" height="1.8" rx="1" fill="#a78bfa" fill-opacity="0.75"/>
-  <circle cx="375" cy="226" r="2.8" fill="#a78bfa">
-    <animate attributeName="opacity" values="1;0.3;1" dur="2.70s" repeatCount="indefinite"/>
-  </circle>
-  <text x="385" y="229" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" letter-spacing="0.9" fill="#f1f5f9">03 // AI / DATA</text>
-  <text x="375" y="244" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.2" fill="#64748b">7 TECHNOLOGIES</text>
+  <rect x="634" y="178" width="208" height="33" rx="5" fill="#0f1622" stroke="#1c2636"/>
+  <rect x="634" y="178" width="2.5" height="33" rx="1.2" fill="#a78bfa"/>
+  <text x="646" y="193" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" letter-spacing="0.8" fill="#f1f5f9">03 // AI &amp; VISION</text>
+  <text x="832" y="193" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#a78bfa">7</text>
+  <rect x="646" y="200" width="186" height="3.5" rx="1.75" fill="#070a0f"/>
+  <rect x="646" y="200" width="0" height="3.5" rx="1.75" fill="#a78bfa">
+    <animate attributeName="width" from="0" to="163" dur="1.0s" begin="0.24s" fill="freeze"/>
+  </rect>
 </g>
 <g>
-  <rect x="530" y="208" width="158" height="46" rx="7" fill="#0b1018" stroke="#1c2636"/>
-  <rect x="530" y="208" width="158" height="1.8" rx="1" fill="#34d399" fill-opacity="0.75"/>
-  <circle cx="544" cy="226" r="2.8" fill="#34d399">
-    <animate attributeName="opacity" values="1;0.3;1" dur="3.05s" repeatCount="indefinite"/>
-  </circle>
-  <text x="554" y="229" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" letter-spacing="0.9" fill="#f1f5f9">04 // DATA / WEB3</text>
-  <text x="544" y="244" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.2" fill="#64748b">6 TECHNOLOGIES</text>
+  <rect x="634" y="219" width="208" height="33" rx="5" fill="#0f1622" stroke="#1c2636"/>
+  <rect x="634" y="219" width="2.5" height="33" rx="1.2" fill="#34d399"/>
+  <text x="646" y="234" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" letter-spacing="0.8" fill="#f1f5f9">04 // DATA &amp; WEB3</text>
+  <text x="832" y="234" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#34d399">6</text>
+  <rect x="646" y="241" width="186" height="3.5" rx="1.75" fill="#070a0f"/>
+  <rect x="646" y="241" width="0" height="3.5" rx="1.75" fill="#34d399">
+    <animate attributeName="width" from="0" to="140" dur="1.0s" begin="0.36s" fill="freeze"/>
+  </rect>
 </g>
 <g>
-  <rect x="698" y="208" width="158" height="46" rx="7" fill="#0b1018" stroke="#1c2636"/>
-  <rect x="698" y="208" width="158" height="1.8" rx="1" fill="#f59e0b" fill-opacity="0.75"/>
-  <circle cx="712" cy="226" r="2.8" fill="#f59e0b">
-    <animate attributeName="opacity" values="1;0.3;1" dur="3.40s" repeatCount="indefinite"/>
-  </circle>
-  <text x="722" y="229" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" letter-spacing="0.9" fill="#f1f5f9">05 // SEC / OPS</text>
-  <text x="712" y="244" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.2" fill="#64748b">6 TECHNOLOGIES</text>
+  <rect x="634" y="260" width="208" height="33" rx="5" fill="#0f1622" stroke="#1c2636"/>
+  <rect x="634" y="260" width="2.5" height="33" rx="1.2" fill="#f59e0b"/>
+  <text x="646" y="275" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" letter-spacing="0.8" fill="#f1f5f9">05 // SEC &amp; OPS</text>
+  <text x="832" y="275" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" font-weight="700" fill="#f59e0b">6</text>
+  <rect x="646" y="282" width="186" height="3.5" rx="1.75" fill="#070a0f"/>
+  <rect x="646" y="282" width="0" height="3.5" rx="1.75" fill="#f59e0b">
+    <animate attributeName="width" from="0" to="140" dur="1.0s" begin="0.48s" fill="freeze"/>
+  </rect>
+</g>
 </g>
 
 </svg>
