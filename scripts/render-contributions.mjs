@@ -1,130 +1,121 @@
 import { THEME } from './config.mjs';
-import { levelFor } from './github.mjs';
-import { addDays, daysBetween, esc, monthShort, shortDate, svgFrameOpen, weekdayOf } from './svg-utils.mjs';
+import { esc, monthShort, shortDate, svgFrameOpen, weekdayOf } from './svg-utils.mjs';
 
-const LED_COLORS = ['#111824', '#155e75', '#0891b2', '#22d3ee', '#fbbf24'];
+const WEEKDAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 
 function r1(n) {
   return Number(n.toFixed(1));
 }
 
-export function renderContributions({ today, days, from, thresholds, stats, streaks }) {
+export function renderContributions({ today, days, from, stats, streaks }) {
   const width = 880;
   const height = 374;
 
-  const gridStart = addDays(from, -weekdayOf(from));
-  const cols = Math.ceil((daysBetween(gridStart, today) + 1) / 7);
-  const byDate = new Map(days.map((d) => [d.date, d.count]));
+  // 1. Cumulative curve points across the trailing 12 months
+  let running = 0;
+  const cumPoints = days.map((d, idx) => {
+    running += d.count;
+    return { idx, date: d.date, total: running };
+  });
+  const totalMax = Math.max(1, running);
 
-  // Identify exact dates in the current active streak
-  const streakDates = new Set();
-  if (streaks.current > 0) {
-    let cursor = today;
-    if ((byDate.get(cursor) || 0) === 0) cursor = addDays(cursor, -1);
-    for (let i = 0; i < streaks.current; i += 1) {
-      streakDates.add(cursor);
-      cursor = addDays(cursor, -1);
-    }
+  // Sample every ~4 days plus always include first and last point for clean smooth Bezier path
+  const sampled = cumPoints.filter((_, idx) => idx === 0 || idx === cumPoints.length - 1 || idx % 4 === 0);
+
+  const plotX = 50;
+  const plotY = 148;
+  const plotW = 448;
+  const plotH = 166;
+  const nTotal = Math.max(1, cumPoints.length - 1);
+
+  const coords = sampled.map((pt) => [
+    r1(plotX + (pt.idx / nTotal) * plotW),
+    r1(plotY + plotH - (pt.total / totalMax) * plotH),
+  ]);
+  const curvePath = coords.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0]} ${p[1]}`).join(' ');
+  const areaPath = `${curvePath} L${plotX + plotW} ${plotY + plotH} L${plotX} ${plotY + plotH} Z`;
+  const lastPt = coords[coords.length - 1] || [plotX + plotW, plotY];
+
+  // Monthly background sprint bars inside the left plot
+  const byMonth = new Map();
+  for (const d of days) {
+    const ym = d.date.slice(0, 7);
+    byMonth.set(ym, (byMonth.get(ym) || 0) + d.count);
   }
+  const monthEntries = [...byMonth.entries()].sort((a, b) => a[0].localeCompare(b[0])).slice(-12);
+  const maxMonthVal = Math.max(1, ...monthEntries.map((m) => m[1]));
+  const mSlot = plotW / Math.max(1, monthEntries.length);
+  const mBarW = Math.min(20, Math.floor(mSlot * 0.56));
 
-  const cell = 11.4;
-  const gap = 3.2;
-  const pitch = cell + gap;
-  const gridX = 64;
-  const gridY = 126;
-
-  let monthLabels = '';
-  let prevMonth = '';
-  let columnsMarkup = '';
-  const weeklySums = [];
-
-  for (let col = 0; col < cols; col += 1) {
-    const rawColDate = addDays(gridStart, col * 7);
-    const colDate = rawColDate < from ? from : rawColDate;
-    const monthKey = colDate.slice(0, 7);
-    if (monthKey !== prevMonth) {
-      prevMonth = monthKey;
-      if (col < cols - 2) {
-        monthLabels += `<text x="${r1(gridX + col * pitch)}" y="${gridY - 9}" font-family="${THEME.mono}" font-size="7.4" letter-spacing="0.6" fill="${THEME.mute}">${monthShort(colDate)}</text>`;
-      }
-    }
-
-    let colCells = '';
-    let weekSum = 0;
-    for (let row = 0; row < 7; row += 1) {
-      const date = addDays(gridStart, col * 7 + row);
-      if (date < from || date > today) continue;
-      const count = byDate.get(date) || 0;
-      weekSum += count;
-      const level = levelFor(count, thresholds);
-      const x = r1(gridX + col * pitch);
-      const y = r1(gridY + row * pitch);
-      const fill = LED_COLORS[level];
-      const inStreak = streakDates.has(date);
-
-      colCells += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2.3" fill="${fill}" stroke="${
-        inStreak ? THEME.amberBright : level === 0 ? '#1b2535' : fill
-      }" stroke-width="${inStreak ? '1.15' : '0.45'}"${level === 4 ? ' filter="url(#softGlow)"' : ''}/>`;
-
-      if (level > 0) {
-        colCells += `<line x1="${r1(x + 2)}" y1="${r1(y + 1.5)}" x2="${r1(x + cell - 2)}" y2="${r1(y + 1.5)}" stroke="#ffffff" stroke-opacity="${
-          level >= 3 ? '0.42' : '0.2'
-        }" stroke-width="0.9" stroke-linecap="round"/>`;
-      }
-    }
-    weeklySums.push({ col, sum: weekSum });
-
-    const phase = ((col % 22) * 0.14).toFixed(2);
-    columnsMarkup += `<g>
-  <animate attributeName="opacity" values="0.78;1;0.78" dur="3.8s" begin="${phase}s" repeatCount="indefinite"/>
-  ${colCells}
-</g>\n`;
+  const monthBarsMarkup = monthEntries
+    .map(([ym, total], idx) => {
+      const bx = r1(plotX + idx * mSlot + (mSlot - mBarW) / 2);
+      const bh = total > 0 ? Math.max(3, r1((total / maxMonthVal) * (plotH * 0.58))) : 0;
+      const by = r1(plotY + plotH - bh);
+      const isHot = total === maxMonthVal && total > 0;
+      return `<g>
+  ${
+    bh > 0
+      ? `<rect x="${bx}" y="${plotY + plotH}" width="${mBarW}" height="0" rx="2" fill="${
+          isHot ? THEME.amber : THEME.violet
+        }" fill-opacity="${isHot ? '0.32' : '0.20'}">
+    <animate attributeName="y" from="${plotY + plotH}" to="${by}" dur="0.9s" begin="${(idx * 0.06).toFixed(2)}s" fill="freeze"/>
+    <animate attributeName="height" from="0" to="${bh}" dur="0.9s" begin="${(idx * 0.06).toFixed(2)}s" fill="freeze"/>
+  </rect>`
+      : ''
   }
-
-  const weekdayLabels = ['', 'MON', '', 'WED', '', 'FRI', '']
-    .map((label, row) =>
-      label
-        ? `<text x="${gridX - 10}" y="${r1(gridY + row * pitch + 9)}" text-anchor="end" font-family="${THEME.mono}" font-size="7.2" letter-spacing="0.5" fill="${THEME.mute}">${label}</text>`
-        : ''
-    )
+  <text x="${r1(bx + mBarW / 2)}" y="${plotY + plotH + 16}" text-anchor="middle" font-family="${THEME.mono}" font-size="6.8" fill="${
+        isHot ? THEME.amberBright : THEME.mute
+      }">${monthShort(`${ym}-01`)}</text>
+</g>`;
+    })
     .join('\n');
 
-  // PCB Circuit Highway below the LED matrix connecting top sprint weeks into a bottom Telemetry Bus
-  const busY = 294;
-  const busStartX = gridX;
-  const busEndX = r1(gridX + (cols - 1) * pitch + cell);
-  const gridBottom = r1(gridY + 7 * pitch - gap);
-  const topSprintWeeks = [...weeklySums]
-    .filter((w) => w.sum > 0)
-    .sort((a, b) => b.sum - a.sum)
-    .slice(0, 5)
-    .sort((a, b) => a.col - b.col);
-
-  let traceDefs = '';
-  let traceLines = '';
-  let tracePackets = '';
-
-  topSprintWeeks.forEach((w, idx) => {
-    const cx = r1(gridX + w.col * pitch + cell / 2);
-    const kneeY = r1(gridBottom + 16 + (idx % 3) * 9);
-    const targetX = cx > busEndX - 170 ? r1(cx - 44 - idx * 8) : r1(cx + 32);
-    const d = `M${cx} ${gridBottom + 4} V${kneeY} L${targetX} ${busY}`;
-    const isMaxWeek = w.sum === Math.max(...topSprintWeeks.map((x) => x.sum));
-    const color = isMaxWeek ? THEME.amberBright : THEME.cyan;
-    const dur = (2.4 + idx * 0.35).toFixed(2);
-
-    traceDefs += `<path id="pcbTrace${idx}" d="${d}" fill="none"/>\n`;
-    traceLines += `<circle cx="${cx}" cy="${gridBottom + 4}" r="2.2" fill="${color}"/>
-<path d="${d}" fill="none" stroke="${THEME.borderHi}" stroke-width="1.3"/>
-<text x="${r1(cx + 5)}" y="${gridBottom + 14}" font-family="${THEME.mono}" font-size="6.4" fill="${color}">${w.sum}</text>\n`;
-    tracePackets += `<circle r="2.5" fill="${color}" filter="url(#softGlow)">
-  <animateMotion dur="${dur}s" begin="${(idx * 0.4).toFixed(2)}s" repeatCount="indefinite"><mpath href="#pcbTrace${idx}"/></animateMotion>
-</circle>\n`;
+  // Y-axis grid ticks
+  const gridTicks = [0.25, 0.5, 0.75, 1].map((frac) => {
+    const gy = r1(plotY + plotH - frac * plotH);
+    const val = Math.round(totalMax * frac);
+    return `<line x1="${plotX}" y1="${gy}" x2="${plotX + plotW}" y2="${gy}" stroke="${THEME.border}" stroke-width="0.7" stroke-dasharray="3 3"/>
+<text x="${plotX + plotW + 8}" y="${r1(gy + 2.5)}" font-family="${THEME.mono}" font-size="6.8" fill="${THEME.faint}">${val}</text>`;
   });
 
-  // Main horizontal telemetry bus trace
-  const mainBusPath = `M${busStartX} ${busY} H${busEndX - 134}`;
-  traceDefs += `<path id="pcbMainBus" d="${mainBusPath}" fill="none"/>\n`;
+  // 2. Weekday Shipping DNA (SUN..SAT)
+  const wdCounts = new Array(7).fill(0);
+  for (const d of days) {
+    wdCounts[weekdayOf(d.date)] += d.count;
+  }
+  const maxWd = Math.max(1, ...wdCounts);
+  const topWdIdx = wdCounts.indexOf(Math.max(...wdCounts));
+  const weekendCommits = wdCounts[0] + wdCounts[6];
+  const weekendShare = stats.total > 0 ? Math.round((weekendCommits / stats.total) * 100) : 0;
+  const avgActive = stats.activeDays > 0 ? (stats.total / stats.activeDays).toFixed(1) : '0.0';
+
+  const wdBarsMarkup = WEEKDAYS.map((label, idx) => {
+    const count = wdCounts[idx];
+    const y = 148 + idx * 23;
+    const barMax = 152;
+    const barW = count > 0 ? Math.max(5, r1((count / maxWd) * barMax)) : 0;
+    const isTop = idx === topWdIdx && count > 0;
+    const color = isTop ? THEME.amberBright : idx === 0 || idx === 6 ? THEME.violet : THEME.cyan;
+    const share = stats.total > 0 ? Math.round((count / stats.total) * 100) : 0;
+
+    return `<g>
+  <text x="584" y="${y + 8}" font-family="${THEME.mono}" font-size="7.8" font-weight="${isTop ? '700' : '400'}" fill="${
+      isTop ? THEME.amberBright : THEME.dim
+    }">${label}</text>
+  <rect x="618" y="${y + 1}" width="${barMax}" height="7.5" rx="3.75" fill="${THEME.panelAlt}"/>
+  ${
+    barW > 0
+      ? `<rect x="618" y="${y + 1}" width="0" height="7.5" rx="3.75" fill="${color}">
+    <animate attributeName="width" from="0" to="${barW}" dur="1.0s" begin="${(idx * 0.08).toFixed(2)}s" fill="freeze"/>
+  </rect>`
+      : ''
+  }
+  <text x="838" y="${y + 8}" text-anchor="end" font-family="${THEME.mono}" font-size="7.4" fill="${
+      isTop ? THEME.ink : THEME.mute
+    }">${count} (${share}%)</text>
+</g>`;
+  }).join('\n');
 
   // Header KPIs
   const kpis = [
@@ -143,36 +134,26 @@ export function renderContributions({ today, days, from, thresholds, stats, stre
   const peakLabel = stats.maxDate ? `PEAK ${stats.max} ON ${shortDate(stats.maxDate)}` : 'NO RECORDED PEAK';
   const rangeLabel = `${shortDate(from)} → ${shortDate(today)}`;
 
-  const legendCells = LED_COLORS.map((c, idx) => {
-    const lx = 96 + idx * 16;
-    return `<rect x="${lx}" y="330" width="10" height="10" rx="2" fill="${c}" stroke="${idx === 0 ? '#1b2535' : c}" stroke-width="0.5"/>`;
-  }).join('\n');
-
   const extraDefs = `
-  ${traceDefs}
-  <linearGradient id="waveSweep" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="${THEME.cyan}" stop-opacity="0"/>
-    <stop offset="50%" stop-color="${THEME.cyan}" stop-opacity="0.14"/>
-    <stop offset="100%" stop-color="${THEME.cyan}" stop-opacity="0"/>
-  </linearGradient>
-  <clipPath id="ledStageClip">
-    <rect x="24" y="96" width="832" height="258" rx="8"/>
-  </clipPath>`;
+  <linearGradient id="cumAreaGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="${THEME.cyan}" stop-opacity="0.32"/>
+    <stop offset="100%" stop-color="${THEME.cyan}" stop-opacity="0.01"/>
+  </linearGradient>`;
 
   const extraCss = `
-  @keyframes matrixSweep { 0% { transform: translateX(-110px); } 100% { transform: translateX(920px); } }
-  .ledSweep { animation: matrixSweep 6.8s ease-in-out infinite; }`;
+  @keyframes drawCum { 0% { stroke-dashoffset: 1200; } 100% { stroke-dashoffset: 0; } }
+  .cumCurve { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: drawCum 2.2s ease-out forwards; }`;
 
   return `${svgFrameOpen(
     width,
     height,
-    `LED circuit contribution matrix — ${stats.total} contributions in 12 months`,
-    `53-week LED matrix with sprint PCB telemetry traces across ${stats.activeDays} active days.`,
+    `Quant velocity and weekday DNA — ${stats.total} contributions in 12 months`,
+    `Cumulative commit growth curve and 7-day shipping distribution across ${stats.activeDays} active days.`,
     extraDefs,
     extraCss
   )}
 
-<text x="32" y="38" font-family="${THEME.mono}" font-size="9" letter-spacing="2" fill="${THEME.cyan}">02 // LED CIRCUIT MATRIX</text>
+<text x="32" y="38" font-family="${THEME.mono}" font-size="9" letter-spacing="2" fill="${THEME.cyan}">02 // QUANT VELOCITY &amp; CADENCE</text>
 <text x="848" y="38" text-anchor="end" font-family="${THEME.mono}" font-size="8" letter-spacing="0.8" fill="${THEME.mute}">${rangeLabel}</text>
 <line x1="32" y1="48" x2="848" y2="48" stroke="${THEME.border}"/>
 
@@ -182,38 +163,40 @@ ${kpiMarkup}
 </circle>
 <text x="848" y="78" text-anchor="end" font-family="${THEME.mono}" font-size="8" letter-spacing="0.6" fill="${THEME.dim}">${esc(peakLabel)}</text>
 
-<!-- Main LED Matrix & PCB Highway Stage -->
-<rect x="24" y="96" width="832" height="258" rx="8" fill="${THEME.panel}" stroke="${THEME.border}"/>
-<g clip-path="url(#ledStageClip)">
-  ${monthLabels}
-  ${weekdayLabels}
-  ${columnsMarkup}
+<!-- Left Panel: Cumulative Growth Curve + Monthly Sprint Bars -->
+<g>
+  <rect x="24" y="96" width="524" height="258" rx="8" fill="${THEME.panel}" stroke="${THEME.border}"/>
+  <text x="44" y="120" font-family="${THEME.mono}" font-size="8.2" letter-spacing="1.4" fill="${THEME.cyan}">CUMULATIVE GROWTH TRAJECTORY</text>
+  <text x="528" y="120" text-anchor="end" font-family="${THEME.mono}" font-size="7.4" fill="${THEME.mute}">0 → ${stats.total} COMMITS</text>
+  <line x1="44" y1="130" x2="528" y2="130" stroke="${THEME.border}"/>
 
-  <!-- Subtle left-to-right cyber wave across LED cells -->
-  <rect class="ledSweep" x="0" y="${gridY - 4}" width="90" height="${r1(7 * pitch + 4)}" fill="url(#waveSweep)"/>
+  ${gridTicks.join('\n')}
+  ${monthBarsMarkup}
+  <line x1="${plotX}" y1="${plotY + plotH}" x2="${plotX + plotW}" y2="${plotY + plotH}" stroke="${THEME.borderHi}"/>
 
-  <!-- PCB Neural Highway -->
-  <line x1="${busStartX}" y1="${busY}" x2="${busEndX - 134}" y2="${busY}" stroke="${THEME.borderHi}" stroke-width="1.6"/>
-  ${traceLines}
-  ${tracePackets}
-  <circle r="2.8" fill="${THEME.cyan}" filter="url(#softGlow)">
-    <animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#pcbMainBus"/></animateMotion>
+  <path d="${areaPath}" fill="url(#cumAreaGrad)"/>
+  <path class="cumCurve" d="${curvePath}" fill="none" stroke="${THEME.cyan}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="3.4" fill="${THEME.cyan}" filter="url(#softGlow)"/>
+  <circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="3.4" fill="none" stroke="${THEME.cyan}" stroke-width="1.1">
+    <animate attributeName="r" values="3.4;11" dur="2.2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.85;0" dur="2.2s" repeatCount="indefinite"/>
   </circle>
+</g>
 
-  <!-- Right Bus Hub Chip -->
-  <rect x="${busEndX - 134}" y="${busY - 12}" width="134" height="24" rx="4" fill="${THEME.panelAlt}" stroke="${THEME.amber}" stroke-opacity="0.55"/>
-  <circle cx="${busEndX - 122}" cy="${busY}" r="2.6" fill="${THEME.amberBright}">
-    <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
-  </circle>
-  <text x="${busEndX - 113}" y="${busY + 3}" font-family="${THEME.mono}" font-size="7.4" font-weight="700" letter-spacing="0.8" fill="${THEME.ink}">STREAK: ${streaks.current}D ACTIVE</text>
+<!-- Right Panel: Weekday Shipping DNA -->
+<g>
+  <rect x="564" y="96" width="292" height="258" rx="8" fill="${THEME.panel}" stroke="${THEME.border}"/>
+  <text x="584" y="120" font-family="${THEME.mono}" font-size="8.2" letter-spacing="1.4" fill="${THEME.amber}">WEEKDAY DNA</text>
+  <text x="838" y="120" text-anchor="end" font-family="${THEME.mono}" font-size="7.4" fill="${THEME.amberBright}">PEAK: ${WEEKDAYS[topWdIdx]}</text>
+  <line x1="584" y1="130" x2="838" y2="130" stroke="${THEME.border}"/>
 
-  <!-- Bottom Legend -->
-  <text x="64" y="338" font-family="${THEME.mono}" font-size="7" fill="${THEME.mute}">LESS</text>
-  ${legendCells}
-  <text x="184" y="338" font-family="${THEME.mono}" font-size="7" fill="${THEME.mute}">MORE</text>
-  <rect x="234" y="330" width="10" height="10" rx="2" fill="none" stroke="${THEME.amberBright}" stroke-width="1.15"/>
-  <text x="250" y="338" font-family="${THEME.mono}" font-size="7" fill="${THEME.dim}">ACTIVE STREAK CELL</text>
-  <text x="${busEndX}" y="338" text-anchor="end" font-family="${THEME.mono}" font-size="7" fill="${THEME.faint}">SPRINT NODES CONNECTED TO TELEMETRY BUS</text>
+  ${wdBarsMarkup}
+
+  <line x1="584" y1="312" x2="838" y2="312" stroke="${THEME.border}"/>
+  <text x="584" y="330" font-family="${THEME.mono}" font-size="7" fill="${THEME.mute}">AVG / ACTIVE DAY</text>
+  <text x="584" y="343" font-family="${THEME.mono}" font-size="10" font-weight="700" fill="${THEME.cyan}">${avgActive} commits</text>
+  <text x="838" y="330" text-anchor="end" font-family="${THEME.mono}" font-size="7" fill="${THEME.mute}">WEEKEND SHARE</text>
+  <text x="838" y="343" text-anchor="end" font-family="${THEME.mono}" font-size="10" font-weight="700" fill="${THEME.violet}">${weekendShare}%</text>
 </g>
 
 </svg>`;
