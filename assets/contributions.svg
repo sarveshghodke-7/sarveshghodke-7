@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="374" viewBox="0 0 880 374" role="img" aria-labelledby="t d">
-<title id="t">Phosphor data-cascade matrix — 244 contributions in 12 months</title>
+<title id="t">Phosphor data-cascade matrix — 245 contributions in 12 months</title>
 <desc id="d">53-week phosphor column cascade and weekly spectrum analyzer across 48 active days.</desc>
 <defs>
   <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
@@ -60,7 +60,7 @@
 <text x="848" y="38" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" letter-spacing="0.8" fill="#64748b">DEC 03, 2025 → DEC 02, 2026</text>
 <line x1="32" y1="48" x2="848" y2="48" stroke="#1c2636"/>
 
-<text x="32" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="700" fill="#f1f5f9">244</text>
+<text x="32" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="700" fill="#f1f5f9">245</text>
 <text x="82" y="80" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.6" letter-spacing="0.8" fill="#64748b">12M COMMITS</text>
 <text x="184" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="700" fill="#f1f5f9">48</text>
 <text x="220" y="80" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.6" letter-spacing="0.8" fill="#64748b">ACTIVE DAYS</text>
@@ -275,8 +275,8 @@
   <animate attributeName="height" from="0" to="38" dur="0.9s" begin="0.77s" fill="freeze"/>
 </rect>
 <rect x="824.7" y="304" width="7.6" height="0" rx="1.5" fill="#22d3ee" fill-opacity="0.85">
-  <animate attributeName="y" from="304" to="283.3" dur="0.9s" begin="0.78s" fill="freeze"/>
-  <animate attributeName="height" from="0" to="20.7" dur="0.9s" begin="0.78s" fill="freeze"/>
+  <animate attributeName="y" from="304" to="282.7" dur="0.9s" begin="0.78s" fill="freeze"/>
+  <animate attributeName="height" from="0" to="21.3" dur="0.9s" begin="0.78s" fill="freeze"/>
 </rect>
 
 

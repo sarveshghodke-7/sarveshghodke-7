@@ -64,7 +64,7 @@ async function updateReadme(featuredRepos, today) {
     return;
   }
 
-  const stamp = today.replace(/-/g, '');
+  const stamp = new Date().toISOString().replace(/\D/g, '').slice(0, 12);
   let next = readme;
   next = replaceBlock(next, '<!-- SG07:SOCIALS:START -->', '<!-- SG07:SOCIALS:END -->', buildSocialsMarkup(stamp));
   next = replaceBlock(
@@ -73,7 +73,7 @@ async function updateReadme(featuredRepos, today) {
     '<!-- SG07:PROJECTS:END -->',
     buildProjectsMarkup(featuredRepos, stamp)
   );
-  next = next.replace(/assets\/([a-z0-9-]+)\.svg(?:\?v=\d{8})?/g, `assets/$1.svg?v=${stamp}`);
+  next = next.replace(/assets\/([a-z0-9-]+)\.svg(?:\?v=\d+)?/g, `assets/$1.svg?v=${stamp}`);
 
   await writeFile(file, next, 'utf8');
   console.log('Updated README.md with animated cards and cache-busted links');
