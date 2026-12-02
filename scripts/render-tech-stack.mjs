@@ -1,102 +1,131 @@
 import { CONFIG, THEME } from './config.mjs';
 import { accentHex, esc, svgFrameOpen, truncate } from './svg-utils.mjs';
 
-function renderCategoryCard(cat, idx, { x, y, w, h, cols }) {
-  const accent = accentHex(cat.accent);
-  const padX = 14;
-  const chipGap = 8;
-  const chipW = Math.floor((w - padX * 2 - (cols - 1) * chipGap) / cols);
-  const chipH = cols === 6 ? 34 : 30;
-  const rowGap = 7;
-  const chipsTop = y + 48;
-  const dur = (3.8 + idx * 0.45).toFixed(2);
+const SHORT_DOMAINS = {
+  '01': 'LANGUAGE',
+  '02': 'FRAMEWORK',
+  '03': 'AI / DATA',
+  '04': 'DATA / WEB3',
+  '05': 'SEC / OPS',
+};
 
-  const chips = cat.items
-    .map((item, itemIdx) => {
-      const col = itemIdx % cols;
-      const row = Math.floor(itemIdx / cols);
-      const cx = x + padX + col * (chipW + chipGap);
-      const cy = chipsTop + row * (chipH + rowGap);
-      const delay = (((idx * 5 + itemIdx) * 0.16) % 2.4).toFixed(2);
-      const badgeW = item.tag.length >= 3 ? 28 : 24;
-      const dx = cx + chipW - 11;
-      const dy = cy + chipH / 2;
+function flattenItems(categories) {
+  return categories.flatMap((cat) =>
+    cat.items.map((item) => ({
+      ...item,
+      accent: accentHex(cat.accent),
+      domain: SHORT_DOMAINS[cat.code] || cat.title.toUpperCase(),
+    }))
+  );
+}
 
-      return `<g>
-  <rect x="${cx}" y="${cy}" width="${chipW}" height="${chipH}" rx="5" fill="${THEME.panelAlt}" stroke="${THEME.border}"/>
-  <rect x="${cx + 5}" y="${cy + (chipH - 18) / 2}" width="${badgeW}" height="18" rx="3" fill="${THEME.bg}" stroke="${THEME.borderHi}" stroke-width="0.75"/>
-  <text x="${cx + 5 + badgeW / 2}" y="${cy + chipH / 2 + 2.8}" text-anchor="middle" font-family="${THEME.mono}" font-size="7.2" font-weight="700" fill="${accent}">${esc(item.tag)}</text>
-  <text x="${cx + badgeW + 11}" y="${cy + chipH / 2 + 3.2}" font-family="${THEME.sans}" font-size="9.4" font-weight="600" fill="${THEME.ink}">${esc(truncate(item.name, 14))}</text>
-  <path d="M${dx} ${dy - 2.8} L${dx + 2.8} ${dy} L${dx} ${dy + 2.8} L${dx - 2.8} ${dy} Z" fill="${THEME.amberBright}">
-    <animate attributeName="opacity" values="0.95;0.25;0.95" dur="2.6s" begin="${delay}s" repeatCount="indefinite"/>
-  </path>
+function renderMarqueeRow(items, { y, direction, durSec }) {
+  const pillW = 148;
+  const pillH = 44;
+  const gap = 12;
+  const slotW = pillW + gap;
+  const loopW = items.length * slotW;
+
+  const drawCopy = (offsetX) =>
+    items
+      .map((item, idx) => {
+        const px = offsetX + idx * slotW;
+        const badgeW = item.tag.length >= 3 ? 30 : 26;
+        return `<g>
+  <rect x="${px}" y="${y}" width="${pillW}" height="${pillH}" rx="7" fill="${THEME.panelAlt}" stroke="${THEME.border}"/>
+  <rect x="${px}" y="${y + 8}" width="2.5" height="${pillH - 16}" rx="1.2" fill="${item.accent}"/>
+  <rect x="${px + 10}" y="${y + 10}" width="${badgeW}" height="24" rx="4" fill="${THEME.bg}" stroke="${THEME.borderHi}" stroke-width="0.8"/>
+  <text x="${px + 10 + badgeW / 2}" y="${y + 25.5}" text-anchor="middle" font-family="${THEME.mono}" font-size="8" font-weight="700" fill="${item.accent}">${esc(item.tag)}</text>
+  <text x="${px + 17 + badgeW}" y="${y + 21}" font-family="${THEME.sans}" font-size="10.5" font-weight="700" fill="${THEME.ink}">${esc(truncate(item.name, 14))}</text>
+  <text x="${px + 17 + badgeW}" y="${y + 33}" font-family="${THEME.mono}" font-size="6.6" letter-spacing="0.8" fill="${THEME.mute}">${esc(item.domain)}</text>
 </g>`;
-    })
-    .join('\n');
+      })
+      .join('\n');
 
-  const extraFooter =
-    cat.items.length <= 6 && cols === 3
-      ? `<text x="${x + padX}" y="${y + h - 14}" font-family="${THEME.mono}" font-size="6.8" letter-spacing="0.8" fill="${THEME.faint}">PRODUCTION LEDGERS · VECTOR &amp; RELATIONAL DATA LAYERS</text>`
-      : '';
+  const fromX = direction === 'left' ? 0 : -loopW;
+  const toX = direction === 'left' ? -loopW : 0;
 
   return `<g>
-  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${THEME.panel}" stroke="${THEME.border}"/>
-  <g clip-path="url(#catClip${idx})">
-    <rect x="${x}" y="${y}" width="${w}" height="1.8" fill="${accent}" fill-opacity="0.22"/>
-    <rect x="${x - 90}" y="${y}" width="90" height="1.8" fill="${accent}">
-      <animate attributeName="x" from="${x - 90}" to="${x + w}" dur="${dur}s" repeatCount="indefinite"/>
-    </rect>
-  </g>
-  <text x="${x + padX}" y="${y + 22}" font-family="${THEME.mono}" font-size="8.6" font-weight="700" fill="${accent}">${esc(cat.code)}</text>
-  <text x="${x + padX + 20}" y="${y + 22}" font-family="${THEME.sans}" font-size="13" font-weight="700" fill="${THEME.ink}">${esc(cat.title)}</text>
-  <text x="${x + w - padX}" y="${y + 21}" text-anchor="end" font-family="${THEME.mono}" font-size="7.4" letter-spacing="0.9" fill="${THEME.mute}">${cat.items.length} ITEMS</text>
-  <text x="${x + padX}" y="${y + 36}" font-family="${THEME.mono}" font-size="6.8" letter-spacing="0.7" fill="${THEME.faint}">${esc(cat.subtitle)}</text>
-  ${chips}
-  ${extraFooter}
+  ${drawCopy(0)}
+  ${drawCopy(loopW)}
+  <animateTransform attributeName="transform" type="translate" from="${fromX} 0" to="${toX} 0" dur="${durSec}s" repeatCount="indefinite"/>
 </g>`;
 }
 
 export function renderTechStack() {
   const width = 880;
-  const height = 548;
+  const height = 278;
   const categories = CONFIG.techStack;
-
-  const layout = [
-    { x: 24, y: 60, w: 408, h: 168, cols: 3 },
-    { x: 448, y: 60, w: 408, h: 168, cols: 3 },
-    { x: 24, y: 242, w: 408, h: 168, cols: 3 },
-    { x: 448, y: 242, w: 408, h: 168, cols: 3 },
-    { x: 24, y: 424, w: 832, h: 100, cols: 6 },
-  ];
-
-  const cardsMarkup = categories
-    .map((cat, idx) => renderCategoryCard(cat, idx, layout[idx] || layout[layout.length - 1]))
-    .join('\n');
-
-  const extraDefs = layout
-    .map(
-      (box, idx) => `<clipPath id="catClip${idx}">
-  <rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="8"/>
-</clipPath>`
-    )
-    .join('\n');
-
   const totalItems = categories.reduce((sum, c) => sum + c.items.length, 0);
+
+  const row1Items = flattenItems(categories.slice(0, 2)); // 15 items: Languages + Web/Mobile
+  const row2Items = flattenItems(categories.slice(2)); // 19 items: AI/CV + Data/Web3 + Security
+
+  const stageX = 24;
+  const stageY = 60;
+  const stageW = 832;
+  const stageH = 132;
+
+  const domainPills = categories
+    .map((cat, idx) => {
+      const pw = 158;
+      const gap = 10.5;
+      const px = Math.round(24 + idx * (pw + gap));
+      const py = 208;
+      const accent = accentHex(cat.accent);
+      const shortTitle = SHORT_DOMAINS[cat.code] || cat.code;
+      return `<g>
+  <rect x="${px}" y="${py}" width="${pw}" height="46" rx="7" fill="${THEME.panel}" stroke="${THEME.border}"/>
+  <rect x="${px}" y="${py}" width="${pw}" height="1.8" rx="1" fill="${accent}" fill-opacity="0.75"/>
+  <circle cx="${px + 14}" cy="${py + 18}" r="2.8" fill="${accent}">
+    <animate attributeName="opacity" values="1;0.3;1" dur="${(2.0 + idx * 0.35).toFixed(2)}s" repeatCount="indefinite"/>
+  </circle>
+  <text x="${px + 24}" y="${py + 21}" font-family="${THEME.mono}" font-size="8" font-weight="700" letter-spacing="0.9" fill="${THEME.ink}">${esc(cat.code)} // ${esc(shortTitle)}</text>
+  <text x="${px + 14}" y="${py + 36}" font-family="${THEME.mono}" font-size="7.2" fill="${THEME.mute}">${cat.items.length} TECHNOLOGIES</text>
+</g>`;
+    })
+    .join('\n');
+
+  const extraDefs = `
+  <clipPath id="marqueeClip">
+    <rect x="${stageX}" y="${stageY}" width="${stageW}" height="${stageH}" rx="8"/>
+  </clipPath>
+  <linearGradient id="fadeLeft" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="${THEME.panel}" stop-opacity="1"/>
+    <stop offset="100%" stop-color="${THEME.panel}" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="fadeRight" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="${THEME.panel}" stop-opacity="0"/>
+    <stop offset="100%" stop-color="${THEME.panel}" stop-opacity="1"/>
+  </linearGradient>`;
 
   return `${svgFrameOpen(
     width,
     height,
-    'Personal Tech Stack — SG-07 Arsenal',
-    `${totalItems} technologies across ${categories.length} engineering categories.`,
+    'Personal Tech Stack — Kinetic Dual-Track Arsenal',
+    `${totalItems} technologies across ${categories.length} engineering domains in a dual-track marquee.`,
     extraDefs,
     '',
     THEME.amber
   )}
 
 <text x="32" y="38" font-family="${THEME.mono}" font-size="9" letter-spacing="2" fill="${THEME.amber}">05 // PERSONAL TECH ARSENAL</text>
-<text x="848" y="38" text-anchor="end" font-family="${THEME.mono}" font-size="8" letter-spacing="0.8" fill="${THEME.mute}">${totalItems} TOOLS · ${categories.length} DOMAINS</text>
+<text x="848" y="38" text-anchor="end" font-family="${THEME.mono}" font-size="8" letter-spacing="0.8" fill="${THEME.mute}">${totalItems} TOOLS · LIVE MARQUEE</text>
 <line x1="32" y1="48" x2="848" y2="48" stroke="${THEME.border}"/>
 
-${cardsMarkup}
+<!-- Marquee Stage -->
+<rect x="${stageX}" y="${stageY}" width="${stageW}" height="${stageH}" rx="8" fill="${THEME.panel}" stroke="${THEME.border}"/>
+<g clip-path="url(#marqueeClip)">
+  ${renderMarqueeRow(row1Items, { y: 74, direction: 'left', durSec: 36 })}
+  ${renderMarqueeRow(row2Items, { y: 132, direction: 'right', durSec: 44 })}
+
+  <!-- Smooth edge fade masks -->
+  <rect x="${stageX}" y="${stageY}" width="84" height="${stageH}" fill="url(#fadeLeft)"/>
+  <rect x="${stageX + stageW - 84}" y="${stageY}" width="84" height="${stageH}" fill="url(#fadeRight)"/>
+</g>
+
+<!-- Domain Summary Strip -->
+${domainPills}
+
 </svg>`;
 }
