@@ -36,12 +36,18 @@ function buildSocialsMarkup(stamp) {
 }
 
 function buildProjectsMarkup(featuredRepos, stamp) {
-  return featuredRepos
-    .map((repo, idx) => {
-      const trailing = idx < featuredRepos.length - 1 ? '<br/>' : '';
-      return `      <a href="${esc(repo.htmlUrl)}"><img src="assets/repo-${idx + 1}.svg?v=${stamp}" alt="${esc(repo.name)}" width="412" /></a>${trailing}`;
-    })
-    .join('\n');
+  const rows = [];
+  for (let i = 0; i < featuredRepos.length; i += 2) {
+    const pair = featuredRepos.slice(i, i + 2);
+    const links = pair
+      .map((repo, offset) => {
+        const idx = i + offset + 1;
+        return `  <a href="${esc(repo.htmlUrl)}"><img src="assets/repo-${idx}.svg?v=${stamp}" alt="${esc(repo.name)}" width="432" /></a>`;
+      })
+      .join('&nbsp;&nbsp;\n');
+    rows.push(`<p align="center">\n${links}\n</p>`);
+  }
+  return rows.join('\n\n');
 }
 
 function replaceBlock(content, startMarker, endMarker, replacement) {
