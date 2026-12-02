@@ -2,42 +2,27 @@ import { THEME } from './config.mjs';
 import { levelFor } from './github.mjs';
 import { addDays, daysBetween, esc, monthShort, shortDate, svgFrameOpen, weekdayOf } from './svg-utils.mjs';
 
-// 3-face shaded palettes for isometric voxel levels 0..4
-const VOXEL_PALETTE = [
-  { top: '#131c29', left: '#0e1520', right: '#090e16', stroke: '#1b2638' },
-  { top: '#164e63', left: '#0e3a4b', right: '#082633', stroke: '#155e75' },
-  { top: '#0891b2', left: '#0e7490', right: '#155e75', stroke: '#22d3ee' },
-  { top: '#22d3ee', left: '#06b6d4', right: '#0891b2', stroke: '#67e8f9' },
-  { top: '#fbbf24', left: '#f59e0b', right: '#b45309', stroke: '#fde68a' },
-];
+const LEVEL_COLORS = ['#111926', '#155e75', '#0891b2', '#22d3ee', '#fbbf24'];
 
 function r1(n) {
   return Number(n.toFixed(1));
 }
 
-function drawVoxel(cx, cy, dx, dy, h, pal, isPeak) {
-  const topY = r1(cy - h);
-  const xL = r1(cx - dx);
-  const xR = r1(cx + dx);
-  const yT = r1(topY - dy);
-  const yB = r1(topY + dy);
-  const yBase = r1(cy + dy);
-  const topFace = `${cx},${yT} ${xR},${topY} ${cx},${yB} ${xL},${topY}`;
-  const leftFace = `${xL},${topY} ${cx},${yB} ${cx},${yBase} ${xL},${cy}`;
-  const rightFace = `${cx},${yB} ${xR},${topY} ${xR},${cy} ${cx},${yBase}`;
+function polar(cx, cy, radius, deg) {
+  const rad = ((deg - 90) * Math.PI) / 180;
+  return [r1(cx + radius * Math.cos(rad)), r1(cy + radius * Math.sin(rad))];
+}
 
-  let markup = `<polygon points="${leftFace}" fill="${pal.left}"/>
-<polygon points="${rightFace}" fill="${pal.right}"/>
-<polygon points="${topFace}" fill="${pal.top}" stroke="${pal.stroke}" stroke-width="0.45"/>`;
+function arcSectorPath(cx, cy, rIn, rOut, aStart, aEnd) {
+  const [x1, y1] = polar(cx, cy, rOut, aStart);
+  const [x2, y2] = polar(cx, cy, rOut, aEnd);
+  const [x3, y3] = polar(cx, cy, rIn, aEnd);
+  const [x4, y4] = polar(cx, cy, rIn, aStart);
+  return `M${x1} ${y1} A${rOut} ${rOut} 0 0 1 ${x2} ${y2} L${x3} ${y3} A${rIn} ${rIn} 0 0 0 ${x4} ${y4} Z`;
+}
 
-  if (isPeak) {
-    const beaconY = r1(topY - 14);
-    markup += `<line x1="${cx}" y1="${topY}" x2="${cx}" y2="${beaconY}" stroke="${THEME.amberBright}" stroke-width="1.1" stroke-opacity="0.75"/>
-<circle cx="${cx}" cy="${beaconY}" r="2.1" fill="${THEME.amberBright}" filter="url(#softGlow)">
-  <animate attributeName="opacity" values="1;0.3;1" dur="2.2s" repeatCount="indefinite"/>
-</circle>`;
-  }
-  return markup;
+function wedgePath(cx, cy, rIn, rOut, aStart, aEnd) {
+  return arcSectorPath(cx, cy, rIn, rOut, aStart, aEnd);
 }
 
 export function renderContributions({ today, days, from, thresholds, stats, streaks }) {
@@ -48,54 +33,43 @@ export function renderContributions({ today, days, from, thresholds, stats, stre
   const cols = Math.ceil((daysBetween(gridStart, today) + 1) / 7);
   const byDate = new Map(days.map((d) => [d.date, d.count]));
 
-  // Weekly totals for the top-right oscilloscope cadence waveform
-  const weeklyTotals = [];
-  for (let col = 0; col < cols; col += 1) {
-    let sum = 0;
-    for (let row = 0; row < 7; row += 1) {
-      const date = addDays(gridStart, col * 7 + row);
-      if (date >= from && date <= today) sum += byDate.get(date) || 0;
-    }
-    weeklyTotals.push(sum);
+  // Left: Polar Radar Wheel centered at (200, 218)
+  const cx = 200;
+  const cy = 218;
+  const rInnerBase = 42;
+  const ringPitch = 10.2;
+  const ringThickness = 8.0;
+  const angleStep = 360 / cols;
+  const anglePad = 0.85;
+
+  let ringGuides = '';
+  for (let ring = 0; ring <= 7; ring += 1) {
+    const r = rInnerBase + ring * ringPitch - 1.1;
+    ringGuides += `<circle cx="${cx}" cy="${cy}" r="${r1(r)}" fill="none" stroke="${THEME.border}" stroke-width="0.6" stroke-opacity="0.55"/>\n`;
   }
-  const maxWeek = Math.max(1, ...weeklyTotals);
-  const waveX = 626;
-  const waveY = 58;
-  const waveW = 222;
-  const waveH = 26;
-  const wavePoints = weeklyTotals.map((val, idx) => {
-    const x = waveX + (idx / Math.max(1, cols - 1)) * waveW;
-    const y = waveY + waveH - (val / maxWeek) * (waveH - 4) - 2;
-    return [Number(x.toFixed(1)), Number(y.toFixed(1))];
-  });
-  const wavePath = wavePoints.map((pt, idx) => `${idx === 0 ? 'M' : 'L'}${pt[0]} ${pt[1]}`).join(' ');
-  const waveArea = `${wavePath} L${waveX + waveW} ${waveY + waveH} L${waveX} ${waveY + waveH} Z`;
-  const lastPt = wavePoints[wavePoints.length - 1] || [waveX + waveW, waveY + waveH];
 
-  // Isometric skyline projection parameters
-  const sx = 12.1;
-  const sy = 3.15;
-  const k = 0.78;
-  const dx = Number((sx * k).toFixed(2));
-  const dy = Number((sy * k).toFixed(2));
-  const originX = Number((440 - ((cols - 7) * sx) / 2).toFixed(1));
-  const originY = 148;
-  const maxCount = Math.max(1, stats.max);
-
-  let skyline = '';
-  let monthMarkers = '';
+  let radarCells = '';
+  let monthTicks = '';
+  let peakBeacon = '';
   let prevMonth = '';
 
   for (let col = 0; col < cols; col += 1) {
-    let colMarkup = '';
-    const colDate = addDays(gridStart, col * 7);
+    const aStart = col * angleStep + anglePad * 0.5;
+    const aEnd = (col + 1) * angleStep - anglePad * 0.5;
+    const colMidAngle = col * angleStep + angleStep * 0.5;
+    const rawColDate = addDays(gridStart, col * 7);
+    const colDate = rawColDate < from ? from : rawColDate;
     const monthKey = colDate.slice(0, 7);
+
     if (monthKey !== prevMonth) {
       prevMonth = monthKey;
-      if (col > 0 && col < cols - 2) {
-        const mx = Number((originX + col * sx + 8).toFixed(1));
-        const my = Number((originY + col * sy - 16).toFixed(1));
-        monthMarkers += `<text x="${mx}" y="${my}" font-family="${THEME.mono}" font-size="7.2" letter-spacing="0.6" fill="${THEME.mute}">${monthShort(colDate)}</text>`;
+      const [sx1, sy1] = polar(cx, cy, rInnerBase - 2, col * angleStep);
+      const [sx2, sy2] = polar(cx, cy, rInnerBase + 7 * ringPitch + 2, col * angleStep);
+      monthTicks += `<line x1="${sx1}" y1="${sy1}" x2="${sx2}" y2="${sy2}" stroke="${THEME.borderHi}" stroke-width="0.7" stroke-opacity="0.7"/>\n`;
+
+      if (col < cols - 2) {
+        const [lx, ly] = polar(cx, cy, rInnerBase + 7 * ringPitch + 12, colMidAngle);
+        monthTicks += `<text x="${lx}" y="${r1(ly + 2.5)}" text-anchor="middle" font-family="${THEME.mono}" font-size="6.8" letter-spacing="0.5" fill="${THEME.mute}">${monthShort(colDate)}</text>\n`;
       }
     }
 
@@ -104,106 +78,173 @@ export function renderContributions({ today, days, from, thresholds, stats, stre
       if (date < from || date > today) continue;
       const count = byDate.get(date) || 0;
       const level = levelFor(count, thresholds);
-      const pal = VOXEL_PALETTE[level];
-      const cx = Number((originX + (col - row) * sx).toFixed(1));
-      const cy = Number((originY + (col + row) * sy).toFixed(1));
-
-      let h = 1.6;
-      if (count > 0) {
-        const norm = Math.sqrt(count / maxCount);
-        h = Number((6 + norm * 38).toFixed(1));
-      }
+      const rIn = rInnerBase + row * ringPitch;
+      const rOut = rIn + ringThickness;
+      const d = arcSectorPath(cx, cy, rIn, rOut, aStart, aEnd);
       const isPeak = Boolean(stats.maxDate && date === stats.maxDate && count > 0);
-      colMarkup += drawVoxel(cx, cy, dx, dy, h, pal, isPeak);
-    }
+      const fill = LEVEL_COLORS[level];
 
-    const phase = ((col % 14) * 0.22).toFixed(2);
-    skyline += `<g opacity="0.96">
-  <animate attributeName="opacity" values="0.72;1;0.72" dur="4.2s" begin="${phase}s" repeatCount="indefinite"/>
-  ${colMarkup}
-</g>\n`;
+      radarCells += `<path d="${d}" fill="${fill}"${level > 0 ? ' fill-opacity="0.95"' : ' fill-opacity="0.85"'}${
+        level >= 3 ? ` stroke="${fill}" stroke-width="0.35"` : ''
+      }/>`;
+
+      if (isPeak) {
+        const [bx, by] = polar(cx, cy, rInnerBase + 7 * ringPitch + 3, colMidAngle);
+        peakBeacon = `<circle cx="${bx}" cy="${by}" r="3" fill="${THEME.amberBright}" filter="url(#softGlow)">
+  <animate attributeName="r" values="2.5;4.5;2.5" dur="1.8s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="1;0.45;1" dur="1.8s" repeatCount="indefinite"/>
+</circle>`;
+      }
+    }
   }
 
-  const extraDefs = `
-  <linearGradient id="waveFill" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%" stop-color="${THEME.cyan}" stop-opacity="0.28"/>
-    <stop offset="100%" stop-color="${THEME.cyan}" stop-opacity="0"/>
-  </linearGradient>
-  <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="${THEME.cyan}" stop-opacity="0"/>
-    <stop offset="50%" stop-color="${THEME.cyan}" stop-opacity="0.14"/>
-    <stop offset="100%" stop-color="${THEME.cyan}" stop-opacity="0"/>
-  </linearGradient>
-  <clipPath id="skyClip">
-    <rect x="24" y="102" width="832" height="238" rx="6"/>
-  </clipPath>`;
+  // Monthly totals for the right-side velocity bar chart (last 12 calendar months in window)
+  const monthlyMap = new Map();
+  for (const d of days) {
+    const key = d.date.slice(0, 7);
+    monthlyMap.set(key, (monthlyMap.get(key) || 0) + d.count);
+  }
+  const monthlyEntries = [...monthlyMap.entries()].sort((a, b) => a[0].localeCompare(b[0])).slice(-12);
+  const maxMonthVal = Math.max(1, ...monthlyEntries.map((m) => m[1]));
+  const avgMonthVal = monthlyEntries.reduce((s, m) => s + m[1], 0) / Math.max(1, monthlyEntries.length);
 
-  const extraCss = `
-  @keyframes drawWave { 0% { stroke-dashoffset: 600; } 100% { stroke-dashoffset: 0; } }
-  @keyframes beamSweep { 0% { transform: translateX(-160px); } 100% { transform: translateX(960px); } }
-  .waveLine { stroke-dasharray: 600; stroke-dashoffset: 600; animation: drawWave 2.6s ease-out forwards; }
-  .beam { animation: beamSweep 7s ease-in-out infinite; }`;
+  const chartX = 414;
+  const chartY = 170;
+  const chartW = 422;
+  const chartH = 92;
+  const barSlot = chartW / Math.max(1, monthlyEntries.length);
+  const barW = Math.min(22, Math.floor(barSlot * 0.58));
 
-  const kpis = [
-    { x: 32, val: stats.total, label: '12M COMMITS', color: THEME.ink },
-    { x: 184, val: stats.activeDays, label: 'ACTIVE DAYS', color: THEME.ink },
-    { x: 332, val: `${streaks.current}d`, label: 'CURRENT STREAK', color: THEME.amber },
-    { x: 478, val: `${streaks.longest}d`, label: 'BEST STREAK', color: THEME.cyan },
-  ];
+  const avgY = r1(chartY + chartH - (avgMonthVal / maxMonthVal) * chartH);
 
-  const kpiMarkup = kpis
-    .map(
-      (kItem) => `<text x="${kItem.x}" y="82" font-family="${THEME.sans}" font-size="25" font-weight="700" fill="${kItem.color}">${esc(kItem.val)}</text>
-<text x="${kItem.x + String(kItem.val).length * 14 + 8}" y="82" font-family="${THEME.mono}" font-size="7.8" letter-spacing="0.8" fill="${THEME.mute}">${kItem.label}</text>`
-    )
+  const monthBars = monthlyEntries
+    .map(([ym, total], idx) => {
+      const bx = r1(chartX + idx * barSlot + (barSlot - barW) / 2);
+      const bh = total > 0 ? Math.max(4, r1((total / maxMonthVal) * chartH)) : 2;
+      const by = r1(chartY + chartH - bh);
+      const isTopMonth = total === maxMonthVal && total > 0;
+      const barColor = isTopMonth ? THEME.amber : total >= avgMonthVal ? THEME.cyan : '#1e5f74';
+      const delay = (idx * 0.07).toFixed(2);
+      const label = monthShort(`${ym}-01`);
+
+      return `<g>
+  <rect x="${bx}" y="${chartY}" width="${barW}" height="${chartH}" rx="2.5" fill="${THEME.panelAlt}" fill-opacity="0.5"/>
+  <rect x="${bx}" y="${chartY + chartH}" width="${barW}" height="0" rx="2.5" fill="${barColor}">
+    <animate attributeName="y" from="${chartY + chartH}" to="${by}" dur="0.9s" begin="${delay}s" fill="freeze"/>
+    <animate attributeName="height" from="0" to="${bh}" dur="0.9s" begin="${delay}s" fill="freeze"/>
+  </rect>
+  ${
+    total > 0
+      ? `<text x="${r1(bx + barW / 2)}" y="${r1(by - 5)}" text-anchor="middle" font-family="${THEME.mono}" font-size="6.8" fill="${
+          isTopMonth ? THEME.amberBright : THEME.dim
+        }">${total}</text>`
+      : ''
+  }
+  <text x="${r1(bx + barW / 2)}" y="${chartY + chartH + 14}" text-anchor="middle" font-family="${THEME.mono}" font-size="7.2" fill="${THEME.mute}">${label}</text>
+</g>`;
+    })
     .join('\n');
 
-  const legendItems = ['IDLE', 'LOW', 'MED', 'HIGH', 'PEAK'].map((label, idx) => {
-    const lx = 74 + idx * 60;
-    return `<rect x="${lx}" y="350" width="9" height="9" rx="2" fill="${VOXEL_PALETTE[idx].top}"/>
-<text x="${lx + 14}" y="357.5" font-family="${THEME.mono}" font-size="7.5" fill="${THEME.mute}">${label}</text>`;
-  });
+  // Right Top KPIs (4 tiles across x = 394..856 -> width 462)
+  const kpis = [
+    { val: stats.total, label: '12M COMMITS', color: THEME.cyan },
+    { val: stats.activeDays, label: 'ACTIVE DAYS', color: THEME.ink },
+    { val: `${streaks.current}d`, label: 'STREAK', color: THEME.amber },
+    { val: `${streaks.longest}d`, label: 'BEST STREAK', color: THEME.violet },
+  ];
+  const kpiMarkup = kpis
+    .map((k, idx) => {
+      const kx = 394 + idx * 118;
+      const kw = 108;
+      return `<g>
+  <rect x="${kx}" y="60" width="${kw}" height="64" rx="6" fill="${THEME.panel}" stroke="${THEME.border}"/>
+  <rect x="${kx}" y="60" width="${kw}" height="2" rx="1" fill="${k.color}" fill-opacity="0.8"/>
+  <text x="${kx + 12}" y="92" font-family="${THEME.sans}" font-size="22" font-weight="700" fill="${k.color === THEME.ink ? THEME.ink : k.color}">${esc(k.val)}</text>
+  <text x="${kx + 12}" y="110" font-family="${THEME.mono}" font-size="7.2" letter-spacing="0.8" fill="${THEME.mute}">${k.label}</text>
+</g>`;
+    })
+    .join('\n');
 
-  const peakText = stats.maxDate ? `PEAK ${stats.max} ON ${shortDate(stats.maxDate)}` : 'NO RECORDED PEAK';
+  // Bottom Legend
+  const legendSquares = LEVEL_COLORS.map((c, idx) => {
+    const lx = 708 + idx * 16;
+    return `<rect x="${lx}" y="325" width="10" height="10" rx="2" fill="${c}"/>`;
+  }).join('\n');
+
+  const extraDefs = `
+  <linearGradient id="radarSweepGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="${THEME.cyan}" stop-opacity="0.34"/>
+    <stop offset="100%" stop-color="${THEME.cyan}" stop-opacity="0"/>
+  </linearGradient>`;
+
+  const sweepWedge = wedgePath(cx, cy, 42, rInnerBase + 7 * ringPitch + 4, 0, 32);
+  const peakText = stats.maxDate ? `${stats.max} COMMITS ON ${shortDate(stats.maxDate)}` : 'NO RECORDED PEAK';
   const rangeLabel = `${shortDate(from)} → ${shortDate(today)}`;
 
   return `${svgFrameOpen(
     width,
     height,
-    `Contribution skyline — ${stats.total} contributions in 12 months`,
-    `Isometric 3D skyline of ${stats.total} contributions across ${stats.activeDays} active days.`,
-    extraDefs,
-    extraCss
+    `Orbital contribution radar — ${stats.total} contributions in 12 months`,
+    `Polar 365-day radar and monthly velocity breakdown of ${stats.total} contributions.`,
+    extraDefs
   )}
 
-<text x="32" y="38" font-family="${THEME.mono}" font-size="9" letter-spacing="2" fill="${THEME.cyan}">02 // CONTRIBUTION SKYLINE</text>
+<text x="32" y="38" font-family="${THEME.mono}" font-size="9" letter-spacing="2" fill="${THEME.cyan}">02 // ORBITAL CONTRIBUTION RADAR</text>
 <text x="848" y="38" text-anchor="end" font-family="${THEME.mono}" font-size="8" letter-spacing="0.8" fill="${THEME.mute}">${rangeLabel}</text>
 <line x1="32" y1="48" x2="848" y2="48" stroke="${THEME.border}"/>
 
+<!-- Left Panel: 365-Day Polar Radar Wheel -->
+<g>
+  <rect x="24" y="60" width="352" height="296" rx="8" fill="${THEME.panel}" stroke="${THEME.border}"/>
+  <text x="40" y="79" font-family="${THEME.mono}" font-size="7.2" letter-spacing="1.2" fill="${THEME.mute}">365D POLAR MATRIX</text>
+  <text x="360" y="79" text-anchor="end" font-family="${THEME.mono}" font-size="7.2" fill="${THEME.cyan}">SUN → SAT RINGS</text>
+
+  ${ringGuides}
+  ${monthTicks}
+  ${radarCells}
+  ${peakBeacon}
+
+  <!-- Rotating Radar Sweep Wedge -->
+  <g>
+    <path d="${sweepWedge}" fill="url(#radarSweepGrad)"/>
+    <line x1="${cx}" y1="${cy - 42}" x2="${cx}" y2="${cy - (rInnerBase + 7 * ringPitch + 4)}" stroke="${THEME.cyan}" stroke-width="1.2" stroke-opacity="0.8"/>
+    <animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="8.5s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- Center Core Hub -->
+  <circle cx="${cx}" cy="${cy}" r="35" fill="${THEME.bg}" stroke="${THEME.borderHi}"/>
+  <circle cx="${cx}" cy="${cy}" r="31" fill="none" stroke="${THEME.cyan}" stroke-width="1" stroke-dasharray="6 4 2 4" stroke-opacity="0.65">
+    <animateTransform attributeName="transform" type="rotate" from="360 ${cx} ${cy}" to="0 ${cx} ${cy}" dur="16s" repeatCount="indefinite"/>
+  </circle>
+  <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-family="${THEME.sans}" font-size="19" font-weight="700" fill="${THEME.ink}">${stats.total}</text>
+  <text x="${cx}" y="${cy + 16}" text-anchor="middle" font-family="${THEME.mono}" font-size="6.6" letter-spacing="1.2" fill="${THEME.cyan}">COMMITS</text>
+</g>
+
+<!-- Right Top: 4 KPI Bento Tiles -->
 ${kpiMarkup}
 
-<!-- Weekly Cadence Oscilloscope -->
+<!-- Right Middle: Monthly Velocity Chart -->
 <g>
-  <text x="626" y="56" font-family="${THEME.mono}" font-size="7" letter-spacing="1" fill="${THEME.mute}">WEEKLY VELOCITY</text>
-  <path d="${waveArea}" fill="url(#waveFill)"/>
-  <path class="waveLine" d="${wavePath}" fill="none" stroke="${THEME.cyan}" stroke-width="1.5" stroke-linecap="round"/>
-  <circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="2.6" fill="${THEME.cyan}" filter="url(#softGlow)">
-    <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/>
+  <rect x="394" y="136" width="462" height="156" rx="8" fill="${THEME.panel}" stroke="${THEME.border}"/>
+  <text x="414" y="156" font-family="${THEME.mono}" font-size="7.8" letter-spacing="1.4" fill="${THEME.amber}">MONTHLY VELOCITY</text>
+  <text x="836" y="156" text-anchor="end" font-family="${THEME.mono}" font-size="7.2" fill="${THEME.mute}">AVG ${Math.round(avgMonthVal)} / MO</text>
+  <line x1="414" y1="${avgY}" x2="836" y2="${avgY}" stroke="${THEME.borderHi}" stroke-width="0.9" stroke-dasharray="3 3"/>
+  ${monthBars}
+</g>
+
+<!-- Right Bottom: Peak & Legend Strip -->
+<g>
+  <rect x="394" y="304" width="462" height="52" rx="8" fill="${THEME.panel}" stroke="${THEME.border}"/>
+  <circle cx="414" cy="330" r="3" fill="${THEME.amberBright}">
+    <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
   </circle>
-</g>
+  <text x="424" y="325" font-family="${THEME.mono}" font-size="7" letter-spacing="1" fill="${THEME.mute}">PEAK OUTPUT DAY</text>
+  <text x="424" y="339" font-family="${THEME.mono}" font-size="8.6" font-weight="600" fill="${THEME.ink}">${esc(peakText)}</text>
 
-<!-- Isometric Skyline Stage -->
-<rect x="24" y="102" width="832" height="238" rx="6" fill="${THEME.panel}" fill-opacity="0.72" stroke="${THEME.border}"/>
-<g clip-path="url(#skyClip)">
-  ${monthMarkers}
-  ${skyline}
-  <polygon class="beam" points="0,102 95,102 45,340 -50,340" fill="url(#beamGrad)"/>
+  <text x="698" y="333.5" text-anchor="end" font-family="${THEME.mono}" font-size="7" fill="${THEME.mute}">LESS</text>
+  ${legendSquares}
+  <text x="794" y="333.5" font-family="${THEME.mono}" font-size="7" fill="${THEME.mute}">MORE</text>
 </g>
-
-<!-- Footer Legend -->
-<text x="32" y="357.5" font-family="${THEME.mono}" font-size="7.5" letter-spacing="0.8" fill="${THEME.faint}">DEPTH</text>
-${legendItems.join('\n')}
-<text x="848" y="357.5" text-anchor="end" font-family="${THEME.mono}" font-size="7.5" letter-spacing="0.6" fill="${THEME.dim}">${esc(peakText)}</text>
 
 </svg>`;
 }
