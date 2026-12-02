@@ -1,45 +1,45 @@
 <p align="center">
-  <img src="assets/hero.svg?v=202612021614" alt="Sarvesh Ghodke — SG-07 Telemetry Console and System Topology" width="880" />
+  <img src="assets/hero.svg?v=202612021645" alt="Sarvesh Ghodke — SG-07 Telemetry Console and System Topology" width="880" />
 </p>
 
 <!-- Social Links: Update URLs & labels in scripts/config.mjs (or directly below) -->
 <!-- SG07:SOCIALS:START -->
 <p align="center">
-  <a href="https://github.com/sarveshghodke-7"><img src="assets/badge-github.svg?v=202612021614" alt="GITHUB — @sarveshghodke-7" width="206" /></a>&nbsp;&nbsp;
-  <a href="https://www.linkedin.com/in/YOUR-LINKEDIN-HANDLE"><img src="assets/badge-linkedin.svg?v=202612021614" alt="LINKEDIN — Connect [Placeholder]" width="206" /></a>&nbsp;&nbsp;
-  <a href="https://your-portfolio.example.com"><img src="assets/badge-portfolio.svg?v=202612021614" alt="PORTFOLIO — Website [Placeholder]" width="206" /></a>&nbsp;&nbsp;
-  <a href="mailto:your.email@example.com"><img src="assets/badge-email.svg?v=202612021614" alt="EMAIL — Contact [Placeholder]" width="206" /></a>
+  <a href="https://github.com/sarveshghodke-7"><img src="assets/badge-github.svg?v=202612021645" alt="GITHUB — @sarveshghodke-7" width="206" /></a>&nbsp;&nbsp;
+  <a href="https://www.linkedin.com/in/sarvesh-ghodke/"><img src="assets/badge-linkedin.svg?v=202612021645" alt="LINKEDIN — /in/sarvesh-ghodke" width="206" /></a>&nbsp;&nbsp;
+  <a href="https://your-portfolio.example.com"><img src="assets/badge-portfolio.svg?v=202612021645" alt="PORTFOLIO — Website [Placeholder]" width="206" /></a>&nbsp;&nbsp;
+  <a href="mailto:your.email@example.com"><img src="assets/badge-email.svg?v=202612021645" alt="EMAIL — Contact [Placeholder]" width="206" /></a>
 </p>
 <!-- SG07:SOCIALS:END -->
 
 <p align="center">
-  <img src="assets/contributions.svg?v=202612021614" alt="Phosphor Data-Cascade Contribution Matrix and Weekly Spectrum" width="880" />
+  <img src="assets/contributions.svg?v=202612021645" alt="Phosphor Data-Cascade Contribution Matrix and Weekly Spectrum" width="880" />
 </p>
 
 <p align="center">
-  <img src="assets/stack.svg?v=202612021614" alt="Language Telemetry and System Architecture Pillars" width="880" />
+  <img src="assets/stack.svg?v=202612021645" alt="Language Telemetry and System Architecture Pillars" width="880" />
 </p>
 
 <p align="center">
-  <img src="assets/tech-stack.svg?v=202612021614" alt="Personal Tech Stack — 34 Tools Across 5 Domains" width="880" />
+  <img src="assets/tech-stack.svg?v=202612021645" alt="Personal Tech Stack — 34 Tools Across 5 Domains" width="880" />
 </p>
 
 <h3 align="center">⚡ Featured Repositories</h3>
 
 <!-- SG07:PROJECTS:START -->
 <p align="center">
-  <a href="https://github.com/sarveshghodke-7/ArthaSarthi_MIT_CSN_Hackathon"><img src="assets/repo-1.svg?v=202612021614" alt="ArthaSarthi_MIT_CSN_Hackathon" width="432" /></a>&nbsp;&nbsp;
-  <a href="https://github.com/sarveshghodke-7/IP_Shakti_Sahayak_SIH2026"><img src="assets/repo-2.svg?v=202612021614" alt="IP_Shakti_Sahayak_SIH2026" width="432" /></a>
+  <a href="https://github.com/sarveshghodke-7/ArthaSarthi_MIT_CSN_Hackathon"><img src="assets/repo-1.svg?v=202612021645" alt="ArthaSarthi_MIT_CSN_Hackathon" width="432" /></a>&nbsp;&nbsp;
+  <a href="https://github.com/sarveshghodke-7/IP_Shakti_Sahayak_SIH2026"><img src="assets/repo-2.svg?v=202612021645" alt="IP_Shakti_Sahayak_SIH2026" width="432" /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/sarveshghodke-7/DivyaDrishti_HackTheGap2.0_Hackathon"><img src="assets/repo-3.svg?v=202612021614" alt="DivyaDrishti_HackTheGap2.0_Hackathon" width="432" /></a>&nbsp;&nbsp;
-  <a href="https://github.com/sarveshghodke-7/AgriCredX_MST_Buildathon"><img src="assets/repo-4.svg?v=202612021614" alt="AgriCredX_MST_Buildathon" width="432" /></a>
+  <a href="https://github.com/sarveshghodke-7/DivyaDrishti_HackTheGap2.0_Hackathon"><img src="assets/repo-3.svg?v=202612021645" alt="DivyaDrishti_HackTheGap2.0_Hackathon" width="432" /></a>&nbsp;&nbsp;
+  <a href="https://github.com/sarveshghodke-7/AgriCredX_MST_Buildathon"><img src="assets/repo-4.svg?v=202612021645" alt="AgriCredX_MST_Buildathon" width="432" /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/sarveshghodke-7/VedaBorder_SIH2026"><img src="assets/repo-5.svg?v=202612021614" alt="VedaBorder_SIH2026" width="432" /></a>&nbsp;&nbsp;
-  <a href="https://github.com/sarveshghodke-7/DevMate_GECA_CodeWings_Hackathon"><img src="assets/repo-6.svg?v=202612021614" alt="DevMate_GECA_CodeWings_Hackathon" width="432" /></a>
+  <a href="https://github.com/sarveshghodke-7/VedaBorder_SIH2026"><img src="assets/repo-5.svg?v=202612021645" alt="VedaBorder_SIH2026" width="432" /></a>&nbsp;&nbsp;
+  <a href="https://github.com/sarveshghodke-7/DevMate_GECA_CodeWings_Hackathon"><img src="assets/repo-6.svg?v=202612021645" alt="DevMate_GECA_CodeWings_Hackathon" width="432" /></a>
 </p>
 <!-- SG07:PROJECTS:END -->
 

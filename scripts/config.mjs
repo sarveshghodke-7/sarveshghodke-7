@@ -51,8 +51,8 @@ export const CONFIG = {
     {
       id: 'linkedin',
       label: 'LINKEDIN',
-      sub: 'Connect [Placeholder]',
-      url: 'https://www.linkedin.com/in/YOUR-LINKEDIN-HANDLE',
+      sub: '/in/sarvesh-ghodke',
+      url: 'https://www.linkedin.com/in/sarvesh-ghodke/',
       accent: 'violet',
     },
     {
