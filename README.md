@@ -1,39 +1,44 @@
-<h1 align="center">Sarvesh Ghodke</h1>
+<p align="center">
+  <img src="assets/hero.svg?v=20261202" alt="Sarvesh Ghodke — SG-07 Telemetry Console and System Topology" width="880" />
+</p>
+
+<!-- Social Links: Update URLs & labels in scripts/config.mjs (or directly below) -->
+<!-- SG07:SOCIALS:START -->
+<p align="center">
+  <a href="https://github.com/sarveshghodke-7"><img src="assets/badge-github.svg?v=20261202" alt="GITHUB — @sarveshghodke-7" width="206" /></a>&nbsp;&nbsp;
+  <a href="https://www.linkedin.com/in/YOUR-LINKEDIN-HANDLE"><img src="assets/badge-linkedin.svg?v=20261202" alt="LINKEDIN — Connect [Placeholder]" width="206" /></a>&nbsp;&nbsp;
+  <a href="https://your-portfolio.example.com"><img src="assets/badge-portfolio.svg?v=20261202" alt="PORTFOLIO — Website [Placeholder]" width="206" /></a>&nbsp;&nbsp;
+  <a href="mailto:your.email@example.com"><img src="assets/badge-email.svg?v=20261202" alt="EMAIL — Contact [Placeholder]" width="206" /></a>
+</p>
+<!-- SG07:SOCIALS:END -->
 
 <p align="center">
-  Backend Developer · CSE + Data Science @ IIT Madras<br />
-  Building ERP systems, AI tools &amp; real-world applications
+  <img src="assets/contributions.svg?v=20261202" alt="3D Isometric Contribution Skyline and Weekly Cadence Waveform" width="880" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/sarveshghodke-7?tab=repositories">Repositories</a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/sarveshghodke-7">GitHub</a>
+  <img src="assets/stack.svg?v=20261202" alt="Language Telemetry and System Architecture Pillars" width="880" />
+</p>
+
+<h3 align="center">⚡ Featured Repositories</h3>
+
+<!-- SG07:PROJECTS:START -->
+<p align="center">
+  <a href="https://github.com/sarveshghodke-7/ArthaSarthi_MIT_CSN_Hackathon"><img src="assets/repo-1.svg?v=20261202" alt="ArthaSarthi_MIT_CSN_Hackathon" width="432" /></a>&nbsp;&nbsp;
+  <a href="https://github.com/sarveshghodke-7/IP_Shakti_Sahayak_SIH2026"><img src="assets/repo-2.svg?v=20261202" alt="IP_Shakti_Sahayak_SIH2026" width="432" /></a>
 </p>
 
 <p align="center">
-  <img src="assets/hero.svg?v=20261202" alt="SG-07 engineering profile: public repositories, languages, contributions and streak" width="880" />
+  <a href="https://github.com/sarveshghodke-7/DivyaDrishti_HackTheGap2.0_Hackathon"><img src="assets/repo-3.svg?v=20261202" alt="DivyaDrishti_HackTheGap2.0_Hackathon" width="432" /></a>&nbsp;&nbsp;
+  <a href="https://github.com/sarveshghodke-7/AgriCredX_MST_Buildathon"><img src="assets/repo-4.svg?v=20261202" alt="AgriCredX_MST_Buildathon" width="432" /></a>
 </p>
 
 <p align="center">
-  <img src="assets/contributions.svg?v=20261202" alt="Contribution history for the trailing twelve months as a daily grid" width="880" />
+  <a href="https://github.com/sarveshghodke-7/VedaBorder_SIH2026"><img src="assets/repo-5.svg?v=20261202" alt="VedaBorder_SIH2026" width="432" /></a>&nbsp;&nbsp;
+  <a href="https://github.com/sarveshghodke-7/DevMate_GECA_CodeWings_Hackathon"><img src="assets/repo-6.svg?v=20261202" alt="DevMate_GECA_CodeWings_Hackathon" width="432" /></a>
 </p>
+<!-- SG07:PROJECTS:END -->
 
 <p align="center">
-  <img src="assets/languages.svg?v=20261202" alt="Language composition of public repositories, weighted by repository size" width="880" />
+  <sub>All telemetry, commit skylines, language distributions, and project modules are rendered directly from live public GitHub data via GitHub Actions.</sub>
 </p>
-
-## Selected repositories
-
-<!-- SG07:REPOS:START -->
-| Repository | Stack | Stars | Last push |
-| :--- | :--- | ---: | ---: |
-| **[ArthaSarthi_MIT_CSN_Hackathon](https://github.com/sarveshghodke-7/ArthaSarthi_MIT_CSN_Hackathon)** | JavaScript | — | DEC 01, 2026 |
-| **[IP_Shakti_Sahayak_SIH2026](https://github.com/sarveshghodke-7/IP_Shakti_Sahayak_SIH2026)** | Python | — | NOV 30, 2026 |
-| **[DivyaDrishti_HackTheGap2.0_Hackathon](https://github.com/sarveshghodke-7/DivyaDrishti_HackTheGap2.0_Hackathon)** | TypeScript | — | NOV 28, 2026 |
-| **[AgriCredX_MST_Buildathon](https://github.com/sarveshghodke-7/AgriCredX_MST_Buildathon)** | JavaScript | — | NOV 28, 2026 |
-| **[VedaBorder_SIH2026](https://github.com/sarveshghodke-7/VedaBorder_SIH2026)** | — | — | NOV 26, 2026 |
-| **[DevMate_GECA_CodeWings_Hackathon](https://github.com/sarveshghodke-7/DevMate_GECA_CodeWings_Hackathon)** | — | — | NOV 26, 2026 |
-<!-- SG07:REPOS:END -->
-
-<sub>Every figure above is read from public GitHub data by a scheduled workflow — nothing is hand-written or estimated. Contributions follow GitHub's public calendar, which aggregates commits to default branches, pull requests, issues and reviews. Language shares are repository content composition, not hours coded.</sub>

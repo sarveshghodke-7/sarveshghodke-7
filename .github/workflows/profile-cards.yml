@@ -1,16 +1,21 @@
-name: Refresh profile cards
+name: Refresh profile telemetry
 
 on:
   schedule:
-    # Daily at 03:17 UTC. Adjust if you prefer a different refresh time.
+    # Daily at 03:17 UTC
     - cron: '17 3 * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/**'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: profile-cards
+  group: profile-telemetry
   cancel-in-progress: true
 
 jobs:
@@ -23,19 +28,19 @@ jobs:
         with:
           node-version: 20
 
-      - name: Render cards from public GitHub data
+      - name: Render animated telemetry cards
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/generate.mjs
 
-      - name: Commit refreshed cards
+      - name: Commit refreshed telemetry
         run: |
           git add assets README.md
           if git diff --cached --quiet; then
-            echo "Cards are already current."
+            echo "Telemetry cards are already up to date."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: refresh profile cards"
+          git commit -m "chore: refresh SG-07 telemetry cards"
           git push
