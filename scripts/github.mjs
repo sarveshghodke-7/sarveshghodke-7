@@ -91,6 +91,10 @@ export async function loadGitHubData(username = CONFIG.username) {
         fullName: repo.full_name,
         description: repo.description || '',
         language: repo.language || null,
+        topics: Array.isArray(repo.topics) ? repo.topics : [],
+        homepage: repo.homepage || '',
+        defaultBranch: repo.default_branch || 'main',
+        openIssues: repo.open_issues_count || 0,
         stars: repo.stargazers_count || 0,
         forks: repo.forks_count || 0,
         sizeKb: repo.size || 0,
@@ -227,5 +231,56 @@ export function levelFor(count, thresholds) {
   if (count <= 0) return 0;
   for (let i = 0; i < thresholds.length; i += 1) if (count <= thresholds[i]) return i + 1;
   return 4;
+}
+
+/**
+ * Fetches per-repo language breakdown and recent commit cadence for featured cards.
+ * Gracefully degrades if unauthenticated REST calls hit rate limits.
+ */
+export async function enrichFeaturedRepos(featuredRepos, today) {
+  const enriched = [];
+  for (const repo of featuredRepos) {
+    let languageBreakdown = [];
+    let weeklySpark = new Array(12).fill(0);
+    let recentCommits = 0;
+
+    try {
+      const langs = await ghJson(`/repos/${repo.fullName}/languages`);
+      const entries = Object.entries(langs).sort((a, b) => b[1] - a[1]);
+      const totalBytes = entries.reduce((sum, [, b]) => sum + b, 0) || 1;
+      languageBreakdown = entries.slice(0, 5).map(([name, bytes]) => ({
+        name,
+        share: bytes / totalBytes,
+      }));
+    } catch (err) {
+      console.warn(`  languages fallback for ${repo.name}: ${err.message}`);
+    }
+
+    try {
+      const commits = await ghJson(`/repos/${repo.fullName}/commits?per_page=30`);
+      if (Array.isArray(commits)) {
+        recentCommits = commits.length;
+        for (const c of commits) {
+          const iso = c?.commit?.author?.date?.slice(0, 10);
+          if (!iso) continue;
+          const ageDays = daysBetween(iso, today);
+          if (ageDays >= 0 && ageDays < 84) {
+            const bucket = 11 - Math.floor(ageDays / 7);
+            if (bucket >= 0 && bucket < 12) weeklySpark[bucket] += 1;
+          }
+        }
+      }
+    } catch (err) {
+      console.warn(`  commits fallback for ${repo.name}: ${err.message}`);
+    }
+
+    enriched.push({
+      ...repo,
+      languageBreakdown,
+      weeklySpark,
+      recentCommits,
+    });
+  }
+  return enriched;
 }
 
