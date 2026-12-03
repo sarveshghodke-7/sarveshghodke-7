@@ -115,6 +115,15 @@ function renderTagPills(tags, startX, y, maxW, accent) {
   return markup;
 }
 
+function renderTopTracer(width, accent, durSec) {
+  return `<g clip-path="url(#topBarClip)">
+  <rect x="16" y="0" width="${width - 32}" height="2" fill="${accent}" fill-opacity="0.22"/>
+  <rect x="-80" y="0" width="90" height="2" fill="${accent}">
+    <animate attributeName="x" from="-90" to="${width}" dur="${durSec}s" repeatCount="indefinite"/>
+  </rect>
+</g>`;
+}
+
 function renderSpotlightCard(repo, vm, accent) {
   const width = 880;
   const height = 170;
@@ -143,12 +152,7 @@ function renderSpotlightCard(repo, vm, accent) {
     accent
   )}
 
-<g clip-path="url(#topBarClip)">
-  <rect x="16" y="0" width="${width - 32}" height="2" fill="${accent}" fill-opacity="0.24"/>
-  <rect x="-110" y="0" width="120" height="2" fill="${accent}">
-    <animate attributeName="x" from="-120" to="${width}" dur="4.2s" repeatCount="indefinite"/>
-  </rect>
-</g>
+${renderTopTracer(width, accent, '4.2')}
 
 <!-- Header Row -->
 <circle cx="28" cy="26" r="3.2" fill="${accent}">
@@ -226,12 +230,7 @@ function renderSecondaryCard(repo, vm, index, accent) {
     accent
   )}
 
-<g clip-path="url(#topBarClip)">
-  <rect x="16" y="0" width="${width - 32}" height="2" fill="${accent}" fill-opacity="0.22"/>
-  <rect x="-80" y="0" width="90" height="2" fill="${accent}">
-    <animate attributeName="x" from="-90" to="${width}" dur="${(3.4 + index * 0.45).toFixed(2)}s" repeatCount="indefinite"/>
-  </rect>
-</g>
+${renderTopTracer(width, accent, (3.4 + index * 0.45).toFixed(2))}
 
 <!-- Header Row -->
 <circle cx="24" cy="23" r="2.8" fill="${accent}">
@@ -275,9 +274,64 @@ ${
 </svg>`;
 }
 
+function renderCompactCard(repo, vm, index, accent) {
+  const width = 284;
+  const height = 142;
+  const num = String(index + 1).padStart(2, '0');
+  const descLines = wrapLines(vm.description, 38, 2);
+  const langColor = LANG_COLORS[vm.primaryLang] || accent;
+  const badgeText = truncate(vm.eventBadge, 14);
+  const badgeW = Math.round(badgeText.length * 4.9 + 12);
+
+  const extraDefs = `
+  <clipPath id="topBarClip"><rect x="14" y="0" width="${width - 28}" height="2" rx="1"/></clipPath>
+  <clipPath id="langBarClip${index}"><rect x="16" y="106" width="${width - 32}" height="3" rx="1.5"/></clipPath>`;
+
+  return `${svgFrameOpen(
+    width,
+    height,
+    `${vm.displayTitle} — featured repository`,
+    vm.description,
+    extraDefs,
+    '',
+    accent
+  )}
+
+${renderTopTracer(width, accent, (3.3 + index * 0.35).toFixed(2))}
+
+<!-- Header Row -->
+<circle cx="22" cy="22" r="2.6" fill="${accent}">
+  <animate attributeName="opacity" values="1;0.3;1" dur="2.2s" begin="${(index * 0.3).toFixed(1)}s" repeatCount="indefinite"/>
+</circle>
+<text x="31" y="24.5" font-family="${THEME.mono}" font-size="7.4" letter-spacing="1.1" fill="${accent}">${num}</text>
+<rect x="49" y="14.5" width="${badgeW}" height="14.5" rx="3" fill="${THEME.panelAlt}" stroke="${accent}" stroke-opacity="0.38"/>
+<text x="${49 + badgeW / 2}" y="24" text-anchor="middle" font-family="${THEME.mono}" font-size="6.2" font-weight="700" fill="${THEME.ink}">${esc(badgeText)}</text>
+<text x="${width - 16}" y="24.5" text-anchor="end" font-family="${THEME.mono}" font-size="6.8" fill="${THEME.mute}">${vm.pushedLabel.slice(0, 6)}</text>
+
+<!-- Title & Slug -->
+<text x="16" y="48" font-family="${THEME.sans}" font-size="14" font-weight="700" fill="${THEME.ink}">${esc(truncate(vm.displayTitle, 20))}</text>
+<text x="16" y="61" font-family="${THEME.mono}" font-size="6.8" fill="${THEME.mute}">${esc(truncate(repo.name, 33))}</text>
+
+${descLines
+  .map(
+    (line, li) =>
+      `<text x="16" y="${78 + li * 12}" font-family="${THEME.sans}" font-size="9.2" fill="${THEME.dim}">${esc(line)}</text>`
+  )
+  .join('\n')}
+
+${renderMultiLangBar(vm.langs, 16, 106, width - 32, `langBarClip${index}`)}
+
+<circle cx="21" cy="125" r="3" fill="${langColor}"/>
+<text x="29" y="128" font-family="${THEME.mono}" font-size="7.6" fill="${THEME.ink}">${esc(truncate(vm.primaryLang, 12))}</text>
+<text x="122" y="128" font-family="${THEME.mono}" font-size="7.2" fill="${THEME.mute}">${esc(vm.sizeLabel)}</text>
+<text x="${width - 16}" y="128" text-anchor="end" font-family="${THEME.mono}" font-size="7.4" font-weight="700" fill="${accent}">OPEN ↗</text>
+</svg>`;
+}
+
 export function renderRepoCard(repo, index) {
   const accent = CARD_ACCENTS[index % CARD_ACCENTS.length];
   const vm = resolveRepoViewModel(repo);
   if (index === 0) return renderSpotlightCard(repo, vm, accent);
-  return renderSecondaryCard(repo, vm, index, accent);
+  if (index <= 2) return renderSecondaryCard(repo, vm, index, accent);
+  return renderCompactCard(repo, vm, index, accent);
 }
