@@ -37,28 +37,13 @@ function buildSocialsMarkup(stamp) {
 
 function buildProjectsMarkup(featuredRepos, stamp) {
   const rows = [];
-  if (featuredRepos[0]) {
-    rows.push(
-      `<p align="center">\n  <a href="${esc(featuredRepos[0].htmlUrl)}"><img src="assets/repo-1.svg?v=${stamp}" alt="${esc(featuredRepos[0].name)}" width="880" /></a>\n</p>`
-    );
-  }
-  const mid = featuredRepos.slice(1, 3);
-  if (mid.length) {
-    const links = mid
-      .map(
-        (repo, offset) =>
-          `  <a href="${esc(repo.htmlUrl)}"><img src="assets/repo-${offset + 2}.svg?v=${stamp}" alt="${esc(repo.name)}" width="432" /></a>`
-      )
-      .join('&nbsp;&nbsp;\n');
-    rows.push(`<p align="center">\n${links}\n</p>`);
-  }
-  const compact = featuredRepos.slice(3, 6);
-  if (compact.length) {
-    const links = compact
-      .map(
-        (repo, offset) =>
-          `  <a href="${esc(repo.htmlUrl)}"><img src="assets/repo-${offset + 4}.svg?v=${stamp}" alt="${esc(repo.name)}" width="284" /></a>`
-      )
+  for (let i = 0; i < featuredRepos.length; i += 2) {
+    const pair = featuredRepos.slice(i, i + 2);
+    const links = pair
+      .map((repo, offset) => {
+        const idx = i + offset + 1;
+        return `  <a href="${esc(repo.htmlUrl)}"><img src="assets/repo-${idx}.svg?v=${stamp}" alt="${esc(repo.name)}" width="406" /></a>`;
+      })
       .join('&nbsp;&nbsp;\n');
     rows.push(`<p align="center">\n${links}\n</p>`);
   }
