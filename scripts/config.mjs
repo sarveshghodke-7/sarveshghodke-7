@@ -14,6 +14,10 @@ export const CONFIG = {
   // Pin exact repository names here to force their order in the 6 featured project cards.
   pinnedRepos: [],
 
+  // Optional per-repo display overrides (title, tag, description, topics).
+  // Any omitted fields automatically fall back to live GitHub API data.
+  repoMeta: {},
+
   // Capability pillars shown in the Stack & Architecture panel (right side of stack.svg).
   pillars: [
     {
@@ -183,6 +187,8 @@ export const LANG_COLORS = {
   TypeScript: '#3178c6',
   JavaScript: '#f7df1e',
   Python: '#3572a5',
+  Dart: '#00b4ab',
+  Solidity: '#aa6746',
   Go: '#00add8',
   Rust: '#dea584',
   Java: '#b07219',
@@ -190,7 +196,9 @@ export const LANG_COLORS = {
   C: '#555555',
   HTML: '#e34c26',
   CSS: '#563d7c',
+  SCSS: '#c6538c',
   Shell: '#89e051',
+  Dockerfile: '#384d54',
   Jupyter: '#da5b0b',
   'Jupyter Notebook': '#da5b0b',
 };
