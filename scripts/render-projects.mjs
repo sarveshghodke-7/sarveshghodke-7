@@ -35,7 +35,7 @@ function resolveRepoViewModel(repo) {
       : [];
 
   const primaryLang = langs[0]?.name || repo.language || 'Polyglot';
-  const fallbackDesc = `${eventBadge} repository · ${primaryLang} stack · updated ${pushedLabel}`;
+  const fallbackDesc = `${eventBadge} · ${primaryLang} codebase · pushed ${pushedLabel}`;
   const description = override.description || repo.description || fallbackDesc;
 
   const rawTags =
@@ -253,9 +253,10 @@ ${renderTopTracer(width, accent, (3.4 + index * 0.45).toFixed(2))}
 ${descLines
   .map(
     (line, li) =>
-      `<text x="18" y="${83 + li * 13}" font-family="${THEME.sans}" font-size="10" fill="${THEME.dim}">${esc(line)}</text>`
+      `<text x="18" y="${81 + li * 13}" font-family="${THEME.sans}" font-size="10" fill="${THEME.dim}">${esc(line)}</text>`
   )
   .join('\n')}
+${descLines.length === 1 ? renderTagPills(vm.tags.slice(0, 3), 18, 91, width - 36, accent) : ''}
 
 ${renderMultiLangBar(vm.langs, 18, 112, width - 36, `langBarClip${index}`)}
 
@@ -306,6 +307,13 @@ ${renderTopTracer(width, accent, (3.3 + index * 0.35).toFixed(2))}
 <text x="31" y="24.5" font-family="${THEME.mono}" font-size="7.4" letter-spacing="1.1" fill="${accent}">${num}</text>
 <rect x="49" y="14.5" width="${badgeW}" height="14.5" rx="3" fill="${THEME.panelAlt}" stroke="${accent}" stroke-opacity="0.38"/>
 <text x="${49 + badgeW / 2}" y="24" text-anchor="middle" font-family="${THEME.mono}" font-size="6.2" font-weight="700" fill="${THEME.ink}">${esc(badgeText)}</text>
+${
+  vm.isActive
+    ? `<circle cx="${width - 52}" cy="22" r="2.1" fill="${THEME.emerald}">
+  <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/>
+</circle>`
+    : ''
+}
 <text x="${width - 16}" y="24.5" text-anchor="end" font-family="${THEME.mono}" font-size="6.8" fill="${THEME.mute}">${vm.pushedLabel.slice(0, 6)}</text>
 
 <!-- Title & Slug -->

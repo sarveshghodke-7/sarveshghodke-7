@@ -92,10 +92,15 @@ export function parseRepoIdentity(name) {
   const splitIdx = parts.findIndex((p, idx) => idx > 0 && eventPatterns.test(p));
   if (splitIdx > 0) {
     const title = parts.slice(0, splitIdx).join(' ');
-    const badge = parts
-      .slice(splitIdx)
+    const eventParts = parts.slice(splitIdx);
+    const cleaned =
+      eventParts.length > 1 && /^hackathon$/i.test(eventParts[eventParts.length - 1])
+        ? eventParts.slice(0, -1)
+        : eventParts;
+    const badge = cleaned
       .join(' ')
-      .replace(/Hackathon/i, 'HACK')
+      .replace(/^SIH(\d{4})$/i, 'SIH $1')
+      .replace(/HackTheGap(\d)/i, 'HACKTHEGAP $1')
       .toUpperCase();
     return { displayTitle: title, eventBadge: badge };
   }
