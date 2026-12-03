@@ -74,6 +74,37 @@ export function accentHex(name) {
   return THEME.cyan;
 }
 
+export function formatRepoSize(kb) {
+  if (!kb || kb <= 0) return '—';
+  if (kb >= 1024) return `${(kb / 1024).toFixed(1)} MB`;
+  return `${kb} KB`;
+}
+
+/**
+ * Splits hackathon/event suffixes from repository slugs into crisp display titles & badges.
+ */
+export function parseRepoIdentity(name) {
+  const parts = String(name).split('_').filter(Boolean);
+  if (parts.length <= 1) {
+    return { displayTitle: name, eventBadge: 'PROJECT' };
+  }
+  const eventPatterns = /^(SIH\d*|MIT|CSN|GECA|MST|HackTheGap.*|CodeWings|Hackathon|Buildathon)$/i;
+  const splitIdx = parts.findIndex((p, idx) => idx > 0 && eventPatterns.test(p));
+  if (splitIdx > 0) {
+    const title = parts.slice(0, splitIdx).join(' ');
+    const badge = parts
+      .slice(splitIdx)
+      .join(' ')
+      .replace(/Hackathon/i, 'HACK')
+      .toUpperCase();
+    return { displayTitle: title, eventBadge: badge };
+  }
+  return {
+    displayTitle: parts.slice(0, -1).join(' '),
+    eventBadge: parts[parts.length - 1].toUpperCase(),
+  };
+}
+
 /**
  * Opens an SVG document with dark obsidian backdrop, subtle blueprint grid,
  * corner telemetry brackets, and shared defs.
