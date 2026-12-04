@@ -129,3 +129,16 @@ All user-facing preferences live in `CONFIG` inside `scripts/config.mjs`:
 - **`socials`:** Controls the 4 clickable social badges (`github`, `linkedin`, `portfolio`, `email`) and their `<!-- SG07:SOCIALS:START -->` block in `README.md`.
 - **`techStack`:** Defines the 5 engineering domains (`01`–`05`) and tool tags rendered in `assets/tech-stack.svg`.
 - **`pillars`:** Controls the 3 capability cards rendered in the right panel of `assets/stack.svg`.
+
+---
+
+## 6. Automation & Cache-Busting (`.github/workflows/profile-cards.yml`)
+
+1. **Scheduled Refresh:**
+   - Runs daily at **03:17 UTC (08:47 AM IST)** via `cron: '17 3 * * *'`, plus manual runs via `workflow_dispatch`.
+   - Uses `GITHUB_TOKEN` (higher REST API rate limit than unauthenticated local runs) on `ubuntu-latest` with Node 20.
+   - Commits updated `assets/` and `README.md` as `github-actions[bot]` only when `git diff --cached --quiet` reports changes.
+2. **Preventing Bot Push Collisions:**
+   - The `push` trigger is intentionally omitted so local pushes to `scripts/` do not immediately trigger a competing bot commit on `origin/main`.
+3. **Cache-Busting (`scripts/generate.mjs`):**
+   - `updateReadme` stamps every `assets/*.svg` reference in `README.md` with a minute-precision UTC query parameter (`?v=YYYYMMDDHHMM`), ensuring GitHub's `raw` / `camo` image proxy fetches the latest rendered SVG immediately instead of serving stale same-day caches.
