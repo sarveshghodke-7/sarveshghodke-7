@@ -142,3 +142,29 @@ All user-facing preferences live in `CONFIG` inside `scripts/config.mjs`:
    - The `push` trigger is intentionally omitted so local pushes to `scripts/` do not immediately trigger a competing bot commit on `origin/main`.
 3. **Cache-Busting (`scripts/generate.mjs`):**
    - `updateReadme` stamps every `assets/*.svg` reference in `README.md` with a minute-precision UTC query parameter (`?v=YYYYMMDDHHMM`), ensuring GitHub's `raw` / `camo` image proxy fetches the latest rendered SVG immediately instead of serving stale same-day caches.
+
+---
+
+## 7. Local Execution, Verification & Troubleshooting
+
+### Running Locally
+
+```powershell
+# Optional: set GITHUB_TOKEN to raise REST API rate limits
+node scripts/generate.mjs
+```
+
+### Validating Generated SVGs (Windows PowerShell)
+
+```powershell
+Get-ChildItem assets\*.svg | ForEach-Object {
+  $null = [xml](Get-Content $_.FullName -Raw)
+  "$($_.Name) : VALID"
+}
+```
+
+### Common Notes
+
+- **`git push` rejected (`fetch first`):** The daily GitHub Actions workflow may have committed refreshed cards to `origin/main`. Run `git pull --rebase origin main` before pushing local changes.
+- **Profile shows stale SVG after push:** GitHub's edge / browser cache can lag by 1–2 minutes; perform a hard refresh (`Ctrl+F5`) once the new `?v=YYYYMMDDHHMM` stamp lands on `main`.
+- **Two side-by-side cards wrapping onto separate rows:** GitHub's profile column renders ~`836–864px` wide; keep 2-column cards at `width="406"` (`406 × 2 + spacing ≈ 820px`) so rows never wrap on desktop.
