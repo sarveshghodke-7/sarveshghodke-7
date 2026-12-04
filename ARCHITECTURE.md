@@ -84,3 +84,23 @@ Every figure displayed on the profile comes from live public GitHub data:
 4. **Per-Repo Enrichment (`enrichFeaturedRepos`):**
    - For each of the 6 featured repositories, queries `/repos/{fullName}/languages` (top 5 language byte shares) and `/repos/{fullName}/commits?per_page=30` (bucketed into a 12-week activity sparkline).
    - Wrapped in `try/catch` per repository so unauthenticated rate limits degrade gracefully without breaking generation.
+
+---
+
+## 4. Visual Telemetry Sections & SVG Animations
+
+All cards are aligned to an **880px** master width (with `406px` × 2 cards or `206px` × 4 badges fitting cleanly inside GitHub's profile column without unwanted wrapping):
+
+1. **Hero Telemetry Console (`scripts/render-hero.mjs` → `assets/hero.svg`, `880×310`):**
+   - **Left:** Terminal console (`zsh — sarvesh@iitm:~`) with CSS `@keyframes` staggered line reveal, blinking cyan cursor, and sweeping CRT scanline.
+   - **Right:** System topology connecting `CLIENT`, `API GW`, `AI CORE`, and `DATA DB` to a central `SG-07` core with counter-rotating dashed orbital HUD rings (`<animateTransform type="rotate">`), glowing data packets (`<animateMotion>`), and 3 live KPI tiles.
+2. **Social Action Pills (`scripts/render-socials.mjs` → `assets/badge-*.svg`, `206×42`):**
+   - Four individually clickable SVG pills (`GITHUB`, `LINKEDIN`, `PORTFOLIO`, `EMAIL`) with pulsing status LEDs.
+3. **Phosphor Data-Cascade Matrix (`scripts/render-contributions.mjs` → `assets/contributions.svg`, `880×374`):**
+   - 53×7 CRT-styled contribution grid with vertical falling phosphor cascade beams (`<animate attributeName="y">`) on active weeks and an aligned 53-week commit spectrum strip beneath.
+4. **Language Telemetry & System Pillars (`scripts/render-stack.mjs` → `assets/stack.svg`, `880×274`):**
+   - Multi-segment language spectrum bar with sweeping sheen highlight, SMIL fill-in progress rows for top 6 languages, and 3 core capability pillar cards (`01`–`03`).
+5. **Personal Tech Arsenal (`scripts/render-tech-stack.mjs` → `assets/tech-stack.svg`, `880×414`):**
+   - 5 horizontal domain strips rendered with variable-width capsule pills (`flowPills`), animated top border tracers, and pulsing indicator dots across 34 tools.
+6. **Featured Repositories 2×3 Grid (`scripts/render-projects.mjs` → `assets/repo-1..6.svg`, `406×152`):**
+   - Six uniform, individually clickable cards displaying parsed display titles & event badges (`parseRepoIdentity`), 12-week commit sparklines, stack/topic pills, multi-language composition bars, repository size, and pulsing `ACTIVE` badges for repos pushed within 14 days.
