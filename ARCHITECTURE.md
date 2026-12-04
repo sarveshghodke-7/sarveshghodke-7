@@ -62,3 +62,25 @@ sg07-github-profile/
 ### Zero-Dependency Constraint
 
 All scripts run natively on **Node.js 18+** (built-in `fetch`, `node:fs/promises`, `node:path`, `node:url`) with no `package.json` or `node_modules` required. This keeps GitHub Actions fast and avoids dependency supply-chain maintenance.
+
+---
+
+## 3. GitHub Data Pipeline & Analytics (`scripts/github.mjs`)
+
+Every figure displayed on the profile comes from live public GitHub data:
+
+1. **Profile & Repository Fetch (`loadGitHubData`):**
+   - Calls `/users/{username}` for profile metadata (`public_repos`, `created_at`, `name`, `login`).
+   - Paginates `/users/{username}/repos?per_page=100&sort=pushed&type=owner` (up to 3 pages), extracting `topics`, `homepage`, `language`, `sizeKb`, `stars`, `forks`, `isFork`, and `pushedAt`.
+2. **Multi-Year Contribution Calendar (`fetchYear` + `parseContributionHtml`):**
+   - Fetches `https://github.com/users/{username}/contributions?from={year}-01-01&to={year}-12-31` for every calendar year from account creation through today, with exponential retry (`1200ms`, `3000ms`, `6000ms`).
+   - Parses `<td class="ContributionCalendar-day">` and matching `<tool-tip>` elements to build both the trailing 365-day `windowDays` and lifetime `allSinceStart` series.
+   - Guardrail: if the returned calendar has fewer days than expected, `loadGitHubData` aborts before overwriting existing SVGs.
+3. **Analytics (`computeAnalytics`):**
+   - Computes 12-month totals, active day count, peak day/date, lifetime commit sum, current active streak, and longest streak.
+   - Computes quartile intensity thresholds (`thresholds`) across non-zero days (`25%`, `55%`, `80%`, `max`).
+   - Aggregates public repository byte sizes (`sizeKb`) into normalized language shares (`languages`).
+   - Selects up to **6** non-fork featured repositories (`featuredRepos`), prioritizing `CONFIG.pinnedRepos` order, then `stars`, then `pushedAt`.
+4. **Per-Repo Enrichment (`enrichFeaturedRepos`):**
+   - For each of the 6 featured repositories, queries `/repos/{fullName}/languages` (top 5 language byte shares) and `/repos/{fullName}/commits?per_page=30` (bucketed into a 12-week activity sparkline).
+   - Wrapped in `try/catch` per repository so unauthenticated rate limits degrade gracefully without breaking generation.
