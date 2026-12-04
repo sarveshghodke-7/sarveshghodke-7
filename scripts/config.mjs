@@ -69,8 +69,8 @@ export const CONFIG = {
     {
       id: 'email',
       label: 'EMAIL',
-      sub: 'Contact [Placeholder]',
-      url: 'mailto:your.email@example.com',
+      sub: 'sarvesh07ghodke@gmail.com',
+      url: 'mailto:sarvesh07ghodke@gmail.com',
       accent: 'cyan',
     },
   ],
