@@ -104,3 +104,28 @@ All cards are aligned to an **880px** master width (with `406px` × 2 cards or `
    - 5 horizontal domain strips rendered with variable-width capsule pills (`flowPills`), animated top border tracers, and pulsing indicator dots across 34 tools.
 6. **Featured Repositories 2×3 Grid (`scripts/render-projects.mjs` → `assets/repo-1..6.svg`, `406×152`):**
    - Six uniform, individually clickable cards displaying parsed display titles & event badges (`parseRepoIdentity`), 12-week commit sparklines, stack/topic pills, multi-language composition bars, repository size, and pulsing `ACTIVE` badges for repos pushed within 14 days.
+
+---
+
+## 5. Configuration & Customization (`scripts/config.mjs`)
+
+All user-facing preferences live in `CONFIG` inside `scripts/config.mjs`:
+
+- **`pinnedRepos`:** Leave `[]` for automatic sorting (`stars` → `pushedAt`), or provide exact repository names to lock the order of featured cards:
+  ```js
+  pinnedRepos: ['ArthaSarthi_MIT_CSN_Hackathon', 'IP_Shakti_Sahayak_SIH2026'],
+  ```
+- **`repoMeta`:** Optional per-repository overrides (`title`, `tag`, `description`, `topics`) that take precedence over fallback summaries while keeping live stats current:
+  ```js
+  repoMeta: {
+    ArthaSarthi_MIT_CSN_Hackathon: {
+      title: 'ArthaSarthi',
+      tag: 'MIT CSN',
+      description: 'Short 1–2 line summary of the project.',
+      topics: ['JavaScript', 'Node.js', 'AI'],
+    },
+  },
+  ```
+- **`socials`:** Controls the 4 clickable social badges (`github`, `linkedin`, `portfolio`, `email`) and their `<!-- SG07:SOCIALS:START -->` block in `README.md`.
+- **`techStack`:** Defines the 5 engineering domains (`01`–`05`) and tool tags rendered in `assets/tech-stack.svg`.
+- **`pillars`:** Controls the 3 capability cards rendered in the right panel of `assets/stack.svg`.
