@@ -110,21 +110,21 @@ export function renderContributions({ today, days, from, thresholds, stats, stre
   const weekdayLabels = ['', 'MON', '', 'WED', '', 'FRI', '']
     .map((label, row) =>
       label
-        ? `<text x="${gridX - 10}" y="${r1(gridY + row * rowPitch + 9.5)}" text-anchor="end" font-family="${THEME.mono}" font-size="7.2" letter-spacing="0.5" fill="${THEME.mute}">${label}</text>`
+        ? `<text x="${gridX - 10}" y="${r1(gridY + row * rowPitch + 9.5)}" text-anchor="end" font-family="${THEME.mono}" font-size="8" font-weight="700" letter-spacing="0.5" fill="${THEME.dim}">${label}</text>`
         : ''
     )
     .join('\n');
 
   const kpis = [
     { x: 32, val: stats.total, label: '12M COMMITS', color: THEME.ink },
-    { x: 184, val: stats.activeDays, label: 'ACTIVE DAYS', color: THEME.ink },
-    { x: 332, val: `${streaks.current}d`, label: 'CURRENT STREAK', color: THEME.amber },
-    { x: 478, val: `${streaks.longest}d`, label: 'BEST STREAK', color: THEME.emerald },
+    { x: 180, val: stats.activeDays, label: 'ACTIVE DAYS', color: THEME.ink },
+    { x: 320, val: `${streaks.current}d`, label: 'CURRENT STREAK', color: THEME.amber },
+    { x: 486, val: `${streaks.longest}d`, label: 'BEST STREAK', color: THEME.emerald },
   ];
   const kpiMarkup = kpis
     .map(
       (k) => `<text x="${k.x}" y="80" font-family="${THEME.sans}" font-size="24" font-weight="700" fill="${k.color}">${esc(k.val)}</text>
-<text x="${k.x + String(k.val).length * 14 + 8}" y="80" font-family="${THEME.mono}" font-size="7.6" letter-spacing="0.8" fill="${THEME.mute}">${k.label}</text>`
+<text x="${k.x + String(k.val).length * 14 + 8}" y="80" font-family="${THEME.mono}" font-size="9" font-weight="700" letter-spacing="0.7" fill="#cbd5e1">${k.label}</text>`
     )
     .join('\n');
 
@@ -162,15 +162,15 @@ export function renderContributions({ today, days, from, thresholds, stats, stre
     extraDefs
   )}
 
-<text x="32" y="38" font-family="${THEME.mono}" font-size="9" letter-spacing="2" fill="${THEME.emerald}">02 // PHOSPHOR DATA CASCADE</text>
-<text x="848" y="38" text-anchor="end" font-family="${THEME.mono}" font-size="8" letter-spacing="0.8" fill="${THEME.mute}">${rangeLabel}</text>
+<text x="32" y="38" font-family="${THEME.mono}" font-size="9.4" font-weight="700" letter-spacing="2" fill="${THEME.emerald}">02 // PHOSPHOR DATA CASCADE</text>
+<text x="848" y="38" text-anchor="end" font-family="${THEME.mono}" font-size="8.4" font-weight="600" letter-spacing="0.8" fill="${THEME.dim}">${rangeLabel}</text>
 <line x1="32" y1="48" x2="848" y2="48" stroke="${THEME.border}"/>
 
 ${kpiMarkup}
-<circle cx="${r1(848 - peakLabel.length * 5.3 - 10)}" cy="74" r="2.8" fill="${THEME.amberBright}">
+<circle cx="${r1(848 - peakLabel.length * 5.8 - 12)}" cy="74" r="3" fill="${THEME.amberBright}">
   <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
 </circle>
-<text x="848" y="78" text-anchor="end" font-family="${THEME.mono}" font-size="8" letter-spacing="0.6" fill="${THEME.dim}">${esc(peakLabel)}</text>
+<text x="848" y="78" text-anchor="end" font-family="${THEME.mono}" font-size="8.8" font-weight="700" letter-spacing="0.5" fill="#cbd5e1">${esc(peakLabel)}</text>
 
 <!-- Main Phosphor Monitor Stage -->
 <rect x="24" y="96" width="832" height="258" rx="8" fill="#060b10" stroke="${THEME.border}"/>
@@ -189,10 +189,10 @@ ${cellsMarkup}
 ${spectrumMarkup}
 
 <!-- Footer Legend -->
-<text x="64" y="338" font-family="${THEME.mono}" font-size="7" fill="${THEME.mute}">IDLE</text>
+<text x="64" y="338" font-family="${THEME.mono}" font-size="8" font-weight="700" fill="${THEME.dim}">IDLE</text>
 ${legendCells}
-<text x="184" y="338" font-family="${THEME.mono}" font-size="7" fill="${THEME.mute}">PEAK</text>
-<text x="836" y="338" text-anchor="end" font-family="${THEME.mono}" font-size="7" fill="${THEME.emerald}">● ${activeWeeks} / ${cols} ACTIVE WEEKS CASCADING</text>
+<text x="184" y="338" font-family="${THEME.mono}" font-size="8" font-weight="700" fill="${THEME.dim}">PEAK</text>
+<text x="836" y="338" text-anchor="end" font-family="${THEME.mono}" font-size="8" font-weight="700" fill="${THEME.emerald}">● ${activeWeeks} / ${cols} ACTIVE WEEKS CASCADING</text>
 
 </svg>`;
 }

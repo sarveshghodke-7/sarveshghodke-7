@@ -29,11 +29,11 @@
     <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.06"/>
     <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
   </linearGradient>
-  <path id="traceClientToCore" d="M 622 58 C 655 58, 655 96, 668 104" fill="none"/>
-  <path id="traceCoreToApi" d="M 712 104 C 725 96, 725 58, 758 58" fill="none"/>
-  <path id="traceCoreToAi" d="M 668 128 C 655 136, 655 176, 622 176" fill="none"/>
-  <path id="traceAiToDb" d="M 622 182 C 680 198, 700 198, 758 182" fill="none"/>
-  <path id="traceDbToCore" d="M 758 172 C 725 166, 725 136, 712 128" fill="none"/>
+  <path id="traceUiToCore" d="M 634 59 C 654 59, 656 90, 668 100" fill="none"/>
+  <path id="traceCoreToApi" d="M 712 100 C 724 90, 726 59, 746 59" fill="none"/>
+  <path id="traceCoreToAi" d="M 668 136 C 656 146, 654 177, 634 177" fill="none"/>
+  <path id="traceAiToDb" d="M 634 185 C 676 199, 704 199, 746 185" fill="none"/>
+  <path id="traceApiToDb" d="M 796 76 C 810 108, 810 128, 796 160" fill="none"/>
 </defs>
 <style>
   @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
@@ -73,21 +73,21 @@
   <circle cx="42" cy="36" r="4.2" fill="#ef4444" fill-opacity="0.85"/>
   <circle cx="56" cy="36" r="4.2" fill="#f59e0b" fill-opacity="0.85"/>
   <circle cx="70" cy="36" r="4.2" fill="#10b981" fill-opacity="0.85"/>
-  <text x="88" y="39" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#64748b">zsh — sarvesh@iitm:~</text>
+  <text x="88" y="39" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#94a3b8">zsh — sarvesh@iitm:~</text>
 
   <circle cx="442" cy="36" r="3" fill="#34d399">
     <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
   </circle>
-  <text x="450" y="39" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" letter-spacing="1" fill="#34d399">ONLINE</text>
+  <text x="450" y="39" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="700" letter-spacing="1" fill="#34d399">ONLINE</text>
 
   <!-- Subtle CRT scanline inside terminal -->
   <g clip-path="url(#termClip)">
     <rect class="scan" x="24" y="0" width="484" height="36" fill="url(#scanGrad)"/>
   </g>
 
-  <text x="44" y="76" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" letter-spacing="2" fill="#22d3ee">SG-07 // TELEMETRY</text>
+  <text x="44" y="76" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.2" font-weight="700" letter-spacing="2" fill="#22d3ee">SG-07 // TELEMETRY</text>
   <text x="44" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="31" font-weight="700" letter-spacing="-0.8" fill="#f1f5f9">Sarvesh Ghodke</text>
-  <text x="44" y="133" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.6" letter-spacing="1.1" fill="#f59e0b">BACKEND ARCHITECT · CSE + DATA SCIENCE @ IIT MADRAS</text>
+  <text x="44" y="133" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="700" letter-spacing="1.0" fill="#f59e0b">BACKEND ARCHITECT · CSE + DATA SCIENCE @ IIT MADRAS</text>
   <line x1="44" y1="147" x2="488" y2="147" stroke="#1c2636" stroke-dasharray="3 3"/>
 
   <g font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5">
@@ -107,32 +107,32 @@
     </g>
     <text x="44" y="266" fill="#22d3ee">$</text>
     <rect class="cursor" x="58" y="255" width="7" height="13" rx="1" fill="#22d3ee"/>
-    <text x="488" y="266" text-anchor="end" font-size="8" letter-spacing="0.6" fill="#3e4c63">SYNC DEC 05, 2026</text>
+    <text x="488" y="266" text-anchor="end" font-size="8.2" font-weight="600" letter-spacing="0.6" fill="#64748b">SYNC DEC 05, 2026</text>
   </g>
 </g>
 
-<!-- Right Architecture Topology + Orbital Reactor Panel -->
+<!-- Right Stack Workflow + Orbital Core Panel -->
 <g>
   <rect x="524" y="22" width="332" height="188" rx="8" fill="#0b1018" stroke="#1c2636"/>
-  <text x="542" y="34" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.5" letter-spacing="1.4" fill="#64748b">SYSTEM TOPOLOGY</text>
-  <circle cx="834" cy="31" r="3" fill="#22d3ee"/>
-  <circle cx="834" cy="31" r="3" fill="none" stroke="#22d3ee" stroke-width="1">
+  <text x="536" y="35" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="700" letter-spacing="1.3" fill="#94a3b8">STACK WORKFLOW</text>
+  <circle cx="836" cy="31" r="3" fill="#22d3ee"/>
+  <circle cx="836" cy="31" r="3" fill="none" stroke="#22d3ee" stroke-width="1">
     <animate attributeName="r" values="3;9" dur="2s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0.9;0" dur="2s" repeatCount="indefinite"/>
   </circle>
 
-  <!-- Circuit traces -->
+  <!-- Workflow circuit traces -->
   <g stroke="#2a384f" stroke-width="1.4" fill="none">
-    <use href="#traceClientToCore"/>
+    <use href="#traceUiToCore"/>
     <use href="#traceCoreToApi"/>
     <use href="#traceCoreToAi"/>
     <use href="#traceAiToDb"/>
-    <use href="#traceDbToCore"/>
+    <use href="#traceApiToDb"/>
   </g>
 
-  <!-- Animated data packets along traces -->
+  <!-- Animated data packets along workflow traces -->
   <circle r="2.6" fill="#22d3ee" filter="url(#softGlow)">
-    <animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#traceClientToCore"/></animateMotion>
+    <animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#traceUiToCore"/></animateMotion>
   </circle>
   <circle r="2.6" fill="#34d399" filter="url(#softGlow)">
     <animateMotion dur="2.4s" begin="0.5s" repeatCount="indefinite"><mpath href="#traceCoreToApi"/></animateMotion>
@@ -143,70 +143,74 @@
   <circle r="2.6" fill="#f59e0b" filter="url(#softGlow)">
     <animateMotion dur="3.1s" begin="0.3s" repeatCount="indefinite"><mpath href="#traceAiToDb"/></animateMotion>
   </circle>
-  <circle r="2.4" fill="#22d3ee" filter="url(#softGlow)">
-    <animateMotion dur="2.5s" begin="1.2s" repeatCount="indefinite"><mpath href="#traceDbToCore"/></animateMotion>
+  <circle r="2.4" fill="#34d399" filter="url(#softGlow)">
+    <animateMotion dur="2.7s" begin="1.1s" repeatCount="indefinite"><mpath href="#traceApiToDb"/></animateMotion>
   </circle>
 
   <!-- Central Orbital HUD Reactor -->
-  <g transform="translate(690, 116)">
-    <circle r="38" fill="#0f1622" stroke="#1c2636"/>
-    <circle r="34" fill="none" stroke="#22d3ee" stroke-width="1.2" stroke-dasharray="8 5 2 5" stroke-opacity="0.7">
+  <g transform="translate(690, 118)">
+    <circle r="35" fill="#0f1622" stroke="#1c2636"/>
+    <circle r="31" fill="none" stroke="#22d3ee" stroke-width="1.2" stroke-dasharray="8 5 2 5" stroke-opacity="0.75">
       <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/>
     </circle>
-    <circle r="25" fill="none" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="4 4" stroke-opacity="0.75">
+    <circle r="22.5" fill="none" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="4 4" stroke-opacity="0.8">
       <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="12s" repeatCount="indefinite"/>
     </circle>
-    <text y="4" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#f1f5f9">SG-07</text>
+    <text y="4" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#f1f5f9">SG-07</text>
   </g>
 
   <g>
-  <rect x="542" y="44" width="80" height="28" rx="5" fill="#0f1622" stroke="#22d3ee" stroke-opacity="0.45"/>
-  <circle cx="554" cy="58" r="2.8" fill="#22d3ee">
+  <rect x="534" y="42" width="100" height="34" rx="5" fill="#0f1622" stroke="#22d3ee" stroke-opacity="0.5"/>
+  <circle cx="544" cy="54" r="2.6" fill="#22d3ee">
     <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
   </circle>
-  <text x="564" y="61.5" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="600" letter-spacing="0.7" fill="#f1f5f9">CLIENT</text>
+  <text x="551" y="56.5" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="700" letter-spacing="0.3" fill="#f1f5f9">NEXT / FLUTTER</text>
+  <text x="544" y="69" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="8" font-weight="600" fill="#94a3b8">Client &amp; UI</text>
 </g>
 <g>
-  <rect x="758" y="44" width="80" height="28" rx="5" fill="#0f1622" stroke="#34d399" stroke-opacity="0.45"/>
-  <circle cx="770" cy="58" r="2.8" fill="#34d399">
+  <rect x="746" y="42" width="100" height="34" rx="5" fill="#0f1622" stroke="#34d399" stroke-opacity="0.5"/>
+  <circle cx="756" cy="54" r="2.6" fill="#34d399">
     <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
   </circle>
-  <text x="780" y="61.5" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="600" letter-spacing="0.7" fill="#f1f5f9">API GW</text>
+  <text x="763" y="56.5" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="700" letter-spacing="0.3" fill="#f1f5f9">FASTAPI / NODE</text>
+  <text x="756" y="69" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="8" font-weight="600" fill="#94a3b8">Backend APIs</text>
 </g>
 <g>
-  <rect x="542" y="162" width="80" height="28" rx="5" fill="#0f1622" stroke="#a78bfa" stroke-opacity="0.45"/>
-  <circle cx="554" cy="176" r="2.8" fill="#a78bfa">
+  <rect x="534" y="160" width="100" height="34" rx="5" fill="#0f1622" stroke="#a78bfa" stroke-opacity="0.5"/>
+  <circle cx="544" cy="172" r="2.6" fill="#a78bfa">
     <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
   </circle>
-  <text x="564" y="179.5" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="600" letter-spacing="0.7" fill="#f1f5f9">AI CORE</text>
+  <text x="551" y="174.5" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="700" letter-spacing="0.3" fill="#f1f5f9">GEMINI / CV</text>
+  <text x="544" y="187" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="8" font-weight="600" fill="#94a3b8">AI &amp; LangGraph</text>
 </g>
 <g>
-  <rect x="758" y="162" width="80" height="28" rx="5" fill="#0f1622" stroke="#f59e0b" stroke-opacity="0.45"/>
-  <circle cx="770" cy="176" r="2.8" fill="#f59e0b">
+  <rect x="746" y="160" width="100" height="34" rx="5" fill="#0f1622" stroke="#f59e0b" stroke-opacity="0.5"/>
+  <circle cx="756" cy="172" r="2.6" fill="#f59e0b">
     <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
   </circle>
-  <text x="780" y="179.5" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.5" font-weight="600" letter-spacing="0.7" fill="#f1f5f9">DATA DB</text>
+  <text x="763" y="174.5" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="700" letter-spacing="0.3" fill="#f1f5f9">PG / CHROMA</text>
+  <text x="756" y="187" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="8" font-weight="600" fill="#94a3b8">DB &amp; Vector</text>
 </g>
 </g>
 
 <!-- Bottom KPI Tiles -->
 <g>
   <rect x="524" y="220" width="104" height="68" rx="6" fill="#0b1018" stroke="#1c2636"/>
-  <rect x="524" y="220" width="104" height="2" rx="1" fill="#22d3ee" fill-opacity="0.75"/>
-  <text x="536" y="252" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#f1f5f9">289</text>
-  <text x="536" y="272" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.5" letter-spacing="0.8" fill="#64748b">LIFETIME COMMITS</text>
+  <rect x="524" y="220" width="104" height="2.2" rx="1" fill="#22d3ee" fill-opacity="0.85"/>
+  <text x="534" y="252" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="700" fill="#f1f5f9">289</text>
+  <text x="534" y="273" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="700" letter-spacing="0.35" fill="#cbd5e1">LIFETIME COMMITS</text>
 </g>
 <g>
   <rect x="638" y="220" width="104" height="68" rx="6" fill="#0b1018" stroke="#1c2636"/>
-  <rect x="638" y="220" width="104" height="2" rx="1" fill="#f59e0b" fill-opacity="0.75"/>
-  <text x="650" y="252" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#f1f5f9">16d</text>
-  <text x="650" y="272" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.5" letter-spacing="0.8" fill="#64748b">ACTIVE STREAK</text>
+  <rect x="638" y="220" width="104" height="2.2" rx="1" fill="#f59e0b" fill-opacity="0.85"/>
+  <text x="648" y="252" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="700" fill="#f1f5f9">16d</text>
+  <text x="648" y="273" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="700" letter-spacing="0.35" fill="#cbd5e1">ACTIVE STREAK</text>
 </g>
 <g>
   <rect x="752" y="220" width="104" height="68" rx="6" fill="#0b1018" stroke="#1c2636"/>
-  <rect x="752" y="220" width="104" height="2" rx="1" fill="#a78bfa" fill-opacity="0.75"/>
-  <text x="764" y="252" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#f1f5f9">26</text>
-  <text x="764" y="272" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.5" letter-spacing="0.8" fill="#64748b">PUBLIC REPOS</text>
+  <rect x="752" y="220" width="104" height="2.2" rx="1" fill="#a78bfa" fill-opacity="0.85"/>
+  <text x="762" y="252" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="700" fill="#f1f5f9">26</text>
+  <text x="762" y="273" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="700" letter-spacing="0.35" fill="#cbd5e1">PUBLIC REPOS</text>
 </g>
 
 </svg>
