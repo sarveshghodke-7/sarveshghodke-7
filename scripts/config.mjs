@@ -62,8 +62,8 @@ export const CONFIG = {
     {
       id: 'portfolio',
       label: 'PORTFOLIO',
-      sub: 'Website [Placeholder]',
-      url: 'https://your-portfolio.example.com',
+      sub: 'sarveshghodke.vercel.app',
+      url: 'https://sarveshghodke.vercel.app',
       accent: 'amber',
     },
     {
