@@ -13,3 +13,7 @@ SG-07 Profile Repository — Engineering Notes
 3. Telemetry Automation Schedule
    - Scheduled GitHub Actions workflow (.github/workflows/profile-cards.yml) runs daily at 03:17 UTC.
    - Fetches 365-day contribution calendar, language shares, streaks, and repository stats.
+
+4. Social Pills & Portfolio Link
+   - Social bar renders four 206x42 SVG badges: GitHub, LinkedIn, Portfolio (sarveshghodke.vercel.app), and Email.
+   - Subtitles longer than 22 characters step down to 8.6px font size to avoid truncation.
