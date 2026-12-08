@@ -9,3 +9,7 @@ SG-07 Profile Repository — Engineering Notes
 2. Runtime & Dependencies
    - All renderers, validators, and tests use built-in Node.js ESM modules only.
    - Zero third-party npm packages required for generation, validation, or CI.
+
+3. Telemetry Automation Schedule
+   - Scheduled GitHub Actions workflow (.github/workflows/profile-cards.yml) runs daily at 03:17 UTC.
+   - Fetches 365-day contribution calendar, language shares, streaks, and repository stats.
