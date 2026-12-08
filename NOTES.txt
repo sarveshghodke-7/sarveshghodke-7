@@ -25,3 +25,7 @@ SG-07 Profile Repository — Engineering Notes
 6. Local Offline Preview
    - Run `node scripts/preview.mjs` to generate a gitignored `preview.html` dark-mode wrapper around README.md.
    - Allows inspecting SVG layout spacing offline without pushing changes.
+
+7. Customization Options
+   - CONFIG.pinnedRepos in scripts/config.mjs controls fixed project card ordering when needed.
+   - CONFIG.repoMeta allows per-repository title, tag, and description overrides over API defaults.
