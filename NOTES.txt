@@ -5,3 +5,7 @@ SG-07 Profile Repository — Engineering Notes
 1. Workspace Status
    - Initialized engineering notes file on main branch.
    - Public GitHub profile README and SVG assets remain synced with origin/main.
+
+2. Runtime & Dependencies
+   - All renderers, validators, and tests use built-in Node.js ESM modules only.
+   - Zero third-party npm packages required for generation, validation, or CI.
