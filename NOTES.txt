@@ -21,3 +21,7 @@ SG-07 Profile Repository — Engineering Notes
 5. Verification & Asset Validation
    - Unit test suite (node --test) covers svg-utils, analytics aggregation, and renderer XML escaping.
    - scripts/validate.mjs verifies root SVG dimensions, accessibility attributes, and entity escaping across all 14 SVGs.
+
+6. Local Offline Preview
+   - Run `node scripts/preview.mjs` to generate a gitignored `preview.html` dark-mode wrapper around README.md.
+   - Allows inspecting SVG layout spacing offline without pushing changes.
