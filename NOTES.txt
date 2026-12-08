@@ -17,3 +17,7 @@ SG-07 Profile Repository — Engineering Notes
 4. Social Pills & Portfolio Link
    - Social bar renders four 206x42 SVG badges: GitHub, LinkedIn, Portfolio (sarveshghodke.vercel.app), and Email.
    - Subtitles longer than 22 characters step down to 8.6px font size to avoid truncation.
+
+5. Verification & Asset Validation
+   - Unit test suite (node --test) covers svg-utils, analytics aggregation, and renderer XML escaping.
+   - scripts/validate.mjs verifies root SVG dimensions, accessibility attributes, and entity escaping across all 14 SVGs.
