@@ -42,3 +42,7 @@ SG-07 Profile Repository — Engineering Notes
 3. Contribution Cascade (contributions.svg)
    - Maps rolling 365-day activity using quartile thresholds calculated via levelFor().
    - Pairs the phosphor grid heatmap with a weekly activity spectrum bar chart.
+
+4. System Topology & Capability Pillars (stack.svg)
+   - Pairs live repository language share telemetry with Backend, AI/Data Science, and ERP capability gauges.
+   - Topology node graph aligns Next/Flutter, FastAPI/Node, Gemini/YOLOv8, and Postgres/Chroma.
