@@ -46,3 +46,7 @@ SG-07 Profile Repository — Engineering Notes
 4. System Topology & Capability Pillars (stack.svg)
    - Pairs live repository language share telemetry with Backend, AI/Data Science, and ERP capability gauges.
    - Topology node graph aligns Next/Flutter, FastAPI/Node, Gemini/YOLOv8, and Postgres/Chroma.
+
+5. Tech Stack Matrix (tech-stack.svg)
+   - Organizes 34 engineering tools across five color-coded domains in an 880x414 SVG card.
+   - Covers languages, web/mobile frameworks, CV/LLM tooling, datastores/Web3, and AppSec tools.
