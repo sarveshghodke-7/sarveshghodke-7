@@ -29,3 +29,8 @@ SG-07 Profile Repository — Engineering Notes
 7. Customization Options
    - CONFIG.pinnedRepos in scripts/config.mjs controls fixed project card ordering when needed.
    - CONFIG.repoMeta allows per-repository title, tag, and description overrides over API defaults.
+
+[2026-12-09]
+1. Sync & Cache Busting
+   - Pulls latest automated GitHub Actions refreshes cleanly via fast-forward merge.
+   - Cache-busting `?v=YYYYMMDDHHMM` query params in README.md bypass GitHub image proxy staleness.
