@@ -34,3 +34,7 @@ SG-07 Profile Repository — Engineering Notes
 1. Sync & Cache Busting
    - Pulls latest automated GitHub Actions refreshes cleanly via fast-forward merge.
    - Cache-busting `?v=YYYYMMDDHHMM` query params in README.md bypass GitHub image proxy staleness.
+
+2. Hero Telemetry Panel (hero.svg)
+   - Displays 880x310 identity frame with terminal prompt handle, role line, and live KPI strip.
+   - Tracks lifetime commits, current/longest streaks, active days, and repository count.
