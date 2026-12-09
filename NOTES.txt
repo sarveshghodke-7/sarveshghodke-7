@@ -50,3 +50,7 @@ SG-07 Profile Repository — Engineering Notes
 5. Tech Stack Matrix (tech-stack.svg)
    - Organizes 34 engineering tools across five color-coded domains in an 880x414 SVG card.
    - Covers languages, web/mobile frameworks, CV/LLM tooling, datastores/Web3, and AppSec tools.
+
+6. Featured Repository Cards (repo-1.svg .. repo-6.svg)
+   - Selects top 6 non-fork repositories into uniform 406x152 two-column cards.
+   - Enriches each card with language split bars, topics, and 12-week commit sparklines.
