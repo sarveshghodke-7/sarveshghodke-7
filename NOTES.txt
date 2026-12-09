@@ -38,3 +38,7 @@ SG-07 Profile Repository — Engineering Notes
 2. Hero Telemetry Panel (hero.svg)
    - Displays 880x310 identity frame with terminal prompt handle, role line, and live KPI strip.
    - Tracks lifetime commits, current/longest streaks, active days, and repository count.
+
+3. Contribution Cascade (contributions.svg)
+   - Maps rolling 365-day activity using quartile thresholds calculated via levelFor().
+   - Pairs the phosphor grid heatmap with a weekly activity spectrum bar chart.
