@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="406" height="152" viewBox="0 0 406 152" role="img" aria-labelledby="t d">
-<title id="t">DivyaDrishti — featured repository</title>
-<desc id="d">HACKTHEGAP 2.0 · TypeScript codebase · pushed NOV 28, 2026</desc>
+<title id="t">IP Shakti Sahayak — featured repository</title>
+<desc id="d">SIH 2026 · Python codebase · pushed NOV 30, 2026</desc>
 <defs>
   <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0%" stop-color="#080c12"/>
@@ -54,35 +54,37 @@
   <animate attributeName="opacity" values="1;0.3;1" dur="2.2s" begin="0.50s" repeatCount="indefinite"/>
 </circle>
 <text x="34" y="26" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.6" letter-spacing="1.2" fill="#a78bfa">REPO // 03</text>
-<rect x="98" y="15.5" width="84" height="15" rx="3" fill="#0f1622" stroke="#a78bfa" stroke-opacity="0.38"/>
-<text x="140" y="25.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.4" font-weight="700" fill="#f1f5f9">HACKTHEGAP 2.0</text>
-<text x="388" y="25.5" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.2" fill="#64748b">PUSHED NOV 28, 2026</text>
+<rect x="98" y="15.5" width="54" height="15" rx="3" fill="#0f1622" stroke="#a78bfa" stroke-opacity="0.38"/>
+<text x="125" y="25.5" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.4" font-weight="700" fill="#f1f5f9">SIH 2026</text>
+<text x="388" y="25.5" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.2" fill="#64748b">PUSHED NOV 30, 2026</text>
 
 <!-- Title, Slug + Mini Sparkline -->
-<text x="18" y="51" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#f1f5f9">DivyaDrishti</text>
-<text x="18" y="65" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#64748b">DivyaDrishti_HackTheGap2.0_Hackathon</text>
+<text x="18" y="51" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#f1f5f9">IP Shakti Sahayak</text>
+<text x="18" y="65" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7" fill="#64748b">IP_Shakti_Sahayak_SIH2026</text>
 
 <g>
   <rect x="304" y="37" width="84" height="28" rx="4" fill="#0f1622" stroke="#1c2636"/>
-  <path d="M310 59 L316.5 59 L323.1 59 L329.6 59 L336.2 59 L342.7 59 L349.3 59 L355.8 59 L362.4 59 L368.9 53.7 L375.5 43 L382 59 L382 61 L310 61 Z" fill="#a78bfa" fill-opacity="0.14"/>
-<path d="M310 59 L316.5 59 L323.1 59 L329.6 59 L336.2 59 L342.7 59 L349.3 59 L355.8 59 L362.4 59 L368.9 53.7 L375.5 43 L382 59" fill="none" stroke="#a78bfa" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M310 59 L316.5 59 L323.1 59 L329.6 59 L336.2 59 L342.7 59 L349.3 59 L355.8 59 L362.4 59 L368.9 52.1 L375.5 43 L382 59 L382 61 L310 61 Z" fill="#a78bfa" fill-opacity="0.14"/>
+<path d="M310 59 L316.5 59 L323.1 59 L329.6 59 L336.2 59 L342.7 59 L349.3 59 L355.8 59 L362.4 59 L368.9 52.1 L375.5 43 L382 59" fill="none" stroke="#a78bfa" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="382" cy="59" r="2.2" fill="#a78bfa">
   <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
 </circle>
 </g>
 
 <!-- Description & Stack Pills -->
-<text x="18" y="83" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9.8" fill="#94a3b8">HACKTHEGAP 2.0 · TypeScript codebase · pushed NOV 28,</text>
-<text x="18" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9.8" fill="#94a3b8">2026</text>
-
+<text x="18" y="83" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9.8" fill="#94a3b8">SIH 2026 · Python codebase · pushed NOV 30, 2026</text>
+<g>
+  <rect x="18" y="93" width="45" height="15" rx="3" fill="#0f1622" stroke="#2a384f" stroke-width="0.7"/>
+  <text x="40.5" y="103.2" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.4" letter-spacing="0.5" fill="#a78bfa">PYTHON</text>
+</g>
 
 <!-- Multi-Language Bar + Footer -->
 <rect x="18" y="116" width="370" height="3.5" rx="1.75" fill="#0f1622"/>
-<g clip-path="url(#langBarClip2)"><rect x="18" y="116" width="206" height="3.5" fill="#3178c6"/><rect x="224" y="116" width="95" height="3.5" fill="#f7df1e"/><rect x="319" y="116" width="69" height="3.5" fill="#3572a5"/></g>
+<g clip-path="url(#langBarClip2)"><rect x="18" y="116" width="370" height="3.5" fill="#3572a5"/></g>
 
-<circle cx="24" cy="135" r="3.4" fill="#3178c6"/>
-<text x="34" y="138.5" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#f1f5f9">TypeScript</text>
-<text x="128" y="138.5" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.4" fill="#64748b">34.1 MB</text>
+<circle cx="24" cy="135" r="3.4" fill="#3572a5"/>
+<text x="34" y="138.5" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#f1f5f9">Python</text>
+<text x="128" y="138.5" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.4" fill="#64748b">56.2 MB</text>
 <circle cx="272" cy="135" r="2.2" fill="#34d399">
   <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
 </circle>
