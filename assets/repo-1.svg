@@ -76,15 +76,21 @@
 <g>
   <rect x="18" y="93" width="65" height="15" rx="3" fill="#0f1622" stroke="#2a384f" stroke-width="0.7"/>
   <text x="50.5" y="103.2" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.4" letter-spacing="0.5" fill="#22d3ee">JAVASCRIPT</text>
+</g><g>
+  <rect x="89" y="93" width="29" height="15" rx="3" fill="#0f1622" stroke="#2a384f" stroke-width="0.7"/>
+  <text x="103.5" y="103.2" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.4" letter-spacing="0.5" fill="#22d3ee">CSS</text>
+</g><g>
+  <rect x="124" y="93" width="34" height="15" rx="3" fill="#0f1622" stroke="#2a384f" stroke-width="0.7"/>
+  <text x="141" y="103.2" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="6.4" letter-spacing="0.5" fill="#22d3ee">HTML</text>
 </g>
 
 <!-- Multi-Language Bar + Footer -->
 <rect x="18" y="116" width="370" height="3.5" rx="1.75" fill="#0f1622"/>
-<g clip-path="url(#langBarClip0)"><rect x="18" y="116" width="370" height="3.5" fill="#f7df1e"/></g>
+<g clip-path="url(#langBarClip0)"><rect x="18" y="116" width="353" height="3.5" fill="#f7df1e"/><rect x="371" y="116" width="15" height="3.5" fill="#563d7c"/><rect x="386" y="116" width="2" height="3.5" fill="#e34c26"/></g>
 
 <circle cx="24" cy="135" r="3.4" fill="#f7df1e"/>
 <text x="34" y="138.5" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#f1f5f9">JavaScript</text>
-<text x="128" y="138.5" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.4" fill="#64748b">148 KB</text>
+<text x="128" y="138.5" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.4" fill="#64748b">465 KB</text>
 <circle cx="272" cy="135" r="2.2" fill="#34d399">
   <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
 </circle>

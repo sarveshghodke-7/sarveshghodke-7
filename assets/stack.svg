@@ -51,7 +51,7 @@
 <!-- Left Panel: Language Telemetry -->
 <rect x="24" y="22" width="462" height="230" rx="8" fill="#0b1018" stroke="#1c2636"/>
 <text x="44" y="46" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" letter-spacing="2" fill="#22d3ee">03 // LANGUAGE TELEMETRY</text>
-<text x="466" y="46" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.8" fill="#64748b">6 LANGS · 294 MB</text>
+<text x="466" y="46" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.8" fill="#64748b">6 LANGS · 295 MB</text>
 <line x1="44" y1="56" x2="466" y2="56" stroke="#1c2636"/>
 
 <rect x="44" y="72" width="422" height="8" rx="4" fill="#0f1622"/>
@@ -71,7 +71,7 @@
   <text x="62" y="111.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#f1f5f9">TypeScript</text>
   <rect x="170" y="105" width="210" height="6" rx="3" fill="#0f1622"/>
   <rect x="170" y="105" width="0" height="6" rx="3" fill="#3178c6" fill-opacity="0.9">
-    <animate attributeName="width" from="0" to="153.9" dur="1.1s" begin="0.00s" fill="freeze"/>
+    <animate attributeName="width" from="0" to="153.7" dur="1.1s" begin="0.00s" fill="freeze"/>
   </rect>
   <text x="466" y="111.5" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.2" fill="#94a3b8">73% · 5R</text>
 </g>
