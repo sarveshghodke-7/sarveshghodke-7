@@ -103,11 +103,11 @@
       <text x="58" y="218" fill="#94a3b8">telemetry --github --live</text>
     </g>
     <g class="t4">
-      <text x="44" y="238" fill="#fbbf24">&gt; 27 repos · 6 langs · 333 commits (12m) · 29d streak</text>
+      <text x="44" y="238" fill="#fbbf24">&gt; 27 repos · 6 langs · 333 commits (12m) · 0d streak</text>
     </g>
     <text x="44" y="266" fill="#22d3ee">$</text>
     <rect class="cursor" x="58" y="255" width="7" height="13" rx="1" fill="#22d3ee"/>
-    <text x="488" y="266" text-anchor="end" font-size="8.2" font-weight="600" letter-spacing="0.6" fill="#64748b">SYNC DEC 18, 2026</text>
+    <text x="488" y="266" text-anchor="end" font-size="8.2" font-weight="600" letter-spacing="0.6" fill="#64748b">SYNC DEC 19, 2026</text>
   </g>
 </g>
 
@@ -203,7 +203,7 @@
 <g>
   <rect x="638" y="220" width="104" height="68" rx="6" fill="#0b1018" stroke="#1c2636"/>
   <rect x="638" y="220" width="104" height="2.2" rx="1" fill="#f59e0b" fill-opacity="0.85"/>
-  <text x="648" y="252" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="700" fill="#f1f5f9">29d</text>
+  <text x="648" y="252" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="700" fill="#f1f5f9">0d</text>
   <text x="648" y="273" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="700" letter-spacing="0.35" fill="#cbd5e1">ACTIVE STREAK</text>
 </g>
 <g>
