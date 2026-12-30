@@ -1,190 +1,273 @@
 import { CONFIG, THEME } from './config.mjs';
-import { esc, shortDate, svgFrameOpen, truncate } from './svg-utils.mjs';
+import { PORTRAIT_ASCII, PORTRAIT_AVATAR_DATA_URI } from './neofetch-portrait.mjs';
+import { esc, formatCompactCount, formatUptime, truncate } from './svg-utils.mjs';
+
+const CHAR_WIDTH = 6.7;
+
+/**
+ * Renders a single key .......... value row with dynamic dotted leader line.
+ */
+function renderDotRow({ x, rightX, y, label, value, labelColor = '#38bdf8', valueColor = '#e2e8f0' }) {
+  const safeLabel = String(label);
+  const safeValue = String(value);
+  const dotStart = x + (safeLabel.length + 3) * CHAR_WIDTH + 6;
+  const dotEnd = rightX - safeValue.length * CHAR_WIDTH - 8;
+  const leader =
+    dotEnd > dotStart + 8
+      ? `<line x1="${dotStart.toFixed(1)}" y1="${y - 3}" x2="${dotEnd.toFixed(1)}" y2="${y - 3}" stroke="#475569" stroke-width="1.35" stroke-dasharray="1.3 5.2" stroke-linecap="round"/>`
+      : '';
+
+  return `<g font-family="${THEME.mono}" font-size="11.2">
+  <circle cx="${x + 3}" cy="${y - 3.5}" r="1.4" fill="#64748b"/>
+  <text x="${x + 11}" y="${y}" font-weight="600" fill="${labelColor}">${esc(safeLabel)}:</text>
+  ${leader}
+  <text x="${rightX}" y="${y}" text-anchor="end" fill="${valueColor}">${esc(safeValue)}</text>
+</g>`;
+}
+
+/**
+ * Renders a section title (- Title ───────) inside the right Neofetch readout.
+ */
+function renderSectionHeader(x, rightX, y, title) {
+  const lineStart = x + (title.length + 2) * CHAR_WIDTH + 10;
+  return `<g>
+  <text x="${x}" y="${y}" font-family="${THEME.mono}" font-size="11.4" font-weight="700" fill="#cbd5e1">- ${esc(title)}</text>
+  <line x1="${lineStart.toFixed(1)}" y1="${y - 3.5}" x2="${rightX}" y2="${y - 3.5}" stroke="#334155" stroke-width="1"/>
+</g>`;
+}
 
 export function renderHero({ today, profile, stats, streaks, languages }) {
   const width = 880;
-  const height = 310;
+  const height = 530;
+  const username = profile.login || CONFIG.username;
   const name = profile.name || CONFIG.headline;
-  const langCount = languages.length;
+  const meta = CONFIG.neofetch || {};
 
-  const extraDefs = `
-  <clipPath id="termClip">
-    <rect x="24" y="50" width="484" height="238" rx="6"/>
-  </clipPath>
-  <linearGradient id="scanGrad" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%" stop-color="${THEME.cyan}" stop-opacity="0"/>
-    <stop offset="50%" stop-color="${THEME.cyan}" stop-opacity="0.06"/>
-    <stop offset="100%" stop-color="${THEME.cyan}" stop-opacity="0"/>
-  </linearGradient>
-  <path id="traceUiToCore" d="M 634 59 C 654 59, 656 90, 668 100" fill="none"/>
-  <path id="traceCoreToApi" d="M 712 100 C 724 90, 726 59, 746 59" fill="none"/>
-  <path id="traceCoreToAi" d="M 668 136 C 656 146, 654 177, 634 177" fill="none"/>
-  <path id="traceAiToDb" d="M 634 185 C 676 199, 704 199, 746 185" fill="none"/>
-  <path id="traceApiToDb" d="M 796 76 C 810 108, 810 128, 796 160" fill="none"/>`;
+  const topLangs =
+    languages && languages.length
+      ? languages
+          .slice(0, 4)
+          .map((l) => l.name)
+          .join(', ')
+      : 'Python, TypeScript, JavaScript';
 
-  const extraCss = `
-  @keyframes blinkCursor { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-  @keyframes lineReveal1 { 0%, 4% { opacity: 0; } 12%, 100% { opacity: 1; } }
-  @keyframes lineReveal2 { 0%, 16% { opacity: 0; } 26%, 100% { opacity: 1; } }
-  @keyframes lineReveal3 { 0%, 30% { opacity: 0; } 40%, 100% { opacity: 1; } }
-  @keyframes lineReveal4 { 0%, 44% { opacity: 0; } 56%, 100% { opacity: 1; } }
-  @keyframes scanSweep { 0% { transform: translateY(40px); } 100% { transform: translateY(290px); } }
-  .cursor { animation: blinkCursor 1.05s infinite; }
-  .t1 { animation: lineReveal1 6s ease-out infinite alternate; }
-  .t2 { animation: lineReveal2 6s ease-out infinite alternate; }
-  .t3 { animation: lineReveal3 6s ease-out infinite alternate; }
-  .t4 { animation: lineReveal4 6s ease-out infinite alternate; }
-  .scan { animation: scanSweep 5.5s linear infinite; }`;
-
-  const kpis = [
-    { val: stats.lifetimeTotal, label: 'LIFETIME COMMITS', color: THEME.cyan },
-    { val: `${streaks.current}d`, label: 'ACTIVE STREAK', color: THEME.amber },
-    { val: stats.publicRepos, label: 'PUBLIC REPOS', color: THEME.violet },
+  const identityRows = [
+    { label: 'Name', value: truncate(name, 34) },
+    { label: 'Role', value: truncate(meta.role || CONFIG.roleLine, 34) },
+    { label: 'Host', value: truncate(profile.company || meta.host || CONFIG.terminalHost, 34) },
+    { label: 'Location', value: truncate(profile.location || meta.location || CONFIG.locationFallback, 34) },
+    { label: 'Uptime', value: formatUptime(profile.created_at, today) },
+    { label: 'Languages', value: truncate(topLangs, 36) },
   ];
 
-  const kpiCards = kpis
-    .map((item, i) => {
-      const x = 524 + i * 114;
-      const w = 104;
-      return `<g>
-  <rect x="${x}" y="220" width="${w}" height="68" rx="6" fill="${THEME.panel}" stroke="${THEME.border}"/>
-  <rect x="${x}" y="220" width="${w}" height="2.2" rx="1" fill="${item.color}" fill-opacity="0.85"/>
-  <text x="${x + 10}" y="252" font-family="${THEME.sans}" font-size="23" font-weight="700" fill="${THEME.ink}">${esc(item.val)}</text>
-  <text x="${x + 10}" y="273" font-family="${THEME.mono}" font-size="8.4" font-weight="700" letter-spacing="0.35" fill="#cbd5e1">${esc(item.label)}</text>
-</g>`;
-    })
-    .join('\n');
+  const aboutLines =
+    Array.isArray(meta.about) && meta.about.length
+      ? meta.about.slice(0, 2)
+      : [truncate(profile.bio || CONFIG.focusLine, 60)];
 
-  const nodes = [
-    { x: 534, y: 42, title: 'NEXT / FLUTTER', sub: 'Client & UI', color: THEME.cyan },
-    { x: 746, y: 42, title: 'FASTAPI / NODE', sub: 'Backend APIs', color: THEME.emerald },
-    { x: 534, y: 160, title: 'GEMINI / CV', sub: 'AI & LangGraph', color: THEME.violet },
-    { x: 746, y: 160, title: 'PG / CHROMA', sub: 'DB & Vector', color: THEME.amber },
+  const contactItems =
+    Array.isArray(meta.contact) && meta.contact.length
+      ? meta.contact.slice(0, 4)
+      : [
+          { label: 'GitHub', value: `github.com/${username}` },
+          { label: 'Website', value: 'sarveshghodke.vercel.app' },
+        ];
+
+  const leftStats = [
+    { label: 'Repos', value: formatCompactCount(stats.publicRepos) },
+    { label: 'Followers', value: formatCompactCount(profile.followers ?? 0) },
+    { label: 'Contributions', value: formatCompactCount(stats.lifetimeTotal ?? stats.total) },
+    { label: 'Streak', value: `${streaks.current ?? 0}d` },
   ];
 
-  const nodeMarkup = nodes
-    .map(
-      (n) => `<g>
-  <rect x="${n.x}" y="${n.y}" width="100" height="34" rx="5" fill="${THEME.panelAlt}" stroke="${n.color}" stroke-opacity="0.5"/>
-  <circle cx="${n.x + 10}" cy="${n.y + 12}" r="2.6" fill="${n.color}">
-    <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
-  </circle>
-  <text x="${n.x + 17}" y="${n.y + 14.5}" font-family="${THEME.mono}" font-size="8.2" font-weight="700" letter-spacing="0.3" fill="${THEME.ink}">${esc(n.title)}</text>
-  <text x="${n.x + 10}" y="${n.y + 27}" font-family="${THEME.sans}" font-size="8" font-weight="600" fill="${THEME.dim}">${esc(n.sub)}</text>
-</g>`
+  const rightStats = [
+    { label: 'Stars', value: formatCompactCount(stats.totalStars ?? 0) },
+    { label: 'Following', value: formatCompactCount(profile.following ?? 0) },
+    { label: 'Active days', value: formatCompactCount(stats.activeDays ?? 0) },
+    { label: 'Best streak', value: `${streaks.longest ?? 0}d` },
+  ];
+
+  const asciiMarkup = PORTRAIT_ASCII.map((line, idx) => {
+    const y = 89 + idx * 13.5;
+    const delay = (idx * 0.03).toFixed(2);
+    return `<text x="39" y="${y.toFixed(1)}" class="ln" style="animation-delay:${delay}s">${esc(line)}</text>`;
+  }).join('\n  ');
+
+  const identityMarkup = identityRows
+    .map((row, idx) =>
+      renderDotRow({
+        x: 384,
+        rightX: 846,
+        y: 112 + idx * 19,
+        label: row.label,
+        value: row.value,
+      })
     )
     .join('\n');
 
-  const summaryLine = `> ${stats.publicRepos} repos · ${langCount} langs · ${stats.total} commits (12m) · ${streaks.current}d streak`;
+  const aboutMarkup = aboutLines
+    .map(
+      (line, idx) =>
+        `<text x="384" y="${258 + idx * 18}" font-family="${THEME.mono}" font-size="11.2" fill="#e2e8f0">${esc(truncate(line, 64))}</text>`
+    )
+    .join('\n');
 
-  return `${svgFrameOpen(
-    width,
-    height,
-    `${name} — SG-07 Telemetry Profile`,
-    `${CONFIG.roleLine}. ${stats.publicRepos} repositories, ${stats.lifetimeTotal} lifetime contributions.`,
-    extraDefs,
-    extraCss
-  )}
+  const contactMarkup = contactItems
+    .map((item, idx) =>
+      renderDotRow({
+        x: 384,
+        rightX: 846,
+        y: 326 + idx * 18,
+        label: item.label,
+        value: item.value,
+        labelColor: '#22d3ee',
+      })
+    )
+    .join('\n');
 
-<!-- Left Terminal Console Panel -->
+  const leftStatsMarkup = leftStats
+    .map((item, idx) =>
+      renderDotRow({
+        x: 384,
+        rightX: 602,
+        y: 444 + idx * 18.5,
+        label: item.label,
+        value: item.value,
+        labelColor: '#38bdf8',
+      })
+    )
+    .join('\n');
+
+  const rightStatsMarkup = rightStats
+    .map((item, idx) =>
+      renderDotRow({
+        x: 628,
+        rightX: 846,
+        y: 444 + idx * 18.5,
+        label: item.label,
+        value: item.value,
+        labelColor: '#38bdf8',
+      })
+    )
+    .join('\n');
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="t d">
+<title id="t">${esc(name)} — Glass Neofetch Profile</title>
+<desc id="d">${esc(meta.role || CONFIG.roleLine)}. ${stats.publicRepos} repositories, ${stats.lifetimeTotal} lifetime contributions.</desc>
+<defs>
+  <linearGradient id="auroraBg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#0d1326"/>
+    <stop offset="50%" stop-color="#0b101d"/>
+    <stop offset="100%" stop-color="#071a20"/>
+  </linearGradient>
+  <radialGradient id="glowMagenta" cx="0.48" cy="0.16" r="0.52">
+    <stop offset="0%" stop-color="#be185d" stop-opacity="0.34"/>
+    <stop offset="55%" stop-color="#6b21a8" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#0b101d" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowTeal" cx="0.88" cy="0.84" r="0.56">
+    <stop offset="0%" stop-color="#0d9488" stop-opacity="0.34"/>
+    <stop offset="55%" stop-color="#0369a1" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#0b101d" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowIndigo" cx="0.14" cy="0.22" r="0.45">
+    <stop offset="0%" stop-color="#4338ca" stop-opacity="0.26"/>
+    <stop offset="100%" stop-color="#0b101d" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="glassBorder" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.42"/>
+    <stop offset="50%" stop-color="#2dd4bf" stop-opacity="0.24"/>
+    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.35"/>
+  </linearGradient>
+  <linearGradient id="asciiInk" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0%" stop-color="#c4b5fd"/>
+    <stop offset="48%" stop-color="#93c5fd"/>
+    <stop offset="100%" stop-color="#67e8f9"/>
+  </linearGradient>
+  <linearGradient id="scanLine" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
+    <stop offset="15%" stop-color="#22d3ee" stop-opacity="0.95"/>
+    <stop offset="85%" stop-color="#22d3ee" stop-opacity="0.95"/>
+    <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="scanGlow" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+  </linearGradient>
+  <clipPath id="asciiPanelClip">
+    <rect x="22" y="64" width="338" height="442" rx="10"/>
+  </clipPath>
+  <clipPath id="avatarClip">
+    <circle cx="316" cy="462" r="31"/>
+  </clipPath>
+</defs>
+<style>
+  @keyframes fadeInRow { from { opacity: 0; } to { opacity: 0.92; } }
+  @keyframes scanSweep { 0% { transform: translateY(68px); } 100% { transform: translateY(494px); } }
+  .ln { opacity: 0; animation: fadeInRow 0.45s ease-out forwards; }
+  .scan { animation: scanSweep 5.5s linear infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    .ln { animation: none; opacity: 0.92; }
+    .scan { display: none; }
+  }
+</style>
+
+<!-- Aurora Glass Outer Frame -->
+<rect width="${width}" height="${height}" rx="12" fill="url(#auroraBg)"/>
+<rect width="${width}" height="${height}" rx="12" fill="url(#glowIndigo)"/>
+<rect width="${width}" height="${height}" rx="12" fill="url(#glowMagenta)"/>
+<rect width="${width}" height="${height}" rx="12" fill="url(#glowTeal)"/>
+<rect x="0.75" y="0.75" width="${width - 1.5}" height="${height - 1.5}" rx="11.25" fill="none" stroke="url(#glassBorder)" stroke-width="1.2"/>
+
+<!-- macOS Title Bar -->
 <g>
-  <rect x="24" y="22" width="484" height="266" rx="8" fill="${THEME.panel}" stroke="${THEME.border}"/>
-  <path d="M24 30 a8 8 0 0 1 8 -8 h468 a8 8 0 0 1 8 8 v20 h-484 z" fill="${THEME.panelAlt}"/>
-  <line x1="24" y1="50" x2="508" y2="50" stroke="${THEME.border}"/>
-  <circle cx="42" cy="36" r="4.2" fill="#ef4444" fill-opacity="0.85"/>
-  <circle cx="56" cy="36" r="4.2" fill="#f59e0b" fill-opacity="0.85"/>
-  <circle cx="70" cy="36" r="4.2" fill="#10b981" fill-opacity="0.85"/>
-  <text x="88" y="39" font-family="${THEME.mono}" font-size="9" fill="${THEME.dim}">zsh — ${esc(CONFIG.terminalHost)}:~</text>
-
-  <circle cx="442" cy="36" r="3" fill="${THEME.emerald}">
-    <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
-  </circle>
-  <text x="450" y="39" font-family="${THEME.mono}" font-size="8.2" font-weight="700" letter-spacing="1" fill="${THEME.emerald}">ONLINE</text>
-
-  <!-- Subtle CRT scanline inside terminal -->
-  <g clip-path="url(#termClip)">
-    <rect class="scan" x="24" y="0" width="484" height="36" fill="url(#scanGrad)"/>
-  </g>
-
-  <text x="44" y="76" font-family="${THEME.mono}" font-size="9.2" font-weight="700" letter-spacing="2" fill="${THEME.cyan}">${esc(CONFIG.brandTag)}</text>
-  <text x="44" y="112" font-family="${THEME.sans}" font-size="31" font-weight="700" letter-spacing="-0.8" fill="${THEME.ink}">${esc(truncate(name, 24))}</text>
-  <text x="44" y="133" font-family="${THEME.mono}" font-size="8.8" font-weight="700" letter-spacing="1.0" fill="${THEME.amber}">${esc(CONFIG.roleLine)}</text>
-  <line x1="44" y1="147" x2="488" y2="147" stroke="${THEME.border}" stroke-dasharray="3 3"/>
-
-  <g font-family="${THEME.mono}" font-size="10.5">
-    <g class="t1">
-      <text x="44" y="171" fill="${THEME.cyan}">$</text>
-      <text x="58" y="171" fill="${THEME.dim}">whoami --focus</text>
-    </g>
-    <g class="t2">
-      <text x="44" y="191" fill="${THEME.ink}">${esc(truncate(`> ${CONFIG.focusLine}`, 58))}</text>
-    </g>
-    <g class="t3">
-      <text x="44" y="218" fill="${THEME.cyan}">$</text>
-      <text x="58" y="218" fill="${THEME.dim}">telemetry --github --live</text>
-    </g>
-    <g class="t4">
-      <text x="44" y="238" fill="${THEME.amberBright}">${esc(truncate(summaryLine, 58))}</text>
-    </g>
-    <text x="44" y="266" fill="${THEME.cyan}">$</text>
-    <rect class="cursor" x="58" y="255" width="7" height="13" rx="1" fill="${THEME.cyan}"/>
-    <text x="488" y="266" text-anchor="end" font-size="8.2" font-weight="600" letter-spacing="0.6" fill="${THEME.mute}">SYNC ${shortDate(today)}</text>
-  </g>
+  <circle cx="28" cy="24" r="5.5" fill="#ff5f57"/>
+  <circle cx="46" cy="24" r="5.5" fill="#febc2e"/>
+  <circle cx="64" cy="24" r="5.5" fill="#28c840"/>
+  <rect x="88" y="12" width="112" height="24" rx="6" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.14"/>
+  <rect x="97" y="17.5" width="15" height="13" rx="2.5" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="104.5" y="27" text-anchor="middle" font-family="${THEME.mono}" font-size="8.2" font-weight="700" fill="#cbd5e1">M</text>
+  <text x="120" y="27.5" font-family="${THEME.mono}" font-size="11" fill="#e2e8f0">README.md</text>
+  <text x="854" y="27.5" text-anchor="end" font-family="${THEME.mono}" font-size="11" fill="#94a3b8">~/${esc(username)}</text>
+  <line x1="1" y1="47" x2="${width - 1}" y2="47" stroke="#ffffff" stroke-opacity="0.09"/>
 </g>
 
-<!-- Right Stack Workflow + Orbital Core Panel -->
+<!-- Left Frosted ASCII Portrait Panel -->
 <g>
-  <rect x="524" y="22" width="332" height="188" rx="8" fill="${THEME.panel}" stroke="${THEME.border}"/>
-  <text x="536" y="35" font-family="${THEME.mono}" font-size="8.2" font-weight="700" letter-spacing="1.3" fill="${THEME.dim}">STACK WORKFLOW</text>
-  <circle cx="836" cy="31" r="3" fill="${THEME.cyan}"/>
-  <circle cx="836" cy="31" r="3" fill="none" stroke="${THEME.cyan}" stroke-width="1">
-    <animate attributeName="r" values="3;9" dur="2s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.9;0" dur="2s" repeatCount="indefinite"/>
-  </circle>
-
-  <!-- Workflow circuit traces -->
-  <g stroke="${THEME.borderHi}" stroke-width="1.4" fill="none">
-    <use href="#traceUiToCore"/>
-    <use href="#traceCoreToApi"/>
-    <use href="#traceCoreToAi"/>
-    <use href="#traceAiToDb"/>
-    <use href="#traceApiToDb"/>
+  <rect x="22" y="64" width="338" height="442" rx="10" fill="#060913" fill-opacity="0.62" stroke="#ffffff" stroke-opacity="0.12"/>
+  <g font-family="${THEME.mono}" font-size="10.8" fill="url(#asciiInk)" xml:space="preserve" clip-path="url(#asciiPanelClip)">
+  ${asciiMarkup}
   </g>
-
-  <!-- Animated data packets along workflow traces -->
-  <circle r="2.6" fill="${THEME.cyan}" filter="url(#softGlow)">
-    <animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#traceUiToCore"/></animateMotion>
-  </circle>
-  <circle r="2.6" fill="${THEME.emerald}" filter="url(#softGlow)">
-    <animateMotion dur="2.4s" begin="0.5s" repeatCount="indefinite"><mpath href="#traceCoreToApi"/></animateMotion>
-  </circle>
-  <circle r="2.6" fill="${THEME.violet}" filter="url(#softGlow)">
-    <animateMotion dur="2.8s" begin="0.9s" repeatCount="indefinite"><mpath href="#traceCoreToAi"/></animateMotion>
-  </circle>
-  <circle r="2.6" fill="${THEME.amber}" filter="url(#softGlow)">
-    <animateMotion dur="3.1s" begin="0.3s" repeatCount="indefinite"><mpath href="#traceAiToDb"/></animateMotion>
-  </circle>
-  <circle r="2.4" fill="${THEME.emerald}" filter="url(#softGlow)">
-    <animateMotion dur="2.7s" begin="1.1s" repeatCount="indefinite"><mpath href="#traceApiToDb"/></animateMotion>
-  </circle>
-
-  <!-- Central Orbital HUD Reactor -->
-  <g transform="translate(690, 118)">
-    <circle r="35" fill="${THEME.panelAlt}" stroke="${THEME.border}"/>
-    <circle r="31" fill="none" stroke="${THEME.cyan}" stroke-width="1.2" stroke-dasharray="8 5 2 5" stroke-opacity="0.75">
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/>
-    </circle>
-    <circle r="22.5" fill="none" stroke="${THEME.amber}" stroke-width="1.1" stroke-dasharray="4 4" stroke-opacity="0.8">
-      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="12s" repeatCount="indefinite"/>
-    </circle>
-    <text y="4" text-anchor="middle" font-family="${THEME.mono}" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="${THEME.ink}">SG-07</text>
+  <g clip-path="url(#asciiPanelClip)">
+    <g class="scan">
+      <rect x="22" y="-10" width="338" height="20" fill="url(#scanGlow)"/>
+      <rect x="22" y="0" width="338" height="1.8" fill="url(#scanLine)"/>
+    </g>
   </g>
-
-  ${nodeMarkup}
+  <!-- Bottom-Right Circular Avatar Badge -->
+  <circle cx="316" cy="462" r="33" fill="#0b101d" stroke="#f8fafc" stroke-opacity="0.9" stroke-width="2"/>
+  <image href="${PORTRAIT_AVATAR_DATA_URI}" x="285" y="431" width="62" height="62" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatarClip)"/>
 </g>
 
-<!-- Bottom KPI Tiles -->
-${kpiCards}
+<!-- Right Telemetry Readout Panel -->
+<g>
+  <text x="384" y="84" font-family="${THEME.mono}" font-size="12.5" font-weight="700" fill="#c084fc">${esc(username)}@github</text>
+  <line x1="${384 + (`${username}@github`.length * 7.5 + 14).toFixed(1)}" y1="80" x2="846" y2="80" stroke="#334155" stroke-width="1"/>
+
+${identityMarkup}
+
+${renderSectionHeader(384, 846, 236, 'About')}
+${aboutMarkup}
+
+${renderSectionHeader(384, 846, 304, 'Contact')}
+${contactMarkup}
+
+${renderSectionHeader(384, 846, 420, 'GitHub Stats')}
+  <line x1="615" y1="432" x2="615" y2="504" stroke="#334155" stroke-width="1"/>
+${leftStatsMarkup}
+${rightStatsMarkup}
+</g>
 
 </svg>`;
 }
