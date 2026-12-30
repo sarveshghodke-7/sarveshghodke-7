@@ -1,6 +1,6 @@
 import { CONFIG, THEME } from './config.mjs';
 import { PORTRAIT_ASCII, PORTRAIT_AVATAR_DATA_URI } from './neofetch-portrait.mjs';
-import { esc, formatCompactCount, formatUptime, truncate } from './svg-utils.mjs';
+import { esc, formatCompactCount, formatUptime, truncate, wrapLines } from './svg-utils.mjs';
 
 const CHAR_WIDTH = 6.7;
 
@@ -38,18 +38,19 @@ function renderSectionHeader(x, rightX, y, title) {
 
 export function renderHero({ today, profile, stats, streaks, languages }) {
   const width = 880;
-  const height = 530;
+  const height = 558;
   const username = profile.login || CONFIG.username;
   const name = profile.name || CONFIG.headline;
   const meta = CONFIG.neofetch || {};
 
-  const topLangs =
+  const liveTopLangs =
     languages && languages.length
       ? languages
           .slice(0, 4)
           .map((l) => l.name)
           .join(', ')
-      : 'Python, TypeScript, JavaScript';
+      : 'Python, Java, JavaScript, C++';
+  const topLangs = meta.languages || liveTopLangs;
 
   const identityRows = [
     { label: 'Name', value: truncate(name, 34) },
@@ -60,10 +61,12 @@ export function renderHero({ today, profile, stats, streaks, languages }) {
     { label: 'Languages', value: truncate(topLangs, 36) },
   ];
 
-  const aboutLines =
-    Array.isArray(meta.about) && meta.about.length
-      ? meta.about.slice(0, 2)
-      : [truncate(profile.bio || CONFIG.focusLine, 60)];
+  const aboutLines = Array.isArray(meta.about)
+    ? meta.about.slice(0, 5)
+    : wrapLines(meta.about || profile.bio || CONFIG.focusLine, 68, 5);
+
+  const contactHeaderY = 248 + Math.max(2, aboutLines.length) * 16.5 + 14;
+  const statsHeaderY = contactHeaderY + 100;
 
   const contactItems =
     Array.isArray(meta.contact) && meta.contact.length
@@ -88,7 +91,7 @@ export function renderHero({ today, profile, stats, streaks, languages }) {
   ];
 
   const asciiMarkup = PORTRAIT_ASCII.map((line, idx) => {
-    const y = 89 + idx * 13.5;
+    const y = 85 + idx * 13.6;
     const delay = (idx * 0.03).toFixed(2);
     return `<text x="39" y="${y.toFixed(1)}" class="ln" style="animation-delay:${delay}s">${esc(line)}</text>`;
   }).join('\n  ');
@@ -98,7 +101,7 @@ export function renderHero({ today, profile, stats, streaks, languages }) {
       renderDotRow({
         x: 384,
         rightX: 846,
-        y: 112 + idx * 19,
+        y: 110 + idx * 18.5,
         label: row.label,
         value: row.value,
       })
@@ -108,7 +111,7 @@ export function renderHero({ today, profile, stats, streaks, languages }) {
   const aboutMarkup = aboutLines
     .map(
       (line, idx) =>
-        `<text x="384" y="${258 + idx * 18}" font-family="${THEME.mono}" font-size="11.2" fill="#e2e8f0">${esc(truncate(line, 64))}</text>`
+        `<text x="384" y="${248 + idx * 16.5}" font-family="${THEME.mono}" font-size="10.7" fill="#e2e8f0">${esc(line)}</text>`
     )
     .join('\n');
 
@@ -117,7 +120,7 @@ export function renderHero({ today, profile, stats, streaks, languages }) {
       renderDotRow({
         x: 384,
         rightX: 846,
-        y: 326 + idx * 18,
+        y: contactHeaderY + 20 + idx * 18,
         label: item.label,
         value: item.value,
         labelColor: '#22d3ee',
@@ -130,7 +133,7 @@ export function renderHero({ today, profile, stats, streaks, languages }) {
       renderDotRow({
         x: 384,
         rightX: 602,
-        y: 444 + idx * 18.5,
+        y: statsHeaderY + 24 + idx * 18.5,
         label: item.label,
         value: item.value,
         labelColor: '#38bdf8',
@@ -143,7 +146,7 @@ export function renderHero({ today, profile, stats, streaks, languages }) {
       renderDotRow({
         x: 628,
         rightX: 846,
-        y: 444 + idx * 18.5,
+        y: statsHeaderY + 24 + idx * 18.5,
         label: item.label,
         value: item.value,
         labelColor: '#38bdf8',
@@ -196,15 +199,15 @@ export function renderHero({ today, profile, stats, streaks, languages }) {
     <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
   </linearGradient>
   <clipPath id="asciiPanelClip">
-    <rect x="22" y="64" width="338" height="442" rx="10"/>
+    <rect x="22" y="64" width="338" height="470" rx="10"/>
   </clipPath>
   <clipPath id="avatarClip">
-    <circle cx="316" cy="462" r="31"/>
+    <circle cx="316" cy="490" r="31"/>
   </clipPath>
 </defs>
 <style>
   @keyframes fadeInRow { from { opacity: 0; } to { opacity: 0.92; } }
-  @keyframes scanSweep { 0% { transform: translateY(68px); } 100% { transform: translateY(494px); } }
+  @keyframes scanSweep { 0% { transform: translateY(68px); } 100% { transform: translateY(522px); } }
   .ln { opacity: 0; animation: fadeInRow 0.45s ease-out forwards; }
   .scan { animation: scanSweep 5.5s linear infinite; }
   @media (prefers-reduced-motion: reduce) {
@@ -235,7 +238,7 @@ export function renderHero({ today, profile, stats, streaks, languages }) {
 
 <!-- Left Frosted ASCII Portrait Panel -->
 <g>
-  <rect x="22" y="64" width="338" height="442" rx="10" fill="#060913" fill-opacity="0.62" stroke="#ffffff" stroke-opacity="0.12"/>
+  <rect x="22" y="64" width="338" height="470" rx="10" fill="#060913" fill-opacity="0.62" stroke="#ffffff" stroke-opacity="0.12"/>
   <g font-family="${THEME.mono}" font-size="10.8" fill="url(#asciiInk)" xml:space="preserve" clip-path="url(#asciiPanelClip)">
   ${asciiMarkup}
   </g>
@@ -246,8 +249,8 @@ export function renderHero({ today, profile, stats, streaks, languages }) {
     </g>
   </g>
   <!-- Bottom-Right Circular Avatar Badge -->
-  <circle cx="316" cy="462" r="33" fill="#0b101d" stroke="#f8fafc" stroke-opacity="0.9" stroke-width="2"/>
-  <image href="${PORTRAIT_AVATAR_DATA_URI}" x="285" y="431" width="62" height="62" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatarClip)"/>
+  <circle cx="316" cy="490" r="33" fill="#0b101d" stroke="#f8fafc" stroke-opacity="0.9" stroke-width="2"/>
+  <image href="${PORTRAIT_AVATAR_DATA_URI}" x="285" y="459" width="62" height="62" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatarClip)"/>
 </g>
 
 <!-- Right Telemetry Readout Panel -->
@@ -257,14 +260,14 @@ export function renderHero({ today, profile, stats, streaks, languages }) {
 
 ${identityMarkup}
 
-${renderSectionHeader(384, 846, 236, 'About')}
+${renderSectionHeader(384, 846, 228, 'About')}
 ${aboutMarkup}
 
-${renderSectionHeader(384, 846, 304, 'Contact')}
+${renderSectionHeader(384, 846, contactHeaderY, 'Contact')}
 ${contactMarkup}
 
-${renderSectionHeader(384, 846, 420, 'GitHub Stats')}
-  <line x1="615" y1="432" x2="615" y2="504" stroke="#334155" stroke-width="1"/>
+${renderSectionHeader(384, 846, statsHeaderY, 'GitHub Stats')}
+  <line x1="615" y1="${statsHeaderY + 12}" x2="615" y2="${statsHeaderY + 90}" stroke="#334155" stroke-width="1"/>
 ${leftStatsMarkup}
 ${rightStatsMarkup}
 </g>
