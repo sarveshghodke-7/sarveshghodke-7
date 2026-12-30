@@ -14,12 +14,11 @@ export const CONFIG = {
   // Profile metadata shown inside the Glass Neofetch hero card.
   neofetch: {
     role: 'Backend & AI Architect',
-    host: 'IIT Madras · CSE + Data Science',
+    host: 'IIT Madras · JNEC MGM University',
     location: 'India',
-    about: [
-      'Architecting production ERP systems, AI tooling,',
-      'and resilient backend APIs at scale.',
-    ],
+    languages: 'Python, Java, JavaScript, C++',
+    about:
+      "I'm pursuing a BS in Data Science and Applications at IIT Madras alongside a B.Tech in Computer Science and Engineering at JNEC, MGM University. I enjoy building functional products, experimenting with new technologies, and solving problems through code.",
     contact: [
       { label: 'GitHub', value: 'github.com/sarveshghodke-7' },
       { label: 'Website', value: 'sarveshghodke.vercel.app' },
