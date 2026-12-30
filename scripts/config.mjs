@@ -11,6 +11,23 @@ export const CONFIG = {
   focusLine: 'ERP Systems · AI Tooling · Production APIs',
   locationFallback: 'IIT MADRAS · INDIA',
 
+  // Profile metadata shown inside the Glass Neofetch hero card.
+  neofetch: {
+    role: 'Backend & AI Architect',
+    host: 'IIT Madras · CSE + Data Science',
+    location: 'India',
+    about: [
+      'Architecting production ERP systems, AI tooling,',
+      'and resilient backend APIs at scale.',
+    ],
+    contact: [
+      { label: 'GitHub', value: 'github.com/sarveshghodke-7' },
+      { label: 'Website', value: 'sarveshghodke.vercel.app' },
+      { label: 'LinkedIn', value: 'linkedin.com/in/sarvesh-ghodke' },
+      { label: 'Email', value: 'sarvesh07ghodke@gmail.com' },
+    ],
+  },
+
   // Pin exact repository names here to force their order in the 6 featured project cards.
   pinnedRepos: [],
 
