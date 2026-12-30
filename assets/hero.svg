@@ -1,216 +1,262 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="310" viewBox="0 0 880 310" role="img" aria-labelledby="t d">
-<title id="t">Sarvesh Ghodke — SG-07 Telemetry Profile</title>
-<desc id="d">BACKEND ARCHITECT · CSE + DATA SCIENCE @ IIT MADRAS. 27 repositories, 473 lifetime contributions.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="530" viewBox="0 0 880 530" role="img" aria-labelledby="t d">
+<title id="t">Sarvesh Ghodke — Glass Neofetch Profile</title>
+<desc id="d">Backend &amp; AI Architect. 27 repositories, 473 lifetime contributions.</desc>
 <defs>
-  <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#080c12"/>
-    <stop offset="55%" stop-color="#070a0f"/>
-    <stop offset="100%" stop-color="#0a0e17"/>
+  <linearGradient id="auroraBg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#0d1326"/>
+    <stop offset="50%" stop-color="#0b101d"/>
+    <stop offset="100%" stop-color="#071a20"/>
   </linearGradient>
-  <linearGradient id="topAccent" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
-    <stop offset="25%" stop-color="#22d3ee" stop-opacity="0.75"/>
-    <stop offset="65%" stop-color="#a78bfa" stop-opacity="0.65"/>
-    <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+  <radialGradient id="glowMagenta" cx="0.48" cy="0.16" r="0.52">
+    <stop offset="0%" stop-color="#be185d" stop-opacity="0.34"/>
+    <stop offset="55%" stop-color="#6b21a8" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#0b101d" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowTeal" cx="0.88" cy="0.84" r="0.56">
+    <stop offset="0%" stop-color="#0d9488" stop-opacity="0.34"/>
+    <stop offset="55%" stop-color="#0369a1" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#0b101d" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowIndigo" cx="0.14" cy="0.22" r="0.45">
+    <stop offset="0%" stop-color="#4338ca" stop-opacity="0.26"/>
+    <stop offset="100%" stop-color="#0b101d" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="glassBorder" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.42"/>
+    <stop offset="50%" stop-color="#2dd4bf" stop-opacity="0.24"/>
+    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.35"/>
   </linearGradient>
-  <pattern id="microGrid" width="28" height="28" patternUnits="userSpaceOnUse">
-    <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#1c2636" stroke-width="0.6" stroke-opacity="0.32"/>
-  </pattern>
-  <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
-    <feGaussianBlur stdDeviation="2.4" result="blur"/>
-    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-  </filter>
-  
-  <clipPath id="termClip">
-    <rect x="24" y="50" width="484" height="238" rx="6"/>
-  </clipPath>
-  <linearGradient id="scanGrad" x1="0" y1="0" x2="0" y2="1">
+  <linearGradient id="asciiInk" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0%" stop-color="#c4b5fd"/>
+    <stop offset="48%" stop-color="#93c5fd"/>
+    <stop offset="100%" stop-color="#67e8f9"/>
+  </linearGradient>
+  <linearGradient id="scanLine" x1="0" y1="0" x2="1" y2="0">
     <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
-    <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.06"/>
+    <stop offset="15%" stop-color="#22d3ee" stop-opacity="0.95"/>
+    <stop offset="85%" stop-color="#22d3ee" stop-opacity="0.95"/>
     <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
   </linearGradient>
-  <path id="traceUiToCore" d="M 634 59 C 654 59, 656 90, 668 100" fill="none"/>
-  <path id="traceCoreToApi" d="M 712 100 C 724 90, 726 59, 746 59" fill="none"/>
-  <path id="traceCoreToAi" d="M 668 136 C 656 146, 654 177, 634 177" fill="none"/>
-  <path id="traceAiToDb" d="M 634 185 C 676 199, 704 199, 746 185" fill="none"/>
-  <path id="traceApiToDb" d="M 796 76 C 810 108, 810 128, 796 160" fill="none"/>
+  <linearGradient id="scanGlow" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.16"/>
+    <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+  </linearGradient>
+  <clipPath id="asciiPanelClip">
+    <rect x="22" y="64" width="338" height="442" rx="10"/>
+  </clipPath>
+  <clipPath id="avatarClip">
+    <circle cx="316" cy="462" r="31"/>
+  </clipPath>
 </defs>
 <style>
-  @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
-  @keyframes pingRing { 0% { r: 3; opacity: 0.85; } 100% { r: 10; opacity: 0; } }
-  @keyframes sheenSlide { 0% { transform: translateX(-220px); } 100% { transform: translateX(960px); } }
-  
-  @keyframes blinkCursor { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-  @keyframes lineReveal1 { 0%, 4% { opacity: 0; } 12%, 100% { opacity: 1; } }
-  @keyframes lineReveal2 { 0%, 16% { opacity: 0; } 26%, 100% { opacity: 1; } }
-  @keyframes lineReveal3 { 0%, 30% { opacity: 0; } 40%, 100% { opacity: 1; } }
-  @keyframes lineReveal4 { 0%, 44% { opacity: 0; } 56%, 100% { opacity: 1; } }
-  @keyframes scanSweep { 0% { transform: translateY(40px); } 100% { transform: translateY(290px); } }
-  .cursor { animation: blinkCursor 1.05s infinite; }
-  .t1 { animation: lineReveal1 6s ease-out infinite alternate; }
-  .t2 { animation: lineReveal2 6s ease-out infinite alternate; }
-  .t3 { animation: lineReveal3 6s ease-out infinite alternate; }
-  .t4 { animation: lineReveal4 6s ease-out infinite alternate; }
+  @keyframes fadeInRow { from { opacity: 0; } to { opacity: 0.92; } }
+  @keyframes scanSweep { 0% { transform: translateY(68px); } 100% { transform: translateY(494px); } }
+  .ln { opacity: 0; animation: fadeInRow 0.45s ease-out forwards; }
   .scan { animation: scanSweep 5.5s linear infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    .ln { animation: none; opacity: 0.92; }
+    .scan { display: none; }
+  }
 </style>
-<rect width="880" height="310" rx="10" fill="url(#bgGrad)"/>
-<rect width="880" height="310" rx="10" fill="url(#microGrid)"/>
-<rect x="0.5" y="0.5" width="879" height="309" rx="9.5" fill="none" stroke="#1c2636"/>
-<rect x="24" y="0" width="832" height="1.5" fill="url(#topAccent)"/>
-<g fill="none" stroke="#22d3ee" stroke-width="1.2" stroke-opacity="0.55">
-  <path d="M10 20 V10 H20"/>
-  <path d="M860 10 H870 V20"/>
-  <path d="M10 290 V300 H20"/>
-  <path d="M860 300 H870 V290"/>
+
+<!-- Aurora Glass Outer Frame -->
+<rect width="880" height="530" rx="12" fill="url(#auroraBg)"/>
+<rect width="880" height="530" rx="12" fill="url(#glowIndigo)"/>
+<rect width="880" height="530" rx="12" fill="url(#glowMagenta)"/>
+<rect width="880" height="530" rx="12" fill="url(#glowTeal)"/>
+<rect x="0.75" y="0.75" width="878.5" height="528.5" rx="11.25" fill="none" stroke="url(#glassBorder)" stroke-width="1.2"/>
+
+<!-- macOS Title Bar -->
+<g>
+  <circle cx="28" cy="24" r="5.5" fill="#ff5f57"/>
+  <circle cx="46" cy="24" r="5.5" fill="#febc2e"/>
+  <circle cx="64" cy="24" r="5.5" fill="#28c840"/>
+  <rect x="88" y="12" width="112" height="24" rx="6" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.14"/>
+  <rect x="97" y="17.5" width="15" height="13" rx="2.5" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="104.5" y="27" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="700" fill="#cbd5e1">M</text>
+  <text x="120" y="27.5" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" fill="#e2e8f0">README.md</text>
+  <text x="854" y="27.5" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" fill="#94a3b8">~/sarveshghodke-7</text>
+  <line x1="1" y1="47" x2="879" y2="47" stroke="#ffffff" stroke-opacity="0.09"/>
 </g>
 
-
-<!-- Left Terminal Console Panel -->
+<!-- Left Frosted ASCII Portrait Panel -->
 <g>
-  <rect x="24" y="22" width="484" height="266" rx="8" fill="#0b1018" stroke="#1c2636"/>
-  <path d="M24 30 a8 8 0 0 1 8 -8 h468 a8 8 0 0 1 8 8 v20 h-484 z" fill="#0f1622"/>
-  <line x1="24" y1="50" x2="508" y2="50" stroke="#1c2636"/>
-  <circle cx="42" cy="36" r="4.2" fill="#ef4444" fill-opacity="0.85"/>
-  <circle cx="56" cy="36" r="4.2" fill="#f59e0b" fill-opacity="0.85"/>
-  <circle cx="70" cy="36" r="4.2" fill="#10b981" fill-opacity="0.85"/>
-  <text x="88" y="39" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#94a3b8">zsh — sarvesh@iitm:~</text>
-
-  <circle cx="442" cy="36" r="3" fill="#34d399">
-    <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
-  </circle>
-  <text x="450" y="39" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="700" letter-spacing="1" fill="#34d399">ONLINE</text>
-
-  <!-- Subtle CRT scanline inside terminal -->
-  <g clip-path="url(#termClip)">
-    <rect class="scan" x="24" y="0" width="484" height="36" fill="url(#scanGrad)"/>
+  <rect x="22" y="64" width="338" height="442" rx="10" fill="#060913" fill-opacity="0.62" stroke="#ffffff" stroke-opacity="0.12"/>
+  <g font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.8" fill="url(#asciiInk)" xml:space="preserve" clip-path="url(#asciiPanelClip)">
+  <text x="39" y="89.0" class="ln" style="animation-delay:0.00s">00000000000000000K000000000k0kkdccoolcd0KXKl:c</text>
+  <text x="39" y="102.5" class="ln" style="animation-delay:0.03s">KKKKK0K0000K00K0KKK0KKK00KK0000KK0xdllx0KXXdcl</text>
+  <text x="39" y="116.0" class="ln" style="animation-delay:0.06s">xxk0KXXXKKKKK0KKKKKKNNNNNNXXKK000KK0kk0KKKXK00</text>
+  <text x="39" y="129.5" class="ln" style="animation-delay:0.09s">KKkkxdxkkk0KKKXKKXMWKkxodkKKNNK0000XNNXKKKKNNX</text>
+  <text x="39" y="143.0" class="ln" style="animation-delay:0.12s">KXKKK0d0000kkkk0KW0o;;:::;;cxKNK000KXKKKKKKKKK</text>
+  <text x="39" y="156.5" class="ln" style="animation-delay:0.15s">lodxkxkKKKKKXKKKNd;:::;;cccc;cKWK00XNXXXXXXXXX</text>
+  <text x="39" y="170.0" class="ln" style="animation-delay:0.18s">ooollok000KXXXXM0;::ldk0KXXXXdlKXKKKKKK0000KK0</text>
+  <text x="39" y="183.5" class="ln" style="animation-delay:0.21s">xdddddkkkddxdxx0l:;ox0KK0KXXMXcdKkkxodk00Kkkxd</text>
+  <text x="39" y="197.0" class="ln" style="animation-delay:0.24s">kkkxxkk0k0xcododd:oldxKX00KKXW0kX0xkkdkKKXKkkd</text>
+  <text x="39" y="210.5" class="ln" style="animation-delay:0.27s">0kkxk0k00xloK0kk0coc;ccxKKloKKXXkk000xxKKXKdlo</text>
+  <text x="39" y="224.0" class="ln" style="animation-delay:0.30s">kkkx00kKxlcdKK00xlodkkddWWNXNXXNklolld0KKXXd;l</text>
+  <text x="39" y="237.5" class="ln" style="animation-delay:0.33s">kkkx00kKklldK0kkKdok0KxoNXKKXXXNdlcccd0KXXXd:l</text>
+  <text x="39" y="251.0" class="ln" style="animation-delay:0.36s">0kxk000K0doxK0k0XNxoxdld0XKkKKN0oolccd0KXXNd:l</text>
+  <text x="39" y="264.5" class="ln" style="animation-delay:0.39s">000000000000KKKKKXMxoolx0KKKKX0k0kdlld0KXXNx;l</text>
+  <text x="39" y="278.0" class="ln" style="animation-delay:0.42s">000000000000KK0KXXMKclox0XXKK0K00Kxlld0KXXNx;l</text>
+  <text x="39" y="291.5" class="ln" style="animation-delay:0.45s">000000000kk0KK0XNM0llccox00KKXK000xlld0KXXNdld</text>
+  <text x="39" y="305.0" class="ln" style="animation-delay:0.48s">00k000000kk0XNWNXd;;odxdoxXXXkNKK0kxdd0KXXNokK</text>
+  <text x="39" y="318.5" class="ln" style="animation-delay:0.51s">000000000KKXNKxl;:::ok0000XNMoxkk0kxddkKXXNok0</text>
+  <text x="39" y="332.0" class="ln" style="animation-delay:0.54s">00000KKNNKkdc;:;;;;;;lx0K0XNXo;dlloddx0KXXNlxk</text>
+  <text x="39" y="345.5" class="ln" style="animation-delay:0.57s">00000XN0dc;;;;;;;;c;;;;cloooooclllllloKXXXNoxk</text>
+  <text x="39" y="359.0" class="ln" style="animation-delay:0.60s">0000KXo:;;;;;;;c;;cc;cccccclllo:olcllckNXXXK0k</text>
+  <text x="39" y="372.5" class="ln" style="animation-delay:0.63s">000kXx::::;;;;c;c;ccc;cclcclclo;lllclldNXXXXX0</text>
+  <text x="39" y="386.0" class="ln" style="animation-delay:0.66s">ddddkc::::;;;;cc;;:ccc;cclclcclc;olclloWXXXXXK</text>
+  <text x="39" y="399.5" class="ln" style="animation-delay:0.69s">llodd::::::;:;cc;;c:cc;ccllclcll:llllloNNXKKXK</text>
+  <text x="39" y="413.0" class="ln" style="animation-delay:0.72s">xddkc::::::;;:;c;;;;;cc;cclcl;ll;coclllNWXXXNK</text>
+  <text x="39" y="426.5" class="ln" style="animation-delay:0.75s">kxxx::::::::;:;c;;;;;;c;cclll;ccc:occccKNKXNNX</text>
+  <text x="39" y="440.0" class="ln" style="animation-delay:0.78s">xdxo:::::::::::;;;:;;:cc;ccccc;cc:llccckKK0doo</text>
+  <text x="39" y="453.5" class="ln" style="animation-delay:0.81s">ddxc:::::::::::;;;::;;:cccclcc:;c:clcc;kXX0c;c</text>
+  <text x="39" y="467.0" class="ln" style="animation-delay:0.84s">dkk;:::::::::::::::::;;:lcccc;;;;:;lcc;dNX0c;c</text>
+  <text x="39" y="480.5" class="ln" style="animation-delay:0.87s">x0k;:::::::::::::::::::::c;ccc;:;::ccc;lXX0c;c</text>
   </g>
-
-  <text x="44" y="76" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.2" font-weight="700" letter-spacing="2" fill="#22d3ee">SG-07 // TELEMETRY</text>
-  <text x="44" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="31" font-weight="700" letter-spacing="-0.8" fill="#f1f5f9">Sarvesh Ghodke</text>
-  <text x="44" y="133" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="700" letter-spacing="1.0" fill="#f59e0b">BACKEND ARCHITECT · CSE + DATA SCIENCE @ IIT MADRAS</text>
-  <line x1="44" y1="147" x2="488" y2="147" stroke="#1c2636" stroke-dasharray="3 3"/>
-
-  <g font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5">
-    <g class="t1">
-      <text x="44" y="171" fill="#22d3ee">$</text>
-      <text x="58" y="171" fill="#94a3b8">whoami --focus</text>
+  <g clip-path="url(#asciiPanelClip)">
+    <g class="scan">
+      <rect x="22" y="-10" width="338" height="20" fill="url(#scanGlow)"/>
+      <rect x="22" y="0" width="338" height="1.8" fill="url(#scanLine)"/>
     </g>
-    <g class="t2">
-      <text x="44" y="191" fill="#f1f5f9">&gt; ERP Systems · AI Tooling · Production APIs</text>
-    </g>
-    <g class="t3">
-      <text x="44" y="218" fill="#22d3ee">$</text>
-      <text x="58" y="218" fill="#94a3b8">telemetry --github --live</text>
-    </g>
-    <g class="t4">
-      <text x="44" y="238" fill="#fbbf24">&gt; 27 repos · 6 langs · 427 commits (12m) · 41d streak</text>
-    </g>
-    <text x="44" y="266" fill="#22d3ee">$</text>
-    <rect class="cursor" x="58" y="255" width="7" height="13" rx="1" fill="#22d3ee"/>
-    <text x="488" y="266" text-anchor="end" font-size="8.2" font-weight="600" letter-spacing="0.6" fill="#64748b">SYNC DEC 30, 2026</text>
   </g>
+  <!-- Bottom-Right Circular Avatar Badge -->
+  <circle cx="316" cy="462" r="33" fill="#0b101d" stroke="#f8fafc" stroke-opacity="0.9" stroke-width="2"/>
+  <image href="data:image/jpeg;base64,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" x="285" y="431" width="62" height="62" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatarClip)"/>
 </g>
 
-<!-- Right Stack Workflow + Orbital Core Panel -->
+<!-- Right Telemetry Readout Panel -->
 <g>
-  <rect x="524" y="22" width="332" height="188" rx="8" fill="#0b1018" stroke="#1c2636"/>
-  <text x="536" y="35" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="700" letter-spacing="1.3" fill="#94a3b8">STACK WORKFLOW</text>
-  <circle cx="836" cy="31" r="3" fill="#22d3ee"/>
-  <circle cx="836" cy="31" r="3" fill="none" stroke="#22d3ee" stroke-width="1">
-    <animate attributeName="r" values="3;9" dur="2s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.9;0" dur="2s" repeatCount="indefinite"/>
-  </circle>
+  <text x="384" y="84" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="700" fill="#c084fc">sarveshghodke-7@github</text>
+  <line x1="384179.0" y1="80" x2="846" y2="80" stroke="#334155" stroke-width="1"/>
 
-  <!-- Workflow circuit traces -->
-  <g stroke="#2a384f" stroke-width="1.4" fill="none">
-    <use href="#traceUiToCore"/>
-    <use href="#traceCoreToApi"/>
-    <use href="#traceCoreToAi"/>
-    <use href="#traceAiToDb"/>
-    <use href="#traceApiToDb"/>
-  </g>
-
-  <!-- Animated data packets along workflow traces -->
-  <circle r="2.6" fill="#22d3ee" filter="url(#softGlow)">
-    <animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#traceUiToCore"/></animateMotion>
-  </circle>
-  <circle r="2.6" fill="#34d399" filter="url(#softGlow)">
-    <animateMotion dur="2.4s" begin="0.5s" repeatCount="indefinite"><mpath href="#traceCoreToApi"/></animateMotion>
-  </circle>
-  <circle r="2.6" fill="#a78bfa" filter="url(#softGlow)">
-    <animateMotion dur="2.8s" begin="0.9s" repeatCount="indefinite"><mpath href="#traceCoreToAi"/></animateMotion>
-  </circle>
-  <circle r="2.6" fill="#f59e0b" filter="url(#softGlow)">
-    <animateMotion dur="3.1s" begin="0.3s" repeatCount="indefinite"><mpath href="#traceAiToDb"/></animateMotion>
-  </circle>
-  <circle r="2.4" fill="#34d399" filter="url(#softGlow)">
-    <animateMotion dur="2.7s" begin="1.1s" repeatCount="indefinite"><mpath href="#traceApiToDb"/></animateMotion>
-  </circle>
-
-  <!-- Central Orbital HUD Reactor -->
-  <g transform="translate(690, 118)">
-    <circle r="35" fill="#0f1622" stroke="#1c2636"/>
-    <circle r="31" fill="none" stroke="#22d3ee" stroke-width="1.2" stroke-dasharray="8 5 2 5" stroke-opacity="0.75">
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/>
-    </circle>
-    <circle r="22.5" fill="none" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="4 4" stroke-opacity="0.8">
-      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="12s" repeatCount="indefinite"/>
-    </circle>
-    <text y="4" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#f1f5f9">SG-07</text>
-  </g>
-
-  <g>
-  <rect x="534" y="42" width="100" height="34" rx="5" fill="#0f1622" stroke="#22d3ee" stroke-opacity="0.5"/>
-  <circle cx="544" cy="54" r="2.6" fill="#22d3ee">
-    <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
-  </circle>
-  <text x="551" y="56.5" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="700" letter-spacing="0.3" fill="#f1f5f9">NEXT / FLUTTER</text>
-  <text x="544" y="69" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="8" font-weight="600" fill="#94a3b8">Client &amp; UI</text>
+<g font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.2">
+  <circle cx="387" cy="108.5" r="1.4" fill="#64748b"/>
+  <text x="395" y="112" font-weight="600" fill="#38bdf8">Name:</text>
+  <line x1="436.9" y1="109" x2="744.2" y2="109" stroke="#475569" stroke-width="1.35" stroke-dasharray="1.3 5.2" stroke-linecap="round"/>
+  <text x="846" y="112" text-anchor="end" fill="#e2e8f0">Sarvesh Ghodke</text>
 </g>
-<g>
-  <rect x="746" y="42" width="100" height="34" rx="5" fill="#0f1622" stroke="#34d399" stroke-opacity="0.5"/>
-  <circle cx="756" cy="54" r="2.6" fill="#34d399">
-    <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
-  </circle>
-  <text x="763" y="56.5" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="700" letter-spacing="0.3" fill="#f1f5f9">FASTAPI / NODE</text>
-  <text x="756" y="69" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="8" font-weight="600" fill="#94a3b8">Backend APIs</text>
+<g font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.2">
+  <circle cx="387" cy="127.5" r="1.4" fill="#64748b"/>
+  <text x="395" y="131" font-weight="600" fill="#38bdf8">Role:</text>
+  <line x1="436.9" y1="128" x2="690.6" y2="128" stroke="#475569" stroke-width="1.35" stroke-dasharray="1.3 5.2" stroke-linecap="round"/>
+  <text x="846" y="131" text-anchor="end" fill="#e2e8f0">Backend &amp; AI Architect</text>
 </g>
-<g>
-  <rect x="534" y="160" width="100" height="34" rx="5" fill="#0f1622" stroke="#a78bfa" stroke-opacity="0.5"/>
-  <circle cx="544" cy="172" r="2.6" fill="#a78bfa">
-    <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
-  </circle>
-  <text x="551" y="174.5" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="700" letter-spacing="0.3" fill="#f1f5f9">GEMINI / CV</text>
-  <text x="544" y="187" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="8" font-weight="600" fill="#94a3b8">AI &amp; LangGraph</text>
+<g font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.2">
+  <circle cx="387" cy="146.5" r="1.4" fill="#64748b"/>
+  <text x="395" y="150" font-weight="600" fill="#38bdf8">Host:</text>
+  <line x1="436.9" y1="147" x2="630.3" y2="147" stroke="#475569" stroke-width="1.35" stroke-dasharray="1.3 5.2" stroke-linecap="round"/>
+  <text x="846" y="150" text-anchor="end" fill="#e2e8f0">IIT Madras · CSE + Data Science</text>
 </g>
-<g>
-  <rect x="746" y="160" width="100" height="34" rx="5" fill="#0f1622" stroke="#f59e0b" stroke-opacity="0.5"/>
-  <circle cx="756" cy="172" r="2.6" fill="#f59e0b">
-    <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
-  </circle>
-  <text x="763" y="174.5" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.2" font-weight="700" letter-spacing="0.3" fill="#f1f5f9">PG / CHROMA</text>
-  <text x="756" y="187" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="8" font-weight="600" fill="#94a3b8">DB &amp; Vector</text>
+<g font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.2">
+  <circle cx="387" cy="165.5" r="1.4" fill="#64748b"/>
+  <text x="395" y="169" font-weight="600" fill="#38bdf8">Location:</text>
+  <line x1="463.7" y1="166" x2="804.5" y2="166" stroke="#475569" stroke-width="1.35" stroke-dasharray="1.3 5.2" stroke-linecap="round"/>
+  <text x="846" y="169" text-anchor="end" fill="#e2e8f0">India</text>
 </g>
+<g font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.2">
+  <circle cx="387" cy="184.5" r="1.4" fill="#64748b"/>
+  <text x="395" y="188" font-weight="600" fill="#38bdf8">Uptime:</text>
+  <line x1="450.3" y1="185" x2="657.1" y2="185" stroke="#475569" stroke-width="1.35" stroke-dasharray="1.3 5.2" stroke-linecap="round"/>
+  <text x="846" y="188" text-anchor="end" fill="#e2e8f0">2 years, 3 months on GitHub</text>
+</g>
+<g font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.2">
+  <circle cx="387" cy="203.5" r="1.4" fill="#64748b"/>
+  <text x="395" y="207" font-weight="600" fill="#38bdf8">Languages:</text>
+  <line x1="470.4" y1="204" x2="596.8" y2="204" stroke="#475569" stroke-width="1.35" stroke-dasharray="1.3 5.2" stroke-linecap="round"/>
+  <text x="846" y="207" text-anchor="end" fill="#e2e8f0">TypeScript, Python, Dart, JavaScript</text>
 </g>
 
-<!-- Bottom KPI Tiles -->
 <g>
-  <rect x="524" y="220" width="104" height="68" rx="6" fill="#0b1018" stroke="#1c2636"/>
-  <rect x="524" y="220" width="104" height="2.2" rx="1" fill="#22d3ee" fill-opacity="0.85"/>
-  <text x="534" y="252" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="700" fill="#f1f5f9">473</text>
-  <text x="534" y="273" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="700" letter-spacing="0.35" fill="#cbd5e1">LIFETIME COMMITS</text>
+  <text x="384" y="236" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.4" font-weight="700" fill="#cbd5e1">- About</text>
+  <line x1="440.9" y1="232.5" x2="846" y2="232.5" stroke="#334155" stroke-width="1"/>
 </g>
+<text x="384" y="258" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.2" fill="#e2e8f0">Architecting production ERP systems, AI tooling,</text>
+<text x="384" y="276" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.2" fill="#e2e8f0">and resilient backend APIs at scale.</text>
+
 <g>
-  <rect x="638" y="220" width="104" height="68" rx="6" fill="#0b1018" stroke="#1c2636"/>
-  <rect x="638" y="220" width="104" height="2.2" rx="1" fill="#f59e0b" fill-opacity="0.85"/>
-  <text x="648" y="252" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="700" fill="#f1f5f9">41d</text>
-  <text x="648" y="273" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="700" letter-spacing="0.35" fill="#cbd5e1">ACTIVE STREAK</text>
+  <text x="384" y="304" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.4" font-weight="700" fill="#cbd5e1">- Contact</text>
+  <line x1="454.3" y1="300.5" x2="846" y2="300.5" stroke="#334155" stroke-width="1"/>
 </g>
+<g font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.2">
+  <circle cx="387" cy="322.5" r="1.4" fill="#64748b"/>
+  <text x="395" y="326" font-weight="600" fill="#22d3ee">GitHub:</text>
+  <line x1="450.3" y1="323" x2="663.8" y2="323" stroke="#475569" stroke-width="1.35" stroke-dasharray="1.3 5.2" stroke-linecap="round"/>
+  <text x="846" y="326" text-anchor="end" fill="#e2e8f0">github.com/sarveshghodke-7</text>
+</g>
+<g font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.2">
+  <circle cx="387" cy="340.5" r="1.4" fill="#64748b"/>
+  <text x="395" y="344" font-weight="600" fill="#22d3ee">Website:</text>
+  <line x1="457.0" y1="341" x2="677.2" y2="341" stroke="#475569" stroke-width="1.35" stroke-dasharray="1.3 5.2" stroke-linecap="round"/>
+  <text x="846" y="344" text-anchor="end" fill="#e2e8f0">sarveshghodke.vercel.app</text>
+</g>
+<g font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.2">
+  <circle cx="387" cy="358.5" r="1.4" fill="#64748b"/>
+  <text x="395" y="362" font-weight="600" fill="#22d3ee">LinkedIn:</text>
+  <line x1="463.7" y1="359" x2="637.0" y2="359" stroke="#475569" stroke-width="1.35" stroke-dasharray="1.3 5.2" stroke-linecap="round"/>
+  <text x="846" y="362" text-anchor="end" fill="#e2e8f0">linkedin.com/in/sarvesh-ghodke</text>
+</g>
+<g font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.2">
+  <circle cx="387" cy="376.5" r="1.4" fill="#64748b"/>
+  <text x="395" y="380" font-weight="600" fill="#22d3ee">Email:</text>
+  <line x1="443.6" y1="377" x2="670.5" y2="377" stroke="#475569" stroke-width="1.35" stroke-dasharray="1.3 5.2" stroke-linecap="round"/>
+  <text x="846" y="380" text-anchor="end" fill="#e2e8f0">sarvesh07ghodke@gmail.com</text>
+</g>
+
 <g>
-  <rect x="752" y="220" width="104" height="68" rx="6" fill="#0b1018" stroke="#1c2636"/>
-  <rect x="752" y="220" width="104" height="2.2" rx="1" fill="#a78bfa" fill-opacity="0.85"/>
-  <text x="762" y="252" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="23" font-weight="700" fill="#f1f5f9">27</text>
-  <text x="762" y="273" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="8.4" font-weight="700" letter-spacing="0.35" fill="#cbd5e1">PUBLIC REPOS</text>
+  <text x="384" y="420" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.4" font-weight="700" fill="#cbd5e1">- GitHub Stats</text>
+  <line x1="487.8" y1="416.5" x2="846" y2="416.5" stroke="#334155" stroke-width="1"/>
+</g>
+  <line x1="615" y1="432" x2="615" y2="504" stroke="#334155" stroke-width="1"/>
+<g font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.2">
+  <circle cx="387" cy="440.5" r="1.4" fill="#64748b"/>
+  <text x="395" y="444" font-weight="600" fill="#38bdf8">Repos:</text>
+  <line x1="443.6" y1="441" x2="580.6" y2="441" stroke="#475569" stroke-width="1.35" stroke-dasharray="1.3 5.2" stroke-linecap="round"/>
+  <text x="602" y="444" text-anchor="end" fill="#e2e8f0">27</text>
+</g>
+<g font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.2">
+  <circle cx="387" cy="459" r="1.4" fill="#64748b"/>
+  <text x="395" y="462.5" font-weight="600" fill="#38bdf8">Followers:</text>
+  <line x1="470.4" y1="459.5" x2="587.3" y2="459.5" stroke="#475569" stroke-width="1.35" stroke-dasharray="1.3 5.2" stroke-linecap="round"/>
+  <text x="602" y="462.5" text-anchor="end" fill="#e2e8f0">4</text>
+</g>
+<g font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.2">
+  <circle cx="387" cy="477.5" r="1.4" fill="#64748b"/>
+  <text x="395" y="481" font-weight="600" fill="#38bdf8">Contributions:</text>
+  <line x1="497.2" y1="478" x2="573.9" y2="478" stroke="#475569" stroke-width="1.35" stroke-dasharray="1.3 5.2" stroke-linecap="round"/>
+  <text x="602" y="481" text-anchor="end" fill="#e2e8f0">473</text>
+</g>
+<g font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.2">
+  <circle cx="387" cy="496" r="1.4" fill="#64748b"/>
+  <text x="395" y="499.5" font-weight="600" fill="#38bdf8">Streak:</text>
+  <line x1="450.3" y1="496.5" x2="573.9" y2="496.5" stroke="#475569" stroke-width="1.35" stroke-dasharray="1.3 5.2" stroke-linecap="round"/>
+  <text x="602" y="499.5" text-anchor="end" fill="#e2e8f0">41d</text>
+</g>
+<g font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.2">
+  <circle cx="631" cy="440.5" r="1.4" fill="#64748b"/>
+  <text x="639" y="444" font-weight="600" fill="#38bdf8">Stars:</text>
+  <line x1="687.6" y1="441" x2="831.3" y2="441" stroke="#475569" stroke-width="1.35" stroke-dasharray="1.3 5.2" stroke-linecap="round"/>
+  <text x="846" y="444" text-anchor="end" fill="#e2e8f0">0</text>
+</g>
+<g font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.2">
+  <circle cx="631" cy="459" r="1.4" fill="#64748b"/>
+  <text x="639" y="462.5" font-weight="600" fill="#38bdf8">Following:</text>
+  <line x1="714.4" y1="459.5" x2="831.3" y2="459.5" stroke="#475569" stroke-width="1.35" stroke-dasharray="1.3 5.2" stroke-linecap="round"/>
+  <text x="846" y="462.5" text-anchor="end" fill="#e2e8f0">0</text>
+</g>
+<g font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.2">
+  <circle cx="631" cy="477.5" r="1.4" fill="#64748b"/>
+  <text x="639" y="481" font-weight="600" fill="#38bdf8">Active days:</text>
+  <line x1="727.8" y1="478" x2="824.6" y2="478" stroke="#475569" stroke-width="1.35" stroke-dasharray="1.3 5.2" stroke-linecap="round"/>
+  <text x="846" y="481" text-anchor="end" fill="#e2e8f0">72</text>
+</g>
+<g font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.2">
+  <circle cx="631" cy="496" r="1.4" fill="#64748b"/>
+  <text x="639" y="499.5" font-weight="600" fill="#38bdf8">Best streak:</text>
+  <line x1="727.8" y1="496.5" x2="817.9" y2="496.5" stroke="#475569" stroke-width="1.35" stroke-dasharray="1.3 5.2" stroke-linecap="round"/>
+  <text x="846" y="499.5" text-anchor="end" fill="#e2e8f0">41d</text>
+</g>
 </g>
 
 </svg>
