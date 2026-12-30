@@ -58,3 +58,9 @@ SG-07 Profile Repository — Engineering Notes
 7. GitHub Sanitized SVG Compatibility
    - Animations rely exclusively on inline CSS keyframes and SMIL primitives without external scripts.
    - Ensures every animated telemetry card renders safely through GitHub camo image proxying.
+
+[2026-12-30]
+1. Self-Hosted Glass Neofetch Hero
+   - Replaced SG-07 hero and social badge bar with an 880x530 macOS Aurora Glass Neofetch card.
+   - Precomputed 46x30 ASCII portrait matrix and 112x112 base64 JPEG circular avatar in scripts/neofetch-portrait.mjs for GitHub camo compatibility.
+   - Preserved contributions.svg, stack.svg, tech-stack.svg, and all 6 Featured Repository cards untouched.

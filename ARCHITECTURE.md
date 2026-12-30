@@ -34,21 +34,18 @@ GitHub sanitizes profile READMEs aggressively before rendering them in the brows
 sg07-github-profile/
 ├── .github/workflows/
 │   └── profile-cards.yml        # Daily scheduled telemetry refresh (03:17 UTC)
-├── assets/                      # Generated pure-SVG animated cards (14 files)
-│   ├── hero.svg                 # 880×310 Terminal console & backend topology
-│   ├── badge-github.svg         # 206×42 Social link pill
-│   ├── badge-linkedin.svg       # 206×42 Social link pill
-│   ├── badge-portfolio.svg      # 206×42 Social link pill
-│   ├── badge-email.svg          # 206×42 Social link pill
+├── assets/                      # Generated pure-SVG animated cards (10 files)
+│   ├── hero.svg                 # 880×530 macOS Aurora Glass Neofetch profile card
 │   ├── contributions.svg        # 880×374 Phosphor Data-Cascade matrix
 │   ├── stack.svg                # 880×274 Language telemetry & system pillars
 │   ├── tech-stack.svg           # 880×414 Personal tech arsenal (capsule pills)
 │   └── repo-1.svg .. repo-6.svg # 406×152 Clickable featured repository cards
 ├── scripts/
-│   ├── config.mjs               # User config: identity, pillars, socials, techStack, repoMeta
-│   ├── svg-utils.mjs            # Date helpers, escaping, text wrap, SVG frame & corner brackets
+│   ├── config.mjs               # User config: identity, neofetch fields, pillars, techStack, repoMeta
+│   ├── neofetch-portrait.mjs    # Precomputed 46×30 ASCII portrait matrix & circular base64 avatar
+│   ├── svg-utils.mjs            # Date/uptime helpers, escaping, dot-leader, SVG frame & corner brackets
 │   ├── github.mjs               # GitHub REST + contribution calendar fetcher & analytics
-│   ├── render-hero.mjs          # Hero terminal + SMIL system topology renderer
+│   ├── render-hero.mjs          # macOS Aurora Glass Neofetch profile card renderer
 │   ├── render-socials.mjs       # Social pill SVG renderer
 │   ├── render-contributions.mjs # Phosphor Data-Cascade + weekly spectrum renderer
 │   ├── render-stack.mjs         # Live language spectrum + system pillars renderer
@@ -91,12 +88,10 @@ Every figure displayed on the profile comes from live public GitHub data:
 
 All cards are aligned to an **880px** master width (with `406px` × 2 cards or `206px` × 4 badges fitting cleanly inside GitHub's profile column without unwanted wrapping):
 
-1. **Hero Telemetry Console (`scripts/render-hero.mjs` → `assets/hero.svg`, `880×310`):**
-   - **Left:** Terminal console (`zsh — sarvesh@iitm:~`) with CSS `@keyframes` staggered line reveal, blinking cyan cursor, and sweeping CRT scanline.
-   - **Right:** System topology connecting `CLIENT`, `API GW`, `AI CORE`, and `DATA DB` to a central `SG-07` core with counter-rotating dashed orbital HUD rings (`<animateTransform type="rotate">`), glowing data packets (`<animateMotion>`), and 3 live KPI tiles.
-2. **Social Action Pills (`scripts/render-socials.mjs` → `assets/badge-*.svg`, `206×42`):**
-   - Four individually clickable SVG pills (`GITHUB`, `LINKEDIN`, `PORTFOLIO`, `EMAIL`) with pulsing status LEDs.
-3. **Phosphor Data-Cascade Matrix (`scripts/render-contributions.mjs` → `assets/contributions.svg`, `880×374`):**
+1. **Aurora Glass Neofetch Hero (`scripts/render-hero.mjs` → `assets/hero.svg`, `880×530`):**
+   - **Left:** Frosted macOS portrait panel (`README.md`) displaying a precomputed `46×30` ASCII portrait matrix (`scripts/neofetch-portrait.mjs`) with staggered row fade-in, sweeping cyan laser scanline, and an embedded circular JPEG base64 avatar badge (GitHub-safe without external `<image>` requests).
+   - **Right:** Telemetry readout (`sarveshghodke-7@github`) with dotted leader rows for `Name`, `Role`, `Host`, `Location`, `Uptime`, `Languages`, `- About`, `- Contact` (GitHub, Website, LinkedIn, Email), and a 2-column `- GitHub Stats` matrix.
+2. **Phosphor Data-Cascade Matrix (`scripts/render-contributions.mjs` → `assets/contributions.svg`, `880×374`):**
    - 53×7 CRT-styled contribution grid with vertical falling phosphor cascade beams (`<animate attributeName="y">`) on active weeks and an aligned 53-week commit spectrum strip beneath.
 4. **Language Telemetry & System Pillars (`scripts/render-stack.mjs` → `assets/stack.svg`, `880×274`):**
    - Multi-segment language spectrum bar with sweeping sheen highlight, SMIL fill-in progress rows for top 6 languages, and 3 core capability pillar cards (`01`–`03`).
