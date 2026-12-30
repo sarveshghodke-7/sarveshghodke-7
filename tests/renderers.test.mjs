@@ -45,7 +45,7 @@ const SAMPLE_LANGS = [
   { name: 'Python', repos: 2, sizeKb: 400, share: 0.4 },
 ];
 
-test('renderHero produces valid 880x530 Glass Neofetch SVG with portrait and stats', () => {
+test('renderHero produces valid 880x558 Glass Neofetch SVG with portrait and stats', () => {
   const svg = renderHero({
     today: '2026-12-30',
     profile: {
@@ -60,11 +60,14 @@ test('renderHero produces valid 880x530 Glass Neofetch SVG with portrait and sta
     streaks: SAMPLE_STREAKS,
     languages: SAMPLE_LANGS,
   });
-  assertCleanSvg(svg, 880, 530);
+  assertCleanSvg(svg, 880, 558);
   assert.ok(svg.includes('README.md'));
   assert.ok(svg.includes('sarveshghodke-7@github'));
   assert.ok(svg.includes('data:image/jpeg;base64,'));
   assert.ok(svg.includes('- About'));
+  assert.ok(svg.includes('JNEC,'));
+  assert.ok(svg.includes('MGM University'));
+  assert.ok(svg.includes('Python, Java, JavaScript, C++'));
   assert.ok(svg.includes('- Contact'));
   assert.ok(svg.includes('- GitHub Stats'));
   assert.ok(svg.includes('sarveshghodke.vercel.app'));
