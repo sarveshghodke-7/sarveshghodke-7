@@ -81,6 +81,46 @@ export function formatRepoSize(kb) {
 }
 
 /**
+ * Formats integer counts concisely for metric tables (e.g. 4129 -> "4,129", 64200 -> "64.2K").
+ */
+export function formatCompactCount(value) {
+  const num = Number(value) || 0;
+  if (num >= 10000) {
+    return `${(num / 1000).toFixed(num >= 100000 ? 0 : 1)}K`;
+  }
+  return num.toLocaleString('en-US');
+}
+
+/**
+ * Formats account tenure between an ISO creation timestamp and todayIso (e.g. "2 years, 3 months on GitHub").
+ */
+export function formatUptime(createdAt, today) {
+  if (!createdAt || !today) return 'Active on GitHub';
+  const start = new Date(createdAt);
+  const end = new Date(`${today}T23:59:59Z`);
+  if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) return 'Active on GitHub';
+
+  let months = (end.getUTCFullYear() - start.getUTCFullYear()) * 12 + (end.getUTCMonth() - start.getUTCMonth());
+  if (end.getUTCDate() < start.getUTCDate()) months -= 1;
+  months = Math.max(0, months);
+
+  const years = Math.floor(months / 12);
+  const remMonths = months % 12;
+  const parts = [];
+  if (years > 0) parts.push(`${years} ${years === 1 ? 'year' : 'years'}`);
+  if (remMonths > 0 || parts.length === 0) parts.push(`${remMonths} ${remMonths === 1 ? 'month' : 'months'}`);
+  return `${parts.join(', ')} on GitHub`;
+}
+
+/**
+ * Computes dot-leader padding string between a Neofetch key and right-aligned value.
+ */
+export function buildDotLeader(labelLength, valueLength, totalCols = 52) {
+  const dots = Math.max(2, totalCols - labelLength - valueLength - 4);
+  return '.'.repeat(dots);
+}
+
+/**
  * Splits hackathon/event suffixes from repository slugs into crisp display titles & badges.
  */
 export function parseRepoIdentity(name) {
