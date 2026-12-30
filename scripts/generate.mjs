@@ -17,23 +17,12 @@ import { computeAnalytics, enrichFeaturedRepos, loadGitHubData } from './github.
 import { renderContributions } from './render-contributions.mjs';
 import { renderHero } from './render-hero.mjs';
 import { renderRepoCard } from './render-projects.mjs';
-import { renderSocialBadge } from './render-socials.mjs';
 import { renderStack } from './render-stack.mjs';
 import { renderTechStack } from './render-tech-stack.mjs';
 import { esc } from './svg-utils.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ASSETS = path.join(ROOT, 'assets');
-
-function buildSocialsMarkup(stamp) {
-  const pills = CONFIG.socials
-    .map(
-      (s) =>
-        `  <a href="${esc(s.url)}"><img src="assets/badge-${esc(s.id)}.svg?v=${stamp}" alt="${esc(s.label)} — ${esc(s.sub)}" width="206" /></a>`
-    )
-    .join('&nbsp;&nbsp;\n');
-  return `<p align="center">\n${pills}\n</p>`;
-}
 
 function buildProjectsMarkup(featuredRepos, stamp) {
   const rows = [];
@@ -72,7 +61,6 @@ async function updateReadme(featuredRepos, today) {
 
   const stamp = new Date().toISOString().replace(/\D/g, '').slice(0, 12);
   let next = readme;
-  next = replaceBlock(next, '<!-- SG07:SOCIALS:START -->', '<!-- SG07:SOCIALS:END -->', buildSocialsMarkup(stamp));
   next = replaceBlock(
     next,
     '<!-- SG07:PROJECTS:START -->',
@@ -125,15 +113,6 @@ async function main() {
     await writeFile(
       path.join(ASSETS, `repo-${i + 1}.svg`),
       renderRepoCard(featuredRepos[i], i),
-      'utf8'
-    );
-  }
-
-  for (let i = 0; i < CONFIG.socials.length; i += 1) {
-    const item = CONFIG.socials[i];
-    await writeFile(
-      path.join(ASSETS, `badge-${item.id}.svg`),
-      renderSocialBadge(item, i),
       'utf8'
     );
   }
