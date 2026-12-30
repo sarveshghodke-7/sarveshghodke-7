@@ -45,18 +45,30 @@ const SAMPLE_LANGS = [
   { name: 'Python', repos: 2, sizeKb: 400, share: 0.4 },
 ];
 
-test('renderHero produces valid 880x310 SVG with stack workflow nodes', () => {
+test('renderHero produces valid 880x530 Glass Neofetch SVG with portrait and stats', () => {
   const svg = renderHero({
-    today: '2026-12-05',
-    profile: { name: 'Sarvesh & Test', login: 'sarveshghodke-7', public_repos: 12 },
-    stats: SAMPLE_STATS,
+    today: '2026-12-30',
+    profile: {
+      name: 'Sarvesh & Test',
+      login: 'sarveshghodke-7',
+      public_repos: 12,
+      followers: 14,
+      following: 8,
+      created_at: '2024-09-18T00:00:00Z',
+    },
+    stats: { ...SAMPLE_STATS, totalStars: 25 },
     streaks: SAMPLE_STREAKS,
     languages: SAMPLE_LANGS,
   });
-  assertCleanSvg(svg, 880, 310);
-  assert.ok(svg.includes('NEXT / FLUTTER'));
-  assert.ok(svg.includes('FASTAPI / NODE'));
-  assert.ok(svg.includes('LIFETIME COMMITS'));
+  assertCleanSvg(svg, 880, 530);
+  assert.ok(svg.includes('README.md'));
+  assert.ok(svg.includes('sarveshghodke-7@github'));
+  assert.ok(svg.includes('data:image/jpeg;base64,'));
+  assert.ok(svg.includes('- About'));
+  assert.ok(svg.includes('- Contact'));
+  assert.ok(svg.includes('- GitHub Stats'));
+  assert.ok(svg.includes('sarveshghodke.vercel.app'));
+  assert.ok(svg.includes('Sarvesh &amp; Test'));
 });
 
 test('renderContributions produces valid 880x374 SVG', () => {

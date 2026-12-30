@@ -4,9 +4,12 @@ import test from 'node:test';
 import { computeAnalytics, levelFor } from '../scripts/github.mjs';
 import {
   addDays,
+  buildDotLeader,
   daysBetween,
   esc,
+  formatCompactCount,
   formatRepoSize,
+  formatUptime,
   parseRepoIdentity,
   truncate,
   weekdayOf,
@@ -36,6 +39,14 @@ test('formatRepoSize formats KB and MB cleanly', () => {
   assert.equal(formatRepoSize(0), '—');
   assert.equal(formatRepoSize(480), '480 KB');
   assert.equal(formatRepoSize(3133), '3.1 MB');
+});
+
+test('formatCompactCount, formatUptime, and buildDotLeader format Neofetch strings', () => {
+  assert.equal(formatCompactCount(4129), '4,129');
+  assert.equal(formatCompactCount(64200), '64.2K');
+  assert.equal(formatUptime('2024-09-18T12:00:00Z', '2026-12-30'), '2 years, 3 months on GitHub');
+  assert.equal(formatUptime('2025-11-01T00:00:00Z', '2026-12-01'), '1 year, 1 month on GitHub');
+  assert.equal(buildDotLeader(4, 10, 24), '......');
 });
 
 test('parseRepoIdentity splits hackathon suffixes cleanly', () => {
