@@ -51,7 +51,7 @@
 <!-- Left Panel: Language Telemetry -->
 <rect x="24" y="22" width="462" height="230" rx="8" fill="#0b1018" stroke="#1c2636"/>
 <text x="44" y="46" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9" letter-spacing="2" fill="#22d3ee">03 // LANGUAGE TELEMETRY</text>
-<text x="466" y="46" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.8" fill="#64748b">6 LANGS · 295 MB</text>
+<text x="466" y="46" text-anchor="end" font-family="'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="7.8" fill="#64748b">6 LANGS · 296 MB</text>
 <line x1="44" y1="56" x2="466" y2="56" stroke="#1c2636"/>
 
 <rect x="44" y="72" width="422" height="8" rx="4" fill="#0f1622"/>
